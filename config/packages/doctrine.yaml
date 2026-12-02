@@ -123,6 +123,14 @@ doctrine:
             audit:
                 connection: audit
                 naming_strategy: doctrine.orm.naming_strategy.underscore_number_aware
+                # Doctrine Bundle 3.4+ auto-discovers every entity class in the project for an
+                # entity manager that has neither "mappings" nor "auto_mapping" configured (as
+                # soon as Symfony 8.2 + doctrine/orm 3.6 are both present, which our 8.2 upgrade
+                # triggered). That pulled in App\...\User\Domain\Entity\RefreshToken here, which
+                # fails: its Gesdinet mapped-superclass XML mapping is only auto-registered into
+                # the "default" manager. This EM should only hold what dh_auditor manages
+                # dynamically, so disable the auto-discovery explicitly.
+                auto_discover_entities: false
         resolve_target_entities: ~
 
 when@prod:
