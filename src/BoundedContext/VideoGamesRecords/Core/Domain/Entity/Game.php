@@ -10,6 +10,7 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
 use Gedmo\Mapping\Annotation as Gedmo;
+use Symfony\Bridge\Doctrine\Validator\Constraints as DoctrineAssert;
 use Symfony\Component\Intl\Locale;
 use Symfony\Component\Validator\Constraints as Assert;
 use App\BoundedContext\Forum\Domain\Entity\Forum;
@@ -32,6 +33,7 @@ use App\BoundedContext\VideoGamesRecords\Core\Domain\ValueObject\GameStatus;
 #[ORM\Entity(repositoryClass: GameRepository::class)]
 #[ORM\Index(name: "idx_lib_game_fr", columns: ["lib_game_fr"])]
 #[ORM\Index(name: "idx_lib_game_en", columns: ["lib_game_en"])]
+#[DoctrineAssert\UniqueEntity(fields: ['badge'], message: "This badge is already assigned to another game")]
 #[ORM\Index(name: "status", columns: ["status"])]
 class Game implements GameInfoInterface
 {
