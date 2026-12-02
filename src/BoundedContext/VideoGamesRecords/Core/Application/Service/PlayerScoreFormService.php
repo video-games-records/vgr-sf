@@ -134,6 +134,29 @@ readonly class PlayerScoreFormService
         return false;
     }
 
+    /**
+     * A chart lib's submitted values are valid only if at least one segment is non-empty
+     * and every non-empty segment is a plain (optionally negative) integer.
+     *
+     * @param array<int, string> $values
+     */
+    private function hasValidValues(array $values): bool
+    {
+        $hasNonEmpty = false;
+        foreach ($values as $value) {
+            $value = (string) $value;
+            if ($value === '') {
+                continue;
+            }
+            if (preg_match('/^-?\d+$/', $value) !== 1) {
+                return false;
+            }
+            $hasNonEmpty = true;
+        }
+
+        return $hasNonEmpty;
+    }
+
     private function findOrCreatePlayerChart(Player $player, Chart $chart): PlayerChart
     {
         // Try to find existing PlayerChart
@@ -182,6 +205,13 @@ readonly class PlayerScoreFormService
             }
 
             $values = $libsData[$libId]['values'];
+
+            // Reject non-numeric submissions (e.g. a bare "-") and all-blank ones so they
+            // never reach PlayerChartLib::value, a BIGINT column: either crashes the whole
+            // request with a DBAL error, or silently stores an empty string.
+            if (!$this->hasValidValues($values)) {
+                continue;
+            }
 
             // Convert indexed array to parseValue format (matches ScoreTools::getValues output)
             /** @var array<int, array{value: string}> $parseValue */

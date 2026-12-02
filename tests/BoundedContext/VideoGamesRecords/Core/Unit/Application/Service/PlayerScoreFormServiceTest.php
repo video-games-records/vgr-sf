@@ -6,7 +6,11 @@ namespace App\Tests\BoundedContext\VideoGamesRecords\Core\Unit\Application\Servi
 
 use App\BoundedContext\VideoGamesRecords\Core\Application\Service\PlayerScoreFormService;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\Chart;
+use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\ChartLib;
+use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\ChartType;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\Player;
+use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\PlayerChart;
+use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\PlayerChartLib;
 use App\BoundedContext\VideoGamesRecords\Core\Infrastructure\Doctrine\Repository\ChartRepository;
 use App\BoundedContext\VideoGamesRecords\Core\Infrastructure\Doctrine\Repository\PlatformRepository;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -190,5 +194,75 @@ class PlayerScoreFormServiceTest extends TestCase
         $this->assertSame(2, $result['created']);
         $this->assertSame(0, $result['updated']);
         $this->assertCount(2, $result['chartIds']);
+    }
+
+    public function testProcessSubmissionSkipsLibWithNonNumericValue(): void
+    {
+        $player = $this->createMock(Player::class);
+        $player->method('getId')->willReturn(1);
+
+        $chartLib = $this->createMock(ChartLib::class);
+        $chartLib->method('getId')->willReturn(1);
+
+        $chart = $this->createMock(Chart::class);
+        $chart->method('getPlayerCharts')->willReturn(new ArrayCollection([]));
+        $chart->method('getLibs')->willReturn(new ArrayCollection([$chartLib]));
+
+        $this->chartRepository->method('find')->with(10)->willReturn($chart);
+        $this->messageBus->method('dispatch')->willReturn(new Envelope(new \stdClass()));
+
+        $capturedPlayerChart = null;
+        $this->em->expects($this->once())->method('persist')
+            ->with($this->callback(function (PlayerChart $playerChart) use (&$capturedPlayerChart) {
+                $capturedPlayerChart = $playerChart;
+                return true;
+            }));
+
+        // A lone "-" used to reach PlayerChartLib::value (a BIGINT column) and crash with
+        // a DBAL DriverException instead of being rejected here.
+        $this->service->processSubmission($player, [
+            10 => ['modified' => '1', 'libs' => [1 => ['values' => ['-']]]],
+        ]);
+
+        $this->assertNotNull($capturedPlayerChart);
+        $this->assertCount(0, $capturedPlayerChart->getLibs());
+    }
+
+    public function testProcessSubmissionAcceptsValidNumericValue(): void
+    {
+        $player = $this->createMock(Player::class);
+        $player->method('getId')->willReturn(1);
+
+        $chartType = $this->createMock(ChartType::class);
+        $chartType->method('getMask')->willReturn('10~pts');
+
+        $chartLib = $this->createMock(ChartLib::class);
+        $chartLib->method('getId')->willReturn(1);
+        $chartLib->method('getType')->willReturn($chartType);
+
+        $chart = $this->createMock(Chart::class);
+        $chart->method('getPlayerCharts')->willReturn(new ArrayCollection([]));
+        $chart->method('getLibs')->willReturn(new ArrayCollection([$chartLib]));
+
+        $this->chartRepository->method('find')->with(10)->willReturn($chart);
+        $this->messageBus->method('dispatch')->willReturn(new Envelope(new \stdClass()));
+
+        $capturedPlayerChart = null;
+        $this->em->expects($this->once())->method('persist')
+            ->with($this->callback(function (PlayerChart $playerChart) use (&$capturedPlayerChart) {
+                $capturedPlayerChart = $playerChart;
+                return true;
+            }));
+
+        $this->service->processSubmission($player, [
+            10 => ['modified' => '1', 'libs' => [1 => ['values' => ['1234']]]],
+        ]);
+
+        $this->assertNotNull($capturedPlayerChart);
+        $persistedLibs = $capturedPlayerChart->getLibs();
+        $this->assertCount(1, $persistedLibs);
+        $persistedLib = $persistedLibs->first();
+        $this->assertInstanceOf(PlayerChartLib::class, $persistedLib);
+        $this->assertSame('1234', $persistedLib->getValue());
     }
 }
