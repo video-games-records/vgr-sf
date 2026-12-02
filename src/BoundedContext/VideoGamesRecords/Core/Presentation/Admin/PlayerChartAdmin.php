@@ -20,11 +20,14 @@ use Sonata\Form\Type\CollectionType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\Intl\Locale;
+use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\Chart;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\PlayerChart;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\Event\Admin\AdminPlayerChartUpdated;
 
 class PlayerChartAdmin extends BaseAdmin
 {
+    private ?Chart $originalChart = null;
+
     protected function generateBaseRouteName(bool $isChildAdmin = false): string
     {
         return 'vgrcorebundle_admin_player_chart';
@@ -274,13 +277,32 @@ class PlayerChartAdmin extends BaseAdmin
     }
 
 
+    public function preUpdate(object $object): void
+    {
+        /** @var PlayerChart $object */
+        parent::preUpdate($object);
+
+        /** @var \Doctrine\ORM\EntityManager $em */
+        $em = $this->getModelManager()->getEntityManager($this->getClass());
+        $originalData = $em->getUnitOfWork()->getOriginalEntityData($object);
+        $this->originalChart = $originalData['chart'] ?? null;
+    }
+
     public function postUpdate(object $object): void
     {
         /** @var PlayerChart $object */
         parent::postUpdate($object);
 
         $this->getEventDispatcher()->dispatch(new AdminPlayerChartUpdated($object));
-        $this->getMessageBus()->dispatch(new UpdatePlayerChartRank((int) $object->getChart()->getId()));
+
+        $newChartId = (int) $object->getChart()->getId();
+        $this->getMessageBus()->dispatch(new UpdatePlayerChartRank($newChartId));
+
+        // Move score: the source chart's ranking must also be recomputed
+        $oldChartId = $this->originalChart?->getId();
+        if (null !== $oldChartId && (int) $oldChartId !== $newChartId) {
+            $this->getMessageBus()->dispatch(new UpdatePlayerChartRank((int) $oldChartId));
+        }
     }
 
     public function postRemove(object $object): void
