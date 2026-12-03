@@ -249,6 +249,31 @@ class PlayerRepository extends DefaultRepository
         return $qb;
     }
 
+    public function countRankedByMedal(): int
+    {
+        $qb = $this->createQueryBuilder('p')
+            ->select('COUNT(p.id)')
+            ->where('p.rankMedal != 0');
+
+        return (int) $qb->getQuery()->getSingleScalarResult();
+    }
+
+    /**
+     * @return array<Player>
+     */
+    public function findRankingZCandidates(int $maxMedalRank): array
+    {
+        $qb = $this->createQueryBuilder('p')
+            ->where('p.rankMedal != 0')
+            ->andWhere('p.rankMedal <= :maxMedalRank')
+            ->andWhere('p.rankProof != 0')
+            ->andWhere('p.rankProof <= 100')
+            ->orderBy('p.rankMedal', 'ASC')
+            ->setParameter('maxMedalRank', $maxMedalRank);
+
+        return $qb->getQuery()->getResult();
+    }
+
     /**
      * @return array<Player>
      */

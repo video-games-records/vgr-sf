@@ -447,6 +447,39 @@ top_ranking:
   posts: posts
   no_rankings: Aucun classement trouvé pour cette période
 
+ranking_z:
+  title: Classement Z
+  page_title: Classement Z - Video Games Records
+  meta_description: Classement composite combinant médailles, points, badges et ratios de preuves en un seul score.
+  intro: Classement composite expérimental réservé au staff. Plus le score total est bas, mieux c'est.
+  columns:
+    rank: Rang
+    player: Joueur
+    s1: Médailles
+    s2: Points
+    s3: Badges
+    s4: Ratio de preuves
+    s5: Ratio de platine
+    s6: Ratio de médailles
+    s7: Ratio Master Badge
+    s8: Rang moyen jeux
+    s9: Ratio points/jeu
+    s10: Points jeu
+    score: Score Z
+  legend:
+    s1: "S1 : rang au classement médailles. Minimum : 1"
+    s2: "S2 : rang au classement points / 10. Minimum : 0.1"
+    s3: "S3 : rang au classement badges / 10. Minimum : 0.1"
+    s4: "S4 : rang local (au sein du vivier de candidats) sur le ratio de preuves. Minimum : 1"
+    s5: "S5 : rang local sur le ratio de platine. Minimum : 1"
+    s6: "S6 : rang local sur le ratio de médailles (or/argent/bronze). Minimum : 1"
+    s7: "S7 : rang local sur le ratio de Master Badge. Minimum : 1"
+    s8: "S8 : rang moyen sur tous les jeux, arrondi à 2 décimales. Minimum : 1"
+    s9: "S9 : rang local sur le ratio points-jeu par jeu. Minimum : 1"
+    s10: "S10 : rang au classement points-jeu / 5. Minimum : 0.2"
+    score: "Score Z : somme de S1 à S10, moins 7.4"
+  no_candidates: Aucun candidat éligible trouvé pour le Classement Z.
+
 ranking:
   top_players:
     player: Joueur

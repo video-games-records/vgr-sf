@@ -464,6 +464,39 @@ top_ranking:
   posts: posts
   no_rankings: No rankings found for this period
 
+ranking_z:
+  title: Ranking Z
+  page_title: Ranking Z - Video Games Records
+  meta_description: Composite ranking blending medals, points, badges and proof ratios into a single score.
+  intro: Experimental composite ranking reserved for staff. Lower total score is better.
+  columns:
+    rank: Rank
+    player: Player
+    s1: Medals
+    s2: Points
+    s3: Badges
+    s4: Proof ratio
+    s5: Platinum ratio
+    s6: Medal ratio
+    s7: Master Badge ratio
+    s8: Avg. game rank
+    s9: Points/game ratio
+    s10: Game points
+    score: Z score
+  legend:
+    s1: "S1: medal ranking rank. Minimum: 1"
+    s2: "S2: points ranking rank / 10. Minimum: 0.1"
+    s3: "S3: badge ranking rank / 10. Minimum: 0.1"
+    s4: "S4: local rank (within the candidate pool) on the proof ratio. Minimum: 1"
+    s5: "S5: local rank on the platinum ratio. Minimum: 1"
+    s6: "S6: local rank on the medal ratio (gold/silver/bronze). Minimum: 1"
+    s7: "S7: local rank on the Master Badge ratio. Minimum: 1"
+    s8: "S8: average rank across all games, rounded to 2 decimals. Minimum: 1"
+    s9: "S9: local rank on the game-points-per-game ratio. Minimum: 1"
+    s10: "S10: game points ranking rank / 5. Minimum: 0.2"
+    score: "Z score: sum of S1 to S10, minus 7.4"
+  no_candidates: No eligible candidates found for Ranking Z.
+
 ranking:
   top_players:
     player: Player

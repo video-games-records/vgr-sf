@@ -191,6 +191,39 @@ top_ranking:
   posts: publicações
   no_rankings: Nenhum ranking encontrado para este período
 
+ranking_z:
+  title: Ranking Z
+  page_title: Ranking Z - Video Games Records
+  meta_description: Ranking composto que combina medalhas, pontos, emblemas e índices de provas em uma única pontuação.
+  intro: Ranking composto experimental reservado à equipe. Quanto menor a pontuação total, melhor.
+  columns:
+    rank: Posição
+    player: Jogador
+    s1: Medalhas
+    s2: Pontos
+    s3: Emblemas
+    s4: Índice de provas
+    s5: Índice de platina
+    s6: Índice de medalhas
+    s7: Índice de Master Badge
+    s8: Posição média nos jogos
+    s9: Índice de pontos/jogo
+    s10: Pontos de jogo
+    score: Pontuação Z
+  legend:
+    s1: "S1: posição no ranking de medalhas. Mínimo: 1"
+    s2: "S2: posição no ranking de pontos / 10. Mínimo: 0.1"
+    s3: "S3: posição no ranking de emblemas / 10. Mínimo: 0.1"
+    s4: "S4: posição local (dentro do grupo de candidatos) no índice de provas. Mínimo: 1"
+    s5: "S5: posição local no índice de platina. Mínimo: 1"
+    s6: "S6: posição local no índice de medalhas (ouro/prata/bronze). Mínimo: 1"
+    s7: "S7: posição local no índice de Master Badge. Mínimo: 1"
+    s8: "S8: posição média em todos os jogos, arredondada a 2 casas decimais. Mínimo: 1"
+    s9: "S9: posição local no índice de pontos de jogo por jogo. Mínimo: 1"
+    s10: "S10: posição no ranking de pontos de jogo / 5. Mínimo: 0.2"
+    score: "Pontuação Z: soma de S1 a S10, menos 7.4"
+  no_candidates: Nenhum candidato elegível encontrado para o Ranking Z.
+
 ranking:
   top_players:
     player: Jogador

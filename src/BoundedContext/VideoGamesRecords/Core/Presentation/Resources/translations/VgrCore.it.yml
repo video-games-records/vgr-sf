@@ -191,6 +191,39 @@ top_ranking:
   posts: post
   no_rankings: Nessuna classifica trovata per questo periodo
 
+ranking_z:
+  title: Classifica Z
+  page_title: Classifica Z - Video Games Records
+  meta_description: Classifica composita che unisce medaglie, punti, badge e rapporti di prova in un unico punteggio.
+  intro: Classifica composita sperimentale riservata allo staff. Punteggio totale più basso è migliore.
+  columns:
+    rank: Classifica
+    player: Giocatore
+    s1: Medaglie
+    s2: Punti
+    s3: Badge
+    s4: Rapporto prove
+    s5: Rapporto platino
+    s6: Rapporto medaglie
+    s7: Rapporto Master Badge
+    s8: Rango medio partite
+    s9: Rapporto punti/partita
+    s10: Punti partita
+    score: Punteggio Z
+  legend:
+    s1: "S1: rango nella classifica medaglie. Minimo: 1"
+    s2: "S2: rango nella classifica punti / 10. Minimo: 0.1"
+    s3: "S3: rango nella classifica badge / 10. Minimo: 0.1"
+    s4: "S4: rango locale (all'interno del gruppo di candidati) sul rapporto prove. Minimo: 1"
+    s5: "S5: rango locale sul rapporto platino. Minimo: 1"
+    s6: "S6: rango locale sul rapporto medaglie (oro/argento/bronzo). Minimo: 1"
+    s7: "S7: rango locale sul rapporto Master Badge. Minimo: 1"
+    s8: "S8: rango medio su tutte le partite, arrotondato a 2 decimali. Minimo: 1"
+    s9: "S9: rango locale sul rapporto punti partita per partita. Minimo: 1"
+    s10: "S10: rango nella classifica punti partita / 5. Minimo: 0.2"
+    score: "Punteggio Z: somma da S1 a S10, meno 7.4"
+  no_candidates: Nessun candidato idoneo trovato per la Classifica Z.
+
 ranking:
   top_players:
     player: Giocatore

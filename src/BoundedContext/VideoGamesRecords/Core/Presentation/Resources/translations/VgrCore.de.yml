@@ -191,6 +191,39 @@ top_ranking:
   posts: Beiträge
   no_rankings: Keine Ranglisten für diesen Zeitraum gefunden
 
+ranking_z:
+  title: Rangliste Z
+  page_title: Rangliste Z - Video Games Records
+  meta_description: Zusammengesetzte Rangliste aus Medaillen, Punkten, Abzeichen und Nachweis-Verhältnissen zu einem einzigen Wert.
+  intro: Experimentelle zusammengesetzte Rangliste, nur für das Team. Niedrigerer Gesamtwert ist besser.
+  columns:
+    rank: Rang
+    player: Spieler
+    s1: Medaillen
+    s2: Punkte
+    s3: Abzeichen
+    s4: Nachweis-Verhältnis
+    s5: Platin-Verhältnis
+    s6: Medaillen-Verhältnis
+    s7: Master-Abzeichen-Verhältnis
+    s8: Ø Spiel-Rang
+    s9: Punkte/Spiel-Verhältnis
+    s10: Spielpunkte
+    score: Z-Wert
+  legend:
+    s1: "S1: Rang in der Medaillen-Rangliste. Minimum: 1"
+    s2: "S2: Rang in der Punkte-Rangliste / 10. Minimum: 0.1"
+    s3: "S3: Rang in der Abzeichen-Rangliste / 10. Minimum: 0.1"
+    s4: "S4: lokaler Rang (innerhalb des Kandidatenpools) beim Nachweis-Verhältnis. Minimum: 1"
+    s5: "S5: lokaler Rang beim Platin-Verhältnis. Minimum: 1"
+    s6: "S6: lokaler Rang beim Medaillen-Verhältnis (Gold/Silber/Bronze). Minimum: 1"
+    s7: "S7: lokaler Rang beim Master-Abzeichen-Verhältnis. Minimum: 1"
+    s8: "S8: durchschnittlicher Rang über alle Spiele, auf 2 Dezimalstellen gerundet. Minimum: 1"
+    s9: "S9: lokaler Rang beim Spielpunkte-pro-Spiel-Verhältnis. Minimum: 1"
+    s10: "S10: Rang in der Spielpunkte-Rangliste / 5. Minimum: 0.2"
+    score: "Z-Wert: Summe von S1 bis S10, minus 7.4"
+  no_candidates: Keine geeigneten Kandidaten für die Rangliste Z gefunden.
+
 ranking:
   top_players:
     player: Spieler

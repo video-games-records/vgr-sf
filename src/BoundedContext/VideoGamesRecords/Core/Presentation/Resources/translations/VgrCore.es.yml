@@ -191,6 +191,39 @@ top_ranking:
   posts: publicaciones
   no_rankings: No se encontraron clasificaciones para este período
 
+ranking_z:
+  title: Clasificación Z
+  page_title: Clasificación Z - Video Games Records
+  meta_description: Clasificación compuesta que combina medallas, puntos, insignias y ratios de pruebas en una sola puntuación.
+  intro: Clasificación compuesta experimental reservada al staff. Cuanto menor sea la puntuación total, mejor.
+  columns:
+    rank: Rango
+    player: Jugador
+    s1: Medallas
+    s2: Puntos
+    s3: Insignias
+    s4: Ratio de pruebas
+    s5: Ratio de platino
+    s6: Ratio de medallas
+    s7: Ratio Master Badge
+    s8: Rango medio de juegos
+    s9: Ratio puntos/juego
+    s10: Puntos de juego
+    score: Puntuación Z
+  legend:
+    s1: "S1: rango en la clasificación de medallas. Mínimo: 1"
+    s2: "S2: rango en la clasificación de puntos / 10. Mínimo: 0.1"
+    s3: "S3: rango en la clasificación de insignias / 10. Mínimo: 0.1"
+    s4: "S4: rango local (dentro del grupo de candidatos) en el ratio de pruebas. Mínimo: 1"
+    s5: "S5: rango local en el ratio de platino. Mínimo: 1"
+    s6: "S6: rango local en el ratio de medallas (oro/plata/bronce). Mínimo: 1"
+    s7: "S7: rango local en el ratio de Master Badge. Mínimo: 1"
+    s8: "S8: rango medio en todos los juegos, redondeado a 2 decimales. Mínimo: 1"
+    s9: "S9: rango local en el ratio de puntos de juego por juego. Mínimo: 1"
+    s10: "S10: rango en la clasificación de puntos de juego / 5. Mínimo: 0.2"
+    score: "Puntuación Z: suma de S1 a S10, menos 7.4"
+  no_candidates: No se encontraron candidatos elegibles para la Clasificación Z.
+
 ranking:
   top_players:
     player: Jugador
