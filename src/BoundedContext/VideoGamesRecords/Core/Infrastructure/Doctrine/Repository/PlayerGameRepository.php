@@ -141,4 +141,26 @@ class PlayerGameRepository extends DefaultRepository
             ->getQuery()
             ->getSingleScalarResult();
     }
+
+    /**
+     * Counts the games a player has "completed": a score posted on every non-DLC
+     * chart of the game (Group.nbChart is the cached per-group chart count).
+     */
+    public function countCompletedGames(Player $player): int
+    {
+        return (int) $this->createQueryBuilder('pg')
+            ->select('COUNT(pg.game)')
+            ->where('pg.player = :player')
+            ->andWhere('pg.nbChartWithoutDlc > 0')
+            ->andWhere(
+                'pg.nbChartWithoutDlc = (
+                    SELECT SUM(gr.nbChart)
+                    FROM App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\Group gr
+                    WHERE gr.game = pg.game AND gr.isDlc = false
+                )'
+            )
+            ->setParameter('player', $player)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
 }

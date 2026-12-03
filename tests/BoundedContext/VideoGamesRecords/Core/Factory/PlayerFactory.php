@@ -35,6 +35,7 @@ final class PlayerFactory extends PersistentObjectFactory
             'nbChartMax' => 0,
             'nbChartWithPlatform' => 0,
             'nbChartDisabled' => 0,
+            'nbGameCompleted' => 0,
             'lastLogin' => self::faker()->optional()->dateTimeBetween('-1 year'),
             'nbConnexion' => self::faker()->numberBetween(0, 1000),
             'boolMaj' => false,

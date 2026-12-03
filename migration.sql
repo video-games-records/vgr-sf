@@ -51,3 +51,43 @@ CREATE TABLE vgr_group_message_broadcast (
     updated_at       DATETIME NOT NULL,
     INDEX idx_group_message_broadcast_group (group_type, group_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Feature: player-nb-game-completed
+-- Counter: number of games where the player posted a score on every non-DLC chart.
+-- First step towards a future tiered badge (thresholds not decided yet).
+ALTER TABLE vgr_player ADD COLUMN nb_game_completed INT NOT NULL DEFAULT 0;
+
+-- One-off backfill: populate nb_game_completed from existing vgr_player_game data
+-- (same logic as PlayerGameRepository::countCompletedGames). Run once after the
+-- ALTER TABLE above; the column then keeps itself up to date via UpdatePlayerDataHandler.
+UPDATE vgr_player p
+LEFT JOIN (
+    SELECT pg.player_id, COUNT(*) AS nb
+    FROM vgr_player_game pg
+    INNER JOIN (
+        SELECT game_id, SUM(nb_chart) AS total_nb_chart
+        FROM vgr_group
+        WHERE is_dlc = 0
+        GROUP BY game_id
+    ) g ON g.game_id = pg.game_id
+    WHERE pg.nb_chart_without_dlc > 0
+      AND pg.nb_chart_without_dlc = g.total_nb_chart
+    GROUP BY pg.player_id
+) completed ON completed.player_id = p.id
+SET p.nb_game_completed = COALESCE(completed.nb, 0);
+
+-- 11 tiered badges for the new GameCompleted type (picture left at the Badge
+-- entity default; update via BadgeAdmin once artwork exists). Awarded by the
+-- existing daily cron vgr:badge:update-simple (idempotent, additive only).
+INSERT INTO vgr_badge (dtype, type, picture, value, nb_player) VALUES
+    ('Badge', 'GameCompleted', 'default.gif', 1, 0),
+    ('Badge', 'GameCompleted', 'default.gif', 5, 0),
+    ('Badge', 'GameCompleted', 'default.gif', 10, 0),
+    ('Badge', 'GameCompleted', 'default.gif', 25, 0),
+    ('Badge', 'GameCompleted', 'default.gif', 50, 0),
+    ('Badge', 'GameCompleted', 'default.gif', 75, 0),
+    ('Badge', 'GameCompleted', 'default.gif', 100, 0),
+    ('Badge', 'GameCompleted', 'default.gif', 125, 0),
+    ('Badge', 'GameCompleted', 'default.gif', 150, 0),
+    ('Badge', 'GameCompleted', 'default.gif', 175, 0),
+    ('Badge', 'GameCompleted', 'default.gif', 200, 0);

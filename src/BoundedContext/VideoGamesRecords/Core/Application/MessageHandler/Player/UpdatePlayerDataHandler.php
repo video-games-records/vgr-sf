@@ -14,6 +14,7 @@ use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\Player;
 use App\BoundedContext\VideoGamesRecords\Core\Application\Message\Player\UpdatePlayerCountryRank;
 use App\BoundedContext\VideoGamesRecords\Core\Application\Message\Player\UpdatePlayerData;
 use App\BoundedContext\VideoGamesRecords\Core\Application\Message\Player\UpdatePlayerRank;
+use App\BoundedContext\VideoGamesRecords\Core\Infrastructure\Doctrine\Repository\PlayerGameRepository;
 use Zenstruck\Messenger\Monitor\Stamp\DescriptionStamp;
 
 #[AsMessageHandler]
@@ -22,6 +23,7 @@ readonly class UpdatePlayerDataHandler
     public function __construct(
         private EntityManagerInterface $em,
         private MessageBusInterface $bus,
+        private PlayerGameRepository $playerGameRepository,
     ) {
     }
 
@@ -170,6 +172,9 @@ readonly class UpdatePlayerDataHandler
 
         $nb = $query->getSingleScalarResult();
         $player->setNbChartWithPlatform((int) $nb);
+
+        // 5 nbGameCompleted
+        $player->setNbGameCompleted($this->playerGameRepository->countCompletedGames($player));
 
         $this->em->persist($player);
         $this->em->flush();

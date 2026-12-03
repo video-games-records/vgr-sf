@@ -239,6 +239,7 @@ player:
       chart_title: Records Badges
       proof_title: Proof Badges
       donation_title: Donation Badges
+      game_completed_title: Game Completed Badges
       value: Valeur
       obtained: Obtenu le
       no_badges: Aucun badge pour le moment

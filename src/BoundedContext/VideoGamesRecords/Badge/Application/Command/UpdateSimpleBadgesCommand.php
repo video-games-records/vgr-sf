@@ -14,7 +14,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 
 #[AsCommand(
     name: 'vgr:badge:update-simple',
-    description: 'Assign simple quantity-based badges (Connexion, VgrChart, VgrProof, Don) to players'
+    description: 'Assign simple quantity-based badges (Connexion, VgrChart, VgrProof, Don, GameCompleted) to players'
 )]
 class UpdateSimpleBadgesCommand extends Command
 {
@@ -44,6 +44,7 @@ class UpdateSimpleBadgesCommand extends Command
             'VgrChart'  => 'nb_chart',
             'VgrProof'  => 'nb_chart_proven',
             'Don'       => 'donation',
+            'GameCompleted' => 'nb_game_completed',
         ];
 
         foreach ($types as $type => $column) {

@@ -45,4 +45,24 @@ class UpdateSimpleBadgesCommandTest extends KernelTestCase
         $this->assertInstanceOf(PlayerBadgeRepository::class, $playerBadgeRepository);
         $this->assertCount(1, $playerBadgeRepository->getDonationBadgesDataForPlayer($player));
     }
+
+    public function testCommandAssignsGameCompletedBadgesToPlayersWhoReachedTheThreshold(): void
+    {
+        BadgeFactory::new()->withType(BadgeType::GAME_COMPLETED)->withValue(1)->create();
+        BadgeFactory::new()->withType(BadgeType::GAME_COMPLETED)->withValue(5)->create();
+        BadgeFactory::new()->withType(BadgeType::GAME_COMPLETED)->withValue(10)->create();
+        $player = PlayerFactory::new()->with(['nbGameCompleted' => 5])->create();
+
+        $application = new Application($this->testKernel);
+        $command = $application->find('vgr:badge:update-simple');
+        $commandTester = new CommandTester($command);
+        $commandTester->execute([]);
+
+        $commandTester->assertCommandIsSuccessful();
+        $this->assertStringContainsString('GameCompleted', $commandTester->getDisplay());
+
+        $playerBadgeRepository = static::getContainer()->get(PlayerBadgeRepository::class);
+        $this->assertInstanceOf(PlayerBadgeRepository::class, $playerBadgeRepository);
+        $this->assertCount(2, $playerBadgeRepository->getGameCompletedBadgesDataForPlayer($player));
+    }
 }

@@ -60,6 +60,9 @@ player:
       proofs: Prove
       messages: Messaggi del Forum
 
+    badges:
+      game_completed_title: Distintivi Giochi Completati
+
     last_scores:
       title: Ultimi Punteggi
       advanced_search: Ricerca Avanzata

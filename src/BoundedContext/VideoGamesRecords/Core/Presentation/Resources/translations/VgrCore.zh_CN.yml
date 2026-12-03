@@ -60,6 +60,9 @@ player:
       proofs: 证明
       messages: 论坛消息
 
+    badges:
+      game_completed_title: 游戏完成徽章
+
     last_scores:
       title: 最新分数
       advanced_search: 高级搜索

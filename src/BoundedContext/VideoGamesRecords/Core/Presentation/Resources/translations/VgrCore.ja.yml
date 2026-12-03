@@ -60,6 +60,9 @@ player:
       proofs: 証明
       messages: フォーラムメッセージ
 
+    badges:
+      game_completed_title: ゲームコンプリートバッジ
+
     last_scores:
       title: 最新スコア
       advanced_search: 詳細検索

@@ -295,6 +295,14 @@ class PlayerBadgeRepository extends DefaultRepository
     }
 
     /**
+     * @return array<array{badgeId: int, badgeValue: int, createdAt: \DateTime}>
+     */
+    public function getGameCompletedBadgesDataForPlayer(Player $player): array
+    {
+        return $this->getBadgesDataForPlayer($player, BadgeType::GAME_COMPLETED);
+    }
+
+    /**
      * Assigns to a player every badge of the given simple quantity-based type (Connexion, VgrChart,
      * VgrProof, Don, ...) whose threshold is reached by $counterValue and that the player does not
      * already hold. Idempotent: only ever adds, never revokes (these counters only increase).

@@ -60,6 +60,9 @@ player:
       proofs: Beweise
       messages: Forumsbeiträge
 
+    badges:
+      game_completed_title: Abzeichen für abgeschlossene Spiele
+
     last_scores:
       title: Letzte Scores
       advanced_search: Erweiterte Suche

@@ -9,6 +9,7 @@ enum BadgeType: string
     case CONNEXION = 'Connexion';
     case DON = 'Don';
     case FORUM = 'Forum';
+    case GAME_COMPLETED = 'GameCompleted';
     case INSCRIPTION = 'Inscription';
     case MASTER = 'Master';
     case PLATFORM = 'Platform';

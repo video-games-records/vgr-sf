@@ -112,6 +112,9 @@ class Player
     #[ORM\Column(nullable: false, options: ['default' => 0])]
     private int $nbChartDisabled = 0;
 
+    #[ORM\Column(nullable: false, options: ['default' => 0])]
+    private int $nbGameCompleted = 0;
+
     #[ORM\Column(nullable: true)]
     protected ?DateTime $lastLogin = null;
 
@@ -273,6 +276,17 @@ class Player
     public function getNbChartDisabled(): int
     {
         return $this->nbChartDisabled;
+    }
+
+    public function setNbGameCompleted(int $nbGameCompleted): static
+    {
+        $this->nbGameCompleted = $nbGameCompleted;
+        return $this;
+    }
+
+    public function getNbGameCompleted(): int
+    {
+        return $this->nbGameCompleted;
     }
 
     public function getLastLogin(): ?DateTime
