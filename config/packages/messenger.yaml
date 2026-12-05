@@ -154,6 +154,8 @@ framework:
             App\BoundedContext\VideoGamesRecords\Core\Application\Message\Game\CopyGame: async
             #Group
             App\BoundedContext\VideoGamesRecords\Core\Application\Message\Group\CopyGroup: async
+            #Player
+            App\BoundedContext\VideoGamesRecords\Core\Application\Message\Player\DeletePlayerScores: async
 
 
 when@dev:

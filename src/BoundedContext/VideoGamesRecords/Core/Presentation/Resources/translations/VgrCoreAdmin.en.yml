@@ -317,6 +317,12 @@ rule:
 
 player:
   label: Players
+  delete_scores:
+    button: Delete all scores
+    confirm: 'Delete ALL scores of %pseudo% (%count% scores) and ALL their proofs (pictures rows included, files must be removed manually from storage)? Rankings will be recomputed asynchronously. This cannot be undone.'
+    flash:
+      queued: 'Deletion of the scores of %pseudo% has been queued, rankings will be updated shortly.'
+      denied: 'Only a super admin can delete all scores of a player.'
   form:
     id: ID
     pseudo: Pseudo

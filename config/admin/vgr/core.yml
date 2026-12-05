@@ -106,6 +106,7 @@ services:
         label: "player.label"
     calls:
       - [ setTemplate, [ 'show', '@@VideoGamesRecordsCore/admin/object/player/show.html.twig' ] ]
+      - [ setSecurity, [ '@security.helper' ] ]
       - [ setTranslationDomain, [ 'VgrCoreAdmin' ] ]
       - [ setPlayerBadgeRepository, [ '@App\BoundedContext\VideoGamesRecords\Badge\Infrastructure\Doctrine\Repository\PlayerBadgeRepository' ] ]
 

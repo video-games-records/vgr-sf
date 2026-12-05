@@ -317,6 +317,12 @@ rule:
 
 player:
   label: Joueurs
+  delete_scores:
+    button: Supprimer tous les scores
+    confirm: 'Supprimer TOUS les scores de %pseudo% (%count% scores) et TOUTES ses preuves (lignes image incluses, les fichiers sont à supprimer à la main sur le stockage) ? Les classements seront recalculés en asynchrone. Action irréversible.'
+    flash:
+      queued: 'La suppression des scores de %pseudo% est en file, les classements vont être mis à jour.'
+      denied: 'Seul un super admin peut supprimer tous les scores d''un joueur.'
   form:
     id: ID
     pseudo: Pseudo

@@ -72,7 +72,19 @@ class PlayerAdmin extends BaseAdmin
             ->remove('export')
             ->remove('delete');
         $collection
-            ->add('maj', $this->getRouterIdParameter() . '/maj');
+            ->add('maj', $this->getRouterIdParameter() . '/maj')
+            ->add('delete-scores', $this->getRouterIdParameter() . '/delete-scores');
+    }
+
+    public function configureActionButtons(array $buttonList, string $action, ?object $object = null): array
+    {
+        if (in_array($action, ['show', 'edit'], true) && $object && $this->getSecurity()->isGranted(self::ROLE_SUPER_ADMIN)) {
+            $buttonList['delete-scores'] = [
+                'template' => '@VideoGamesRecordsCore/admin/object/player/btn.delete_scores.html.twig',
+            ];
+        }
+
+        return parent::configureActionButtons($buttonList, $action, $object);
     }
 
     /**
