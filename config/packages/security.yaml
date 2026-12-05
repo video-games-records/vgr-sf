@@ -15,12 +15,16 @@ security:
             security: false
 
         audit:
+            user_checker: App\BoundedContext\User\Infrastructure\Security\UserChecker
+            user_checker_on_refresh: true
             lazy: true
             pattern: /audit(.*)
             provider: app_user_provider
             context: user
 
         admin:
+            user_checker: App\BoundedContext\User\Infrastructure\Security\UserChecker
+            user_checker_on_refresh: true
             lazy: true
             pattern: /admin(.*)
             provider: app_user_provider
@@ -46,6 +50,7 @@ security:
                 interval: '15 minutes'
 
         api:
+            user_checker: App\BoundedContext\User\Infrastructure\Security\UserChecker
             pattern: ^/api
             stateless: true
             entry_point: jwt
@@ -61,6 +66,8 @@ security:
                 interval: '15 minutes'
 
         main:
+            user_checker: App\BoundedContext\User\Infrastructure\Security\UserChecker
+            user_checker_on_refresh: true
             lazy: true
             provider: app_user_provider
             context: user
