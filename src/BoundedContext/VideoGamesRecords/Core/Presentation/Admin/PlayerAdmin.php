@@ -7,6 +7,7 @@ namespace App\BoundedContext\VideoGamesRecords\Core\Presentation\Admin;
 use App\BoundedContext\VideoGamesRecords\Badge\Domain\ValueObject\BadgeType;
 use App\BoundedContext\VideoGamesRecords\Badge\Infrastructure\Doctrine\Repository\PlayerBadgeRepository;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\Player;
+use App\BoundedContext\VideoGamesRecords\Core\Domain\ValueObject\PlayerScoreBanEnum;
 use App\SharedKernel\Presentation\Admin\BaseAdmin;
 use Doctrine\ORM\EntityManager;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
@@ -15,8 +16,11 @@ use Sonata\AdminBundle\Form\FormMapper;
 use Sonata\AdminBundle\Form\Type\ModelListType;
 use Sonata\AdminBundle\Route\RouteCollectionInterface;
 use Sonata\AdminBundle\Show\ShowMapper;
+use Sonata\DoctrineORMAdminBundle\Filter\ChoiceFilter;
 use Sonata\DoctrineORMAdminBundle\Filter\NullFilter;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\EnumType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 
@@ -106,6 +110,14 @@ class PlayerAdmin extends BaseAdmin
                 ]
             ])
             ->add('status', null, ['label' => 'player.form.status'])
+            ->add('scoreBan', EnumType::class, [
+                'class' => PlayerScoreBanEnum::class,
+                'label' => 'player.form.scoreBan',
+                'required' => false,
+                'placeholder' => 'player.form.scoreBan_none',
+                'choice_label' => fn (PlayerScoreBanEnum $ban) => 'player.scoreBan.' . $ban->value,
+                'help' => 'player.form.scoreBan_help',
+            ])
             ->add('boolMaj', CheckboxType::class, [
                 'label' => 'player.form.boolMaj',
                 'required' => false,
@@ -148,6 +160,17 @@ class PlayerAdmin extends BaseAdmin
             ->add('id', null, ['label' => 'player.filter.id'])
             ->add('pseudo', null, ['label' => 'player.filter.pseudo'])
             ->add('status', null, ['label' => 'player.filter.status'])
+            ->add('scoreBan', ChoiceFilter::class, [
+                'label' => 'player.filter.scoreBan',
+                'field_type' => ChoiceType::class,
+                'field_options' => [
+                    'choices' => [
+                        'player.scoreBan.manual' => PlayerScoreBanEnum::MANUAL->value,
+                        'player.scoreBan.auto' => PlayerScoreBanEnum::AUTO->value,
+                    ],
+                    'multiple' => false,
+                ],
+            ])
             ->add('twitch', NullFilter::class, ['label' => 'player.filter.twitch'])
             ->add('youtube', NullFilter::class, ['label' => 'player.filter.youtube'])
             ->add('website', NullFilter::class, ['label' => 'player.filter.website'])
@@ -163,6 +186,7 @@ class PlayerAdmin extends BaseAdmin
             ->addIdentifier('id', null, ['label' => 'player.list.id'])
             ->add('pseudo', null, ['label' => 'player.list.pseudo'])
             ->add('status', null, ['label' => 'player.list.status'])
+            ->add('scoreBan', null, ['label' => 'player.list.scoreBan'])
             ->add('twitch', null, ['label' => 'player.list.twitch'])
             ->add('youtube', null, ['label' => 'player.list.youtube'])
             ->add('slug', null, ['label' => 'player.list.slug'])
@@ -187,6 +211,8 @@ class PlayerAdmin extends BaseAdmin
                 ->add('id', null, ['label' => 'player.show.id'])
                 ->add('pseudo', null, ['label' => 'player.show.pseudo'])
                 ->add('status', null, ['label' => 'player.show.status'])
+                ->add('scoreBan', null, ['label' => 'player.show.scoreBan'])
+                ->add('scoreBannedAt', null, ['label' => 'player.show.scoreBannedAt'])
                 ->add('country', null, ['label' => 'player.show.country'])
                 ->add('team', null, ['label' => 'player.show.team'])
                 ->add('website', null, ['label' => 'player.show.website'])

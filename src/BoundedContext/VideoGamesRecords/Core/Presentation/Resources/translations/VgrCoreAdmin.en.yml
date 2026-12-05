@@ -316,6 +316,9 @@ rule:
     text: Text
 
 player:
+  scoreBan:
+    manual: Manual
+    auto: Auto (not enough proofs)
   label: Players
   delete_scores:
     button: Delete all scores
@@ -327,6 +330,9 @@ player:
     id: ID
     pseudo: Pseudo
     status: Status
+    scoreBan: Score submission ban
+    scoreBan_none: 'None (can submit scores)'
+    scoreBan_help: 'Manual: set and lifted by staff only. Auto: managed daily by the vgr:player:update-score-ban command (not enough proofs).'
     boolMaj: Update Required
     hasDonate: Has Donate
     donation: Donation
@@ -336,6 +342,7 @@ player:
     id: ID
     pseudo: Pseudo
     status: Status
+    scoreBan: Score submission ban
     twitch: Twitch (null)
     youtube: YouTube (null)
     website: Website (null)
@@ -344,6 +351,7 @@ player:
     id: ID
     pseudo: Pseudo
     status: Status
+    scoreBan: Score ban
     twitch: Twitch
     youtube: YouTube
     slug: Slug
@@ -351,6 +359,8 @@ player:
     id: ID
     pseudo: Pseudo
     status: Status
+    scoreBan: Score submission ban
+    scoreBannedAt: Banned since
     country: Country
     team: Team
     website: Website

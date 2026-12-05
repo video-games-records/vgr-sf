@@ -15,7 +15,6 @@ use App\BoundedContext\VideoGamesRecords\Badge\Domain\Entity\PlayerBadge;
 #[AsEntityListener(event: Events::postPersist, method: 'createPlayer', entity: User::class)]
 readonly class CreatePlayerListener
 {
-    public const int GROUP_PLAYER = 2;
     public const int BADGE_REGISTER = 1;
 
     public function __construct(
@@ -25,13 +24,6 @@ readonly class CreatePlayerListener
 
     public function createPlayer(User $user): void
     {
-        // Role Player (only if the group exists)
-        $group = $this->em
-            ->find('App\BoundedContext\User\Domain\Entity\Group', self::GROUP_PLAYER);
-        if ($group) {
-            $user->addGroup($group);
-        }
-
         // Player
         $player = new Player();
         $player->setId($user->getId());

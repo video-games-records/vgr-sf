@@ -65,7 +65,7 @@ use App\BoundedContext\VideoGamesRecords\Core\Presentation\Api\Controller\Player
             validate: false,
             write: false,
             serialize: false,
-            security: "is_granted('ROLE_PLAYER')",
+            security: "is_granted('PLAYER_SUBMIT_SCORE')",
             openapi: new Model\Operation(
                 tags: ['PlayerChart'],
                 summary: 'Bulk create or update player scores',

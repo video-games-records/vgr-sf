@@ -60,7 +60,7 @@
                         </div>
                     </div>
                 </div>
-                {% if is_granted('ROLE_USER') %}
+                {% if is_granted('PLAYER_SUBMIT_SCORE') %}
                     <div class="card-body">
                         <a href="{{ path('vgr_chart_score', {id: game.id, slug: game.slug, groupId: group.id, groupSlug: group.slug, chartId: chart.id, chartSlug: chart.slug}) }}" class="btn btn-success">
                             <i class="bi bi-plus-circle"></i> {{ 'chart.show.submit_score'|trans }}

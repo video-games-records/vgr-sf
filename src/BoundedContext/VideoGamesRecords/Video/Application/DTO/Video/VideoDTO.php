@@ -94,7 +94,7 @@ use App\BoundedContext\VideoGamesRecords\Video\Presentation\Api\Controller\Video
             validate: false,
             write: false,
             serialize: false,
-            security: "is_granted('ROLE_PLAYER')",
+            security: "is_granted('PLAYER_SUBMIT_SCORE')",
             openapi: new Model\Operation(
                 tags: ['Video'],
                 summary: 'Create a video',

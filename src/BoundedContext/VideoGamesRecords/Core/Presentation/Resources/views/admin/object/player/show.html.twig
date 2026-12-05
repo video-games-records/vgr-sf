@@ -15,6 +15,13 @@
                         </span>
                     </h3>
                     <div class="box-tools pull-right">
+                        {% if object.getScoreBan() %}
+                            <span class="label label-danger">
+                                <i class="fa fa-ban"></i>
+                                {% trans %}player.show.scoreBan{% endtrans %} : {{ ('player.scoreBan.' ~ object.getScoreBan().value)|trans }}
+                                {% if object.getScoreBannedAt() %}({{ object.getScoreBannedAt()|user_date('d/m/Y') }}){% endif %}
+                            </span>
+                        {% endif %}
                         <span class="label label-info">ID: {{ object.getId() }}</span>
                         {% if object.getCreatedAt() %}
                             <span class="label label-default">

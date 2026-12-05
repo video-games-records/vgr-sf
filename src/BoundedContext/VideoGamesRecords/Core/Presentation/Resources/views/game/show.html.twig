@@ -62,7 +62,7 @@
         {# Main Content Column #}
         <div class="col-lg-9">
             {# Submit Scores Button #}
-            {% if is_granted('ROLE_USER') %}
+            {% if is_granted('PLAYER_SUBMIT_SCORE') %}
                 <div class="mb-4">
                     <a href="{{ path('vgr_game_scores', {id: game.id, slug: game.slug}) }}" class="btn btn-success">
                         <i class="bi bi-plus-circle"></i> {{ 'game.show.submit_scores'|trans }}

@@ -265,3 +265,11 @@ badge:
     until: Fino a
     active: Attivo
     no_history: Nessuna cronologia disponibile.
+
+score_ban:
+  banner:
+    title: "Invio dei punteggi sospeso"
+    auto: "I tuoi punteggi sono stati sospesi automaticamente perché troppo pochi sono provati (servono meno di 30 punteggi non provati e, oltre 300 punteggi, almeno l'1% di punteggi provati). Invia le prove dei tuoi punteggi: la sospensione viene revocata automaticamente entro 24 ore quando rispetti di nuovo la regola."
+    my_proofs: "Invia le mie prove"
+    manual: "L'invio dei tuoi punteggi è stato sospeso dallo staff."
+    contact: "Contatta lo staff"

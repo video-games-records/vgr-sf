@@ -265,3 +265,11 @@ badge:
     until: Bis
     active: Aktiv
     no_history: Noch kein Verlauf verfügbar.
+
+score_ban:
+  banner:
+    title: "Einreichen von Punktzahlen gesperrt"
+    auto: "Ihre Punktzahlen wurden automatisch gesperrt, weil zu wenige davon nachgewiesen sind (erforderlich sind weniger als 30 nicht nachgewiesene Punktzahlen und ab 300 Punktzahlen mindestens 1 % nachgewiesene). Reichen Sie Nachweise für Ihre Punktzahlen ein: Die Sperre wird innerhalb von 24 Stunden automatisch aufgehoben, sobald Sie die Regel wieder erfüllen."
+    my_proofs: "Meine Nachweise senden"
+    manual: "Das Einreichen Ihrer Punktzahlen wurde vom Team gesperrt."
+    contact: "Das Team kontaktieren"

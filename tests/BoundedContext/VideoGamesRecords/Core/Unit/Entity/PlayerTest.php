@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\BoundedContext\VideoGamesRecords\Core\Unit\Entity;
 
 use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\Player;
+use App\BoundedContext\VideoGamesRecords\Core\Domain\ValueObject\PlayerScoreBanEnum;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\ValueObject\PlayerStatusEnum;
 use App\BoundedContext\VideoGamesRecords\Team\Domain\Entity\Team;
 use DateTime;
@@ -567,5 +568,40 @@ class PlayerTest extends TestCase
     public function testIsLeaderReturnsFalseWhenNoTeam(): void
     {
         $this->assertFalse($this->player->isLeader());
+    }
+
+    public function testPlayerCanSubmitScoresByDefault(): void
+    {
+        $this->assertNull($this->player->getScoreBan());
+        $this->assertNull($this->player->getScoreBannedAt());
+        $this->assertTrue($this->player->canSubmitScores());
+    }
+
+    public function testScoreBanSetsDateAndForbidsSubmission(): void
+    {
+        $this->player->setScoreBan(PlayerScoreBanEnum::AUTO);
+
+        $this->assertSame(PlayerScoreBanEnum::AUTO, $this->player->getScoreBan());
+        $this->assertInstanceOf(DateTime::class, $this->player->getScoreBannedAt());
+        $this->assertFalse($this->player->canSubmitScores());
+    }
+
+    public function testScoreBanDateIsKeptWhenBanIsUnchanged(): void
+    {
+        $this->player->setScoreBan(PlayerScoreBanEnum::MANUAL);
+        $bannedAt = $this->player->getScoreBannedAt();
+
+        $this->player->setScoreBan(PlayerScoreBanEnum::MANUAL);
+
+        $this->assertSame($bannedAt, $this->player->getScoreBannedAt());
+    }
+
+    public function testScoreUnbanClearsDate(): void
+    {
+        $this->player->setScoreBan(PlayerScoreBanEnum::MANUAL);
+        $this->player->setScoreBan(null);
+
+        $this->assertNull($this->player->getScoreBannedAt());
+        $this->assertTrue($this->player->canSubmitScores());
     }
 }

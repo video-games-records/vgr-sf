@@ -265,3 +265,11 @@ badge:
     until: Até
     active: Ativo
     no_history: Nenhum histórico disponível ainda.
+
+score_ban:
+  banner:
+    title: "Envio de pontuações suspenso"
+    auto: "Suas pontuações foram suspensas automaticamente porque poucas delas estão comprovadas (são necessárias menos de 30 pontuações não comprovadas e, acima de 300 pontuações, pelo menos 1% comprovadas). Envie provas das suas pontuações: a suspensão é removida automaticamente em até 24 horas assim que você voltar a cumprir a regra."
+    my_proofs: "Enviar minhas provas"
+    manual: "O envio das suas pontuações foi suspenso pela equipe."
+    contact: "Contatar a equipe"

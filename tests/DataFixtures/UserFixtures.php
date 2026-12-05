@@ -26,7 +26,6 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
 
         $this->addReference('user1', $adminUser);
         $this->addReference('user2', $regularUser);
-        $this->addReference('group_player', GroupStory::player());
         $this->addReference('group_admin', GroupStory::admin());
     }
 

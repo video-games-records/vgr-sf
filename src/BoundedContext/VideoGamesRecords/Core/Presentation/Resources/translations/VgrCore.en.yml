@@ -542,3 +542,11 @@ badge:
     until: Until
     active: Active
     no_history: No history available yet.
+
+score_ban:
+  banner:
+    title: "Score submission suspended"
+    auto: "Your scores have been automatically suspended because too few of them are proven (fewer than 30 unproved scores and, beyond 300 scores, at least 1% proven scores are required). Send proofs for your scores: the suspension is lifted automatically within 24 hours once you meet the rule again."
+    my_proofs: "Send my proofs"
+    manual: "Your score submission has been suspended by the staff."
+    contact: "Contact the staff"

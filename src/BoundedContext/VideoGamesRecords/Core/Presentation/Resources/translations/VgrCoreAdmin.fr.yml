@@ -316,6 +316,9 @@ rule:
     text: Texte
 
 player:
+  scoreBan:
+    manual: Manuel
+    auto: Auto (pas assez de preuves)
   label: Joueurs
   delete_scores:
     button: Supprimer tous les scores
@@ -327,6 +330,9 @@ player:
     id: ID
     pseudo: Pseudo
     status: Statut
+    scoreBan: Blocage de la soumission de scores
+    scoreBan_none: 'Aucun (peut soumettre des scores)'
+    scoreBan_help: 'Manuel : posé et levé uniquement par le staff. Auto : géré chaque jour par la commande vgr:player:update-score-ban (pas assez de preuves).'
     boolMaj: Mise à jour requise
     hasDonate: A fait un don
     donation: Don (montant)
@@ -336,6 +342,7 @@ player:
     id: ID
     pseudo: Pseudo
     status: Statut
+    scoreBan: Blocage des scores
     twitch: Twitch (vide)
     youtube: YouTube (vide)
     website: Site web (vide)
@@ -344,6 +351,7 @@ player:
     id: ID
     pseudo: Pseudo
     status: Statut
+    scoreBan: Blocage scores
     twitch: Twitch
     youtube: YouTube
     slug: Slug
@@ -351,6 +359,8 @@ player:
     id: ID
     pseudo: Pseudo
     status: Statut
+    scoreBan: Blocage de la soumission de scores
+    scoreBannedAt: Bloqué depuis
     country: Pays
     team: Équipe
     website: Site web

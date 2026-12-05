@@ -13,6 +13,7 @@ use Gedmo\Timestampable\Traits\TimestampableEntity;
 use Symfony\Component\Validator\Constraints as Assert;
 use App\BoundedContext\VideoGamesRecords\Core\Infrastructure\Doctrine\Repository\PlayerRepository;
 use App\BoundedContext\VideoGamesRecords\Shared\Domain\Traits\Entity\AverageChartRankTrait;
+use App\BoundedContext\VideoGamesRecords\Core\Domain\ValueObject\PlayerScoreBanEnum;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\ValueObject\PlayerStatusEnum;
 use App\BoundedContext\VideoGamesRecords\Shared\Domain\Traits\Entity\AverageGameRankTrait;
 use App\BoundedContext\VideoGamesRecords\Shared\Domain\Traits\Entity\ChartRank0Trait;
@@ -139,6 +140,12 @@ class Player
 
     #[ORM\Column(enumType: PlayerStatusEnum::class)]
     private PlayerStatusEnum $status;
+
+    #[ORM\Column(length: 10, nullable: true, enumType: PlayerScoreBanEnum::class)]
+    private ?PlayerScoreBanEnum $scoreBan = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?DateTime $scoreBannedAt = null;
 
     #[ORM\Column(length: 128)]
     #[Gedmo\Slug(fields: ['pseudo'])]
@@ -379,6 +386,34 @@ class Player
     public function getStatus(): PlayerStatusEnum
     {
         return $this->status;
+    }
+
+    public function getScoreBan(): ?PlayerScoreBanEnum
+    {
+        return $this->scoreBan;
+    }
+
+    /**
+     * Ban (or unban with null) the player from submitting scores.
+     * The ban date is only reset when the ban state actually changes.
+     */
+    public function setScoreBan(?PlayerScoreBanEnum $scoreBan): static
+    {
+        if ($scoreBan !== $this->scoreBan) {
+            $this->scoreBannedAt = $scoreBan === null ? null : new DateTime();
+        }
+        $this->scoreBan = $scoreBan;
+        return $this;
+    }
+
+    public function getScoreBannedAt(): ?DateTime
+    {
+        return $this->scoreBannedAt;
+    }
+
+    public function canSubmitScores(): bool
+    {
+        return $this->scoreBan === null;
     }
 
     /**

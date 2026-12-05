@@ -369,6 +369,26 @@
         {# Site Header with background image (V7 style) - Image only, no content #}
         <div class="site-header d-none d-md-block"></div>
 
+        {# Score submission ban banner (logged-in banned player) #}
+        {% set score_ban = app.user ? current_player_score_ban() : null %}
+        {% if score_ban %}
+            <div class="container mt-3">
+                <div class="alert {{ score_ban.value == 'manual' ? 'alert-danger' : 'alert-warning' }} d-flex align-items-start gap-2 mb-0" role="alert">
+                    <i class="bi bi-slash-circle fs-5"></i>
+                    <div>
+                        <strong>{{ 'score_ban.banner.title'|trans({}, 'VgrCore') }}</strong><br>
+                        {% if score_ban.value == 'auto' %}
+                            {{ 'score_ban.banner.auto'|trans({}, 'VgrCore') }}
+                            <a href="{{ path('vgr_my_proofs') }}" class="alert-link">{{ 'score_ban.banner.my_proofs'|trans({}, 'VgrCore') }}</a>
+                        {% else %}
+                            {{ 'score_ban.banner.manual'|trans({}, 'VgrCore') }}
+                            <a href="{{ path('static_contact') }}" class="alert-link">{{ 'score_ban.banner.contact'|trans({}, 'VgrCore') }}</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+
         {# Flash Messages #}
         {% for type, messages in app.flashes %}
             {% for message in messages %}

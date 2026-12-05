@@ -265,3 +265,11 @@ badge:
     until: Hasta
     active: Activo
     no_history: Aún no hay historial disponible.
+
+score_ban:
+  banner:
+    title: "Envío de puntuaciones suspendido"
+    auto: "Tus puntuaciones han sido suspendidas automáticamente porque muy pocas están probadas (se requieren menos de 30 puntuaciones no probadas y, a partir de 300 puntuaciones, al menos un 1 % probadas). Envía pruebas de tus puntuaciones: la suspensión se levanta automáticamente en 24 horas cuando vuelvas a cumplir la regla."
+    my_proofs: "Enviar mis pruebas"
+    manual: "El envío de tus puntuaciones ha sido suspendido por el staff."
+    contact: "Contactar con el staff"

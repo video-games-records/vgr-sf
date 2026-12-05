@@ -33,9 +33,6 @@ class Scheduler implements ScheduleProviderInterface
     {
         $schedule = new Schedule();
 
-        // APP
-        //$schedule->add(RecurringMessage::cron('0 22 * * *', new UpdateUserRole()));
-
         // DWH Updates - Using new DDD messages
         $schedule
             ->add(RecurringMessage::cron('5 0 * * *', new RedispatchMessage(new UpdateGame(), 'async')))
@@ -62,6 +59,9 @@ class Scheduler implements ScheduleProviderInterface
             // Generate sitemap.xml (daily at 4am)
             ->add(RecurringMessage::cron('0 4 * * *', new RunCommandMessage('app:generate-sitemap')))
 
+            // Ban/unban players from submitting scores based on their proof ratio (daily at 10pm)
+            ->add(RecurringMessage::cron('0 22 * * *', new RunCommandMessage('vgr:player:update-score-ban')))
+
             // Player-chart integrity check (weekly, Monday at 7am)
             ->add(RecurringMessage::cron('0 7 * * 1', new RunCommandMessage('vgr:player-chart:integrity-check')))
 
@@ -69,8 +69,7 @@ class Scheduler implements ScheduleProviderInterface
         /*
             ->add(RecurringMessage::cron('00 8 * * 1', new UpdateYoutubeData()))
             ->add(RecurringMessage::cron('00 22 * * * ', new UpdatePlayerBadge()))
-            ->add(RecurringMessage::cron('00 6,12,18 * * * ', new PurgeLostPosition()))
-            ->add(RecurringMessage::cron('00 6 * * * ', new DesactivateScore()))*/
+            ->add(RecurringMessage::cron('00 6,12,18 * * * ', new PurgeLostPosition()))*/
         ;
 
         // PN-TWITCH

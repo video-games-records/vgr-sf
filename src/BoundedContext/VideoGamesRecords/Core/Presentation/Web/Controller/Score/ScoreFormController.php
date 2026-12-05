@@ -21,7 +21,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/{_locale}', requirements: ['_locale' => 'en|fr|de|it|ja|es|pt_BR|zh_CN'], defaults: ['_locale' => 'en'])]
-#[IsGranted('ROLE_PLAYER')]
+#[IsGranted('PLAYER_SUBMIT_SCORE')]
 class ScoreFormController extends AbstractLocalizedController
 {
     public function __construct(

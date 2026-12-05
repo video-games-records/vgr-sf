@@ -91,3 +91,20 @@ INSERT INTO vgr_badge (dtype, type, picture, value, nb_player) VALUES
     ('Badge', 'GameCompleted', 'default.gif', 150, 0),
     ('Badge', 'GameCompleted', 'default.gif', 175, 0),
     ('Badge', 'GameCompleted', 'default.gif', 200, 0);
+
+-- Feature: analyse-group-player (replace PLAYER / PlayerDisabled* user groups by vgr_player.score_ban)
+ALTER TABLE vgr_player
+    ADD COLUMN score_ban VARCHAR(10) DEFAULT NULL,
+    ADD COLUMN score_banned_at DATETIME DEFAULT NULL;
+
+-- Migrate existing bans (manual wins over auto); ban date unknown for legacy data
+UPDATE vgr_player p
+    JOIN pnu_user_group ug ON ug.user_id = p.user_id AND ug.group_id = 9
+    SET p.score_ban = 'auto';
+UPDATE vgr_player p
+    JOIN pnu_user_group ug ON ug.user_id = p.user_id AND ug.group_id = 10
+    SET p.score_ban = 'manual';
+
+-- Remove the groups 2 (PLAYER), 9 (PlayerDisabledAuto), 10 (PlayerDisabledManual)
+DELETE FROM pnu_user_group WHERE group_id IN (2, 9, 10);
+DELETE FROM pnu_group WHERE id IN (2, 9, 10);

@@ -25,7 +25,7 @@ abstract class AbstractWebFunctionalTestCase extends WebTestCase
 
     /**
      * Returns the fixture player user (user@local.fr).
-     * This user has ROLE_PLAYER via the Player group (id=2) assigned by CreatePlayerListener.
+     * Its player has no score ban, so it is granted PLAYER_SUBMIT_SCORE.
      * Returns the actual Doctrine entity for use with $client->loginUser().
      */
     protected function getPlayerUser(): User

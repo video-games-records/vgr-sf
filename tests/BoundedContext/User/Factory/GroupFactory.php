@@ -29,17 +29,6 @@ final class GroupFactory extends PersistentObjectFactory
     }
 
     /**
-     * Create the player group (id=2)
-     */
-    public static function player(): static
-    {
-        return static::new()->with([
-            'name' => 'Player',
-            'roles' => ['ROLE_PLAYER'],
-        ]);
-    }
-
-    /**
      * Create admin group
      */
     public static function admin(): static
