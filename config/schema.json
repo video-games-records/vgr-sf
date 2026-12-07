@@ -13036,7 +13036,8 @@
                         "properties": {
                             "handler": {
                                 "$ref": "#/$defs/types/scalar",
-                                "default": "sonata.admin.security.handler.noop"
+                                "default": null,
+                                "description": "Not setting it is deprecated. It falls back to \"sonata.admin.security.handler.noop\", which grants every action to everybody passing the firewall."
                             },
                             "information": {
                                 "$ref": "#/$defs/types/object_null",
@@ -13151,7 +13152,7 @@
                         },
                         "additionalProperties": false,
                         "default": {
-                            "handler": "sonata.admin.security.handler.noop",
+                            "handler": null,
                             "information": [],
                             "admin_permissions": [
                                 "CREATE",
