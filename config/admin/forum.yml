@@ -16,6 +16,7 @@ services:
     tags:
       - name: sonata.admin
         model_class: 'App\BoundedContext\Forum\Domain\Entity\Forum'
+        controller: App\BoundedContext\Forum\Presentation\Web\Controller\Admin\ForumAdminController
         manager_type: orm
         group: "group.forum"
         label: "forum.label"

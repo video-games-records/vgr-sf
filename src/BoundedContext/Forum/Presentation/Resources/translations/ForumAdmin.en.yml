@@ -21,6 +21,8 @@ category:
 
 forum:
     label: 'Forum'
+    delete:
+        not_empty: "Cannot delete this forum: it still contains %count% topic(s). Move or delete them first."
 
 topic:
     label: 'Topic'

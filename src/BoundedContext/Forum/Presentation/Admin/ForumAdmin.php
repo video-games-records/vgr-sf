@@ -29,6 +29,15 @@ class ForumAdmin extends AbstractAdmin
         $collection->remove('export');
     }
 
+    /**
+     * Batch delete bypasses ForumAdminController::preDelete (non-empty forum guard).
+     */
+    protected function configureBatchActions(array $actions): array
+    {
+        unset($actions['delete']);
+        return $actions;
+    }
+
     protected function configureFormFields(FormMapper $form): void
     {
         $form->add('id', TextType::class, ['label' => 'label.id', 'disabled' => true])

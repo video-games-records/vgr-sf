@@ -21,6 +21,8 @@ category:
 
 forum:
     label: 'Forum'
+    delete:
+        not_empty: "Impossible de supprimer ce forum : il contient encore %count% sujet(s). Déplacez-les ou supprimez-les d'abord."
 
 topic:
     label: 'Sujet'
