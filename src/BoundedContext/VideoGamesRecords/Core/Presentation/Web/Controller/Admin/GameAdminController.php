@@ -31,6 +31,8 @@ use App\BoundedContext\VideoGamesRecords\Core\Application\Message\Dispatcher\Ran
 use App\BoundedContext\VideoGamesRecords\Core\Application\Message\Game\CopyGame;
 use App\BoundedContext\VideoGamesRecords\Core\Application\Service\SendGameGroupMessageService;
 use App\BoundedContext\User\Domain\Entity\User;
+use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\PlayerChart;
+use App\BoundedContext\VideoGamesRecords\Proof\Domain\Entity\Picture;
 
 /**
  * @extends AbstractCRUDController<Game>
@@ -44,6 +46,42 @@ class GameAdminController extends AbstractCRUDController
         private readonly PictureUploadManager $pictureUploadManager,
         private readonly SendGameGroupMessageService $sendGameGroupMessageService,
     ) {
+    }
+
+    /**
+     * Deleting a game cascades in database to its groups, charts and scores, but not to
+     * proof pictures (FK vgr_picture.game_id): refuse a game that still has scores or
+     * pictures with an explicit message instead of the generic Sonata delete error.
+     */
+    protected function preDelete(Request $request, object $object): ?Response
+    {
+        $em = $this->getEntityManager();
+
+        $nbScore = (int) $em->createQueryBuilder()
+            ->select('COUNT(pc.id)')
+            ->from(PlayerChart::class, 'pc')
+            ->join('pc.chart', 'c')
+            ->join('c.group', 'g')
+            ->where('g.game = :game')
+            ->setParameter('game', $object)
+            ->getQuery()
+            ->getSingleScalarResult();
+        $nbPicture = $em->getRepository(Picture::class)->count(['game' => $object]);
+
+        if ($nbScore === 0 && $nbPicture === 0) {
+            return null;
+        }
+
+        $this->addFlash(
+            'sonata_flash_error',
+            $this->trans(
+                'game.delete.not_empty',
+                ['%nbScore%' => $nbScore, '%nbPicture%' => $nbPicture],
+                'VgrCoreAdmin'
+            )
+        );
+
+        return new RedirectResponse($this->admin->generateObjectUrl('show', $object));
     }
 
     /**

@@ -90,6 +90,8 @@ game:
     disabled: Désactivé
   action:
     upload_picture: Uploader une image
+  delete:
+    not_empty: "Impossible de supprimer ce jeu : il a encore %nbScore% score(s) et %nbPicture% image(s) de preuve."
   send_message:
     button: Envoyer un message aux joueurs
     form:

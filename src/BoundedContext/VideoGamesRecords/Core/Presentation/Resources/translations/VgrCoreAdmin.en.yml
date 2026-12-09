@@ -90,6 +90,8 @@ game:
     disabled: Disabled
   action:
     upload_picture: Upload picture
+  delete:
+    not_empty: "Cannot delete this game: it still has %nbScore% score(s) and %nbPicture% proof picture(s)."
   send_message:
     button: Send message to players
     form:

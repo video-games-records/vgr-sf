@@ -107,6 +107,15 @@ class GameAdmin extends BaseAdmin
     }
 
     /**
+     * Batch delete bypasses GameAdminController::preDelete (scores/pictures guard).
+     */
+    protected function configureBatchActions(array $actions): array
+    {
+        unset($actions['delete']);
+        return $actions;
+    }
+
+    /**
      * @param RouteCollectionInterface $collection
      */
     protected function configureRoutes(RouteCollectionInterface $collection): void
