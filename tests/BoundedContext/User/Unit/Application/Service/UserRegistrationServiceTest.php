@@ -89,7 +89,7 @@ class UserRegistrationServiceTest extends TestCase
         $user->method('setPlainPassword')->willReturnSelf();
 
         $user->expects($this->once())->method('setEnabled')->with(false);
-        $user->expects($this->once())->method('setConfirmationToken')->with($this->isType('string'));
+        $user->expects($this->once())->method('setConfirmationToken')->with($this->isString());
 
         $this->service->registerUser($user, autoEnable: false);
     }

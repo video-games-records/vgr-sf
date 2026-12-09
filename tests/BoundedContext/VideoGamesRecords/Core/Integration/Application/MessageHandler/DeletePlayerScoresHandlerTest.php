@@ -19,12 +19,10 @@ use App\Tests\BoundedContext\VideoGamesRecords\Core\Factory\PlayerFactory;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Zenstruck\Foundry\Test\Factories;
-use Zenstruck\Foundry\Test\ResetDatabase;
 
 class DeletePlayerScoresHandlerTest extends KernelTestCase
 {
     use Factories;
-    use ResetDatabase;
 
     private EntityManagerInterface $em;
     private DeletePlayerScoresHandler $handler;

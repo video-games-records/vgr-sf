@@ -8,12 +8,10 @@ use App\BoundedContext\VideoGamesRecords\Core\Infrastructure\Doctrine\Repository
 use App\Tests\BoundedContext\VideoGamesRecords\Core\Factory\PlayerFactory;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Zenstruck\Foundry\Test\Factories;
-use Zenstruck\Foundry\Test\ResetDatabase;
 
 class PlayerRepositoryTest extends KernelTestCase
 {
     use Factories;
-    use ResetDatabase;
 
     private PlayerRepository $repository;
 

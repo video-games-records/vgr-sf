@@ -15,12 +15,10 @@ use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Zenstruck\Foundry\Test\Factories;
-use Zenstruck\Foundry\Test\ResetDatabase;
 
 class PlayerGameRepositoryTest extends KernelTestCase
 {
     use Factories;
-    use ResetDatabase;
 
     private PlayerGameRepository $repository;
     private EntityManagerInterface $em;

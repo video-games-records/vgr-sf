@@ -10,12 +10,10 @@ use App\Tests\BoundedContext\VideoGamesRecords\Badge\Factory\BadgeFactory;
 use App\Tests\BoundedContext\VideoGamesRecords\Core\Factory\PlayerFactory;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Zenstruck\Foundry\Test\Factories;
-use Zenstruck\Foundry\Test\ResetDatabase;
 
 class PlayerBadgeRepositoryTest extends KernelTestCase
 {
     use Factories;
-    use ResetDatabase;
 
     private PlayerBadgeRepository $repository;
 

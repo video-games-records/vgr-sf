@@ -13,12 +13,10 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\HttpKernel\KernelInterface;
 use Zenstruck\Foundry\Test\Factories;
-use Zenstruck\Foundry\Test\ResetDatabase;
 
 class UpdateSimpleBadgesCommandTest extends KernelTestCase
 {
     use Factories;
-    use ResetDatabase;
 
     private KernelInterface $testKernel;
 
