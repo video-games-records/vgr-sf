@@ -6,156 +6,139 @@ namespace App\BoundedContext\VideoGamesRecords\Core\Presentation\Web\Controller\
 
 use App\BoundedContext\VideoGamesRecords\Core\Application\DataProvider\Ranking\PlayerRankingProvider;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
-use Doctrine\ORM\Exception\ORMException;
+use Symfony\Contracts\Cache\CacheInterface;
+use Symfony\Contracts\Cache\ItemInterface;
 
+/**
+ * Top players blocks embedded with render(controller()).
+ *
+ * With a $ttl, the rendered HTML is cached per locale (and per block options) in the app cache:
+ * these fragments are rendered inline, so HTTP cache headers would never reach a cache.
+ */
 class TopPlayersController extends AbstractController
 {
-    private PlayerRankingProvider $playerRankingProvider;
+    public const string CACHE_KEY = 'top_players';
 
-    public function __construct(PlayerRankingProvider $playerRankingProvider)
-    {
-        $this->playerRankingProvider = $playerRankingProvider;
+    public function __construct(
+        private readonly PlayerRankingProvider $playerRankingProvider,
+        private readonly CacheInterface $cache,
+        private readonly RequestStack $requestStack,
+    ) {
     }
 
-    /**
-     * @throws ORMException
-     */
     public function gamePoints(?int $teamId = null, int $limit = 5, bool $showNbGame = false, int $ttl = 0): Response
     {
-        $topPlayers = $this->playerRankingProvider->getRankingPointGame([
-            'maxRank' => $limit,
-            'limit' => $limit,
-            'idTeam' => $teamId
-        ]);
-
-        $response = $this->render('@VideoGamesRecordsCore/ranking/_top_players_game_points.html.twig', [
-            'players' => $topPlayers,
-            'showNbGame' => $showNbGame
-        ]);
-
-        if ($ttl > 0) {
-            $response->setPublic();
-            $response->setSharedMaxAge($ttl);
-        }
-
-        return $response;
+        return $this->renderCachedBlock(
+            'game_points_' . (int) $showNbGame,
+            $teamId,
+            $limit,
+            $ttl,
+            fn (): string => $this->renderView('@VideoGamesRecordsCore/ranking/_top_players_game_points.html.twig', [
+                'players' => $this->playerRankingProvider->getRankingPointGame($this->options($teamId, $limit)),
+                'showNbGame' => $showNbGame,
+            ]),
+        );
     }
 
-    /**
-     * @throws ORMException
-     */
     public function cups(?int $teamId = null, int $limit = 5, int $ttl = 0): Response
     {
-        $topPlayers = $this->playerRankingProvider->getRankingCup([
-            'maxRank' => $limit,
-            'limit' => $limit,
-            'idTeam' => $teamId
-        ]);
-
-        $response = $this->render('@VideoGamesRecordsCore/ranking/_top_players_cups.html.twig', [
-            'players' => $topPlayers
-        ]);
-
-        if ($ttl > 0) {
-            $response->setPublic();
-            $response->setSharedMaxAge($ttl);
-        }
-
-        return $response;
+        return $this->renderCachedBlock(
+            'cups',
+            $teamId,
+            $limit,
+            $ttl,
+            fn (): string => $this->renderView('@VideoGamesRecordsCore/ranking/_top_players_cups.html.twig', [
+                'players' => $this->playerRankingProvider->getRankingCup($this->options($teamId, $limit)),
+            ]),
+        );
     }
 
-    /**
-     * @throws ORMException
-     */
     public function medals(?int $teamId = null, int $limit = 5, int $ttl = 0): Response
     {
-        $topPlayers = $this->playerRankingProvider->getRankingMedals([
-            'maxRank' => $limit,
-            'limit' => $limit,
-            'idTeam' => $teamId
-        ]);
-
-        $response = $this->render('@VideoGamesRecordsCore/ranking/_top_players_medals.html.twig', [
-            'players' => $topPlayers
-        ]);
-
-        if ($ttl > 0) {
-            $response->setPublic();
-            $response->setSharedMaxAge($ttl);
-        }
-
-        return $response;
+        return $this->renderCachedBlock(
+            'medals',
+            $teamId,
+            $limit,
+            $ttl,
+            fn (): string => $this->renderView('@VideoGamesRecordsCore/ranking/_top_players_medals.html.twig', [
+                'players' => $this->playerRankingProvider->getRankingMedals($this->options($teamId, $limit)),
+            ]),
+        );
     }
 
-    /**
-     * @throws ORMException
-     */
     public function recordPoints(?int $teamId = null, int $limit = 5, bool $showNbChart = false, int $ttl = 0): Response
     {
-        $topPlayers = $this->playerRankingProvider->getRankingPointChart([
-            'maxRank' => $limit,
-            'limit' => $limit,
-            'idTeam' => $teamId
-        ]);
-
-        $response = $this->render('@VideoGamesRecordsCore/ranking/_top_players_record_points.html.twig', [
-            'players' => $topPlayers,
-            'showNbChart' => $showNbChart
-        ]);
-
-        if ($ttl > 0) {
-            $response->setPublic();
-            $response->setSharedMaxAge($ttl);
-        }
-
-        return $response;
+        return $this->renderCachedBlock(
+            'record_points_' . (int) $showNbChart,
+            $teamId,
+            $limit,
+            $ttl,
+            fn (): string => $this->renderView('@VideoGamesRecordsCore/ranking/_top_players_record_points.html.twig', [
+                'players' => $this->playerRankingProvider->getRankingPointChart($this->options($teamId, $limit)),
+                'showNbChart' => $showNbChart,
+            ]),
+        );
     }
 
-    /**
-     * @throws ORMException
-     */
     public function badges(?int $teamId = null, int $limit = 5, int $ttl = 0): Response
     {
-        $topPlayers = $this->playerRankingProvider->getRankingBadge([
-            'maxRank' => $limit,
-            'limit' => $limit,
-            'idTeam' => $teamId
-        ]);
+        return $this->renderCachedBlock(
+            'badges',
+            $teamId,
+            $limit,
+            $ttl,
+            fn (): string => $this->renderView('@VideoGamesRecordsCore/ranking/_top_players_badges.html.twig', [
+                'players' => $this->playerRankingProvider->getRankingBadge($this->options($teamId, $limit)),
+            ]),
+        );
+    }
 
-        $response = $this->render('@VideoGamesRecordsCore/ranking/_top_players_badges.html.twig', [
-            'players' => $topPlayers
-        ]);
-
-        if ($ttl > 0) {
-            $response->setPublic();
-            $response->setSharedMaxAge($ttl);
-        }
-
-        return $response;
+    public function proofs(?int $teamId = null, int $limit = 5, bool $showPercentage = false, int $ttl = 0): Response
+    {
+        return $this->renderCachedBlock(
+            'proofs_' . (int) $showPercentage,
+            $teamId,
+            $limit,
+            $ttl,
+            fn (): string => $this->renderView('@VideoGamesRecordsCore/ranking/_top_players_proofs.html.twig', [
+                'players' => $this->playerRankingProvider->getRankingProof($this->options($teamId, $limit)),
+                'showPercentage' => $showPercentage,
+            ]),
+        );
     }
 
     /**
-     * @throws ORMException
+     * @param \Closure(): string $render
      */
-    public function proofs(?int $teamId = null, int $limit = 5, bool $showPercentage = false, int $ttl = 0): Response
+    private function renderCachedBlock(string $block, ?int $teamId, int $limit, int $ttl, \Closure $render): Response
     {
-        $topPlayers = $this->playerRankingProvider->getRankingProof([
-            'maxRank' => $limit,
-            'limit' => $limit,
-            'idTeam' => $teamId
-        ]);
-
-        $response = $this->render('@VideoGamesRecordsCore/ranking/_top_players_proofs.html.twig', [
-            'players' => $topPlayers,
-            'showPercentage' => $showPercentage
-        ]);
-
-        if ($ttl > 0) {
-            $response->setPublic();
-            $response->setSharedMaxAge($ttl);
+        if ($ttl <= 0) {
+            return new Response($render());
         }
 
-        return $response;
+        $locale = $this->requestStack->getCurrentRequest()?->getLocale() ?? 'en';
+        $cacheKey = \sprintf('%s_%s_%s_%d_%d', self::CACHE_KEY, $block, $locale, $teamId ?? 0, $limit);
+
+        $html = $this->cache->get($cacheKey, function (ItemInterface $item) use ($ttl, $render): string {
+            $item->expiresAfter($ttl);
+
+            return $render();
+        });
+
+        return new Response($html);
+    }
+
+    /**
+     * @return array{maxRank: int, limit: int, idTeam: int|null}
+     */
+    private function options(?int $teamId, int $limit): array
+    {
+        return [
+            'maxRank' => $limit,
+            'limit' => $limit,
+            'idTeam' => $teamId,
+        ];
     }
 }
