@@ -1,14 +1,15 @@
 {
     "devDependencies": {
-        "@babel/core": "^7.17.0",
-        "@babel/preset-env": "^7.16.0",
-        "@symfony/webpack-encore": "^5.1.0",
+        "@babel/core": "^8.0.0",
+        "@babel/preset-env": "^8.0.0",
+        "@symfony/webpack-encore": "^7.2.1",
+        "babel-plugin-polyfill-corejs3": "^1.0.0",
         "core-js": "^3.38.0",
         "regenerator-runtime": "^0.13.9",
         "sass": "^1.97.2",
-        "sass-loader": "^16.0.6",
-        "webpack": "^5.74.0",
-        "webpack-cli": "^5.1.0"
+        "sass-loader": "^17.0.0",
+        "webpack": "^5.101.0",
+        "webpack-cli": "^7.0.0"
     },
     "license": "UNLICENSED",
     "private": true,
@@ -26,8 +27,8 @@
         "bootstrap": "^5.3.8",
         "bootstrap-icons": "^1.13.1",
         "chart.js": "^4.5.1",
+        "qrcode": "^1.5.4",
         "quill": "^2.0.3",
-        "tom-select": "^2.4.3",
-        "qrcode": "^1.5.4"
+        "tom-select": "^2.4.3"
     }
 }
