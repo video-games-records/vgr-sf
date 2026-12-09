@@ -8,9 +8,11 @@ use App\SharedKernel\Presentation\Admin\BaseAdmin;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
 use Sonata\AdminBundle\Datagrid\ListMapper;
 use Sonata\AdminBundle\Form\FormMapper;
+use Sonata\AdminBundle\Form\Type\ModelAutocompleteType;
 use Sonata\AdminBundle\Form\Type\ModelListType;
 use Sonata\AdminBundle\Route\RouteCollectionInterface;
 use Sonata\AdminBundle\Show\ShowMapper;
+use Sonata\DoctrineORMAdminBundle\Filter\ModelFilter;
 
 class PictureAdmin extends BaseAdmin
 {
@@ -71,7 +73,13 @@ class PictureAdmin extends BaseAdmin
      */
     protected function configureDatagridFilters(DatagridMapper $filter): void
     {
-        $filter->add('id', null, ['label' => 'picture.filter.id']);
+        $filter
+            ->add('id', null, ['label' => 'picture.filter.id'])
+            ->add('game', ModelFilter::class, [
+                'field_type' => ModelAutocompleteType::class,
+                'field_options' => ['property' => 'libGameEn'],
+                'label' => 'picture.filter.game',
+            ]);
     }
 
 

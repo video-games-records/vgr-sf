@@ -173,6 +173,7 @@ picture:
     game: Jeu
   filter:
     id: ID
+    game: Jeu
   list:
     id: ID
     path: Chemin
