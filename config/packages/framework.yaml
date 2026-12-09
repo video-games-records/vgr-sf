@@ -3,7 +3,11 @@ framework:
     secret: '%env(APP_SECRET)%'
     error_controller: 'App\SharedKernel\Presentation\Web\Controller\ErrorController::show'
     trusted_proxies: '%env(TRUSTED_PROXIES)%'
-    trusted_headers: ['x-forwarded-for', 'x-forwarded-host', 'x-forwarded-proto', 'x-forwarded-port', 'x-forwarded-prefix']
+    # Prod/staging sit behind Cloudflare (origin only reachable from Cloudflare): TRUSTED_PROXIES must trust the
+    # connecting peer (REMOTE_ADDR) so that getClientIp() reads the visitor IP Cloudflare appends to X-Forwarded-For.
+    # Only the headers Cloudflare sets itself are trusted: X-Forwarded-Host/Port/Prefix sent by a visitor would pass
+    # through Cloudflare untouched and could forge the host of absolute URLs (password reset emails...).
+    trusted_headers: ['x-forwarded-for', 'x-forwarded-proto']
 
     # Note that the session will be started ONLY if you read or write from it.
     session:
