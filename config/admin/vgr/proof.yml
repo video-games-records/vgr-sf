@@ -39,6 +39,7 @@ services:
     tags:
       - name: sonata.admin
         model_class: App\BoundedContext\VideoGamesRecords\Proof\Domain\Entity\Picture
+        controller: App\BoundedContext\VideoGamesRecords\Proof\Presentation\Web\Controller\Admin\PictureAdminController
         manager_type: orm
         group: "group.proofs"
         label: "picture.label"

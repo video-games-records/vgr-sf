@@ -166,6 +166,8 @@ proof_request:
 
 picture:
   label: Images
+  delete:
+    used_by_proof: "Impossible de supprimer cette image : elle est encore utilisée par %count% preuve(s)."
   form:
     id: ID
     path: Chemin

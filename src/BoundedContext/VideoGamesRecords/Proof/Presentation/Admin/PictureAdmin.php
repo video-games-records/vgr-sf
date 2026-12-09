@@ -28,8 +28,16 @@ class PictureAdmin extends BaseAdmin
     {
         $collection
             ->remove('create')
-            ->remove('delete')
             ->remove('export');
+    }
+
+    /**
+     * Batch delete bypasses PictureAdminController::preDelete (picture used by a proof guard).
+     */
+    protected function configureBatchActions(array $actions): array
+    {
+        unset($actions['delete']);
+        return $actions;
     }
 
     /**
@@ -97,6 +105,7 @@ class PictureAdmin extends BaseAdmin
                 'actions' => [
                     'show' => [],
                     'edit' => [],
+                    'delete' => [],
                 ]
             ]);
     }

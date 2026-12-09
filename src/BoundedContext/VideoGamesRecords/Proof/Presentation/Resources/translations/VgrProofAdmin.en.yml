@@ -648,6 +648,8 @@ proof_request:
 
 picture:
   label: Pictures
+  delete:
+    used_by_proof: "Cannot delete this picture: it is still used by %count% proof(s)."
   form:
     id: ID
     path: Path
