@@ -6,26 +6,19 @@ namespace App\SharedKernel\Presentation\Twig\Extension;
 
 use DH\Auditor\Model\Entry;
 use DH\Auditor\Provider\Doctrine\Persistence\Reader\Reader;
-use Twig\Extension\AbstractExtension;
-use Twig\TwigFunction;
+use Twig\Attribute\AsTwigFunction;
 
-class AuditHistoryExtension extends AbstractExtension
+class AuditHistoryExtension
 {
     public function __construct(
         private readonly Reader $reader,
     ) {
     }
 
-    public function getFunctions(): array
-    {
-        return [
-            new TwigFunction('vgr_audit_history', [$this, 'getAuditHistory']),
-        ];
-    }
-
     /**
      * @return Entry[]
      */
+    #[AsTwigFunction('vgr_audit_history')]
     public function getAuditHistory(string $entityClass, int $id, int $limit = 10): array
     {
         try {

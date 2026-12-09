@@ -2,8 +2,7 @@
 flysystem:
     storages:
         default.storage:
-            adapter: 'local'
-            options:
+            local:
                 directory: '%kernel.project_dir%/var/storage/default'
                 permissions:
                     file:
@@ -13,8 +12,7 @@ flysystem:
                         public: 0o777
                         private: 0o777
         picture.storage:
-            adapter: 'local'
-            options:
+            local:
                 directory: '%kernel.project_dir%/../picture'
                 permissions:
                     file:
@@ -24,13 +22,11 @@ flysystem:
                         public: 0o755
                         private: 0o755
         proof.s3.storage:
-            adapter: 'aws'
-            options:
+            aws:
                 client: 'Aws\S3\S3Client'
                 bucket: '%env(AWS_S3_BUCKET_PROOF)%'
                 prefix: ''
                 streamReads: true
         proof.storage:
-            adapter: 'lazy'
-            options:
+            lazy:
                 source: '%env(PROOF_STORAGE)%'

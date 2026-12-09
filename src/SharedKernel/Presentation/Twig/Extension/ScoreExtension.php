@@ -5,18 +5,11 @@ declare(strict_types=1);
 namespace App\SharedKernel\Presentation\Twig\Extension;
 
 use App\BoundedContext\VideoGamesRecords\Shared\Domain\Tools\ScoreTools;
-use Twig\Extension\AbstractExtension;
-use Twig\TwigFilter;
+use Twig\Attribute\AsTwigFilter;
 
-class ScoreExtension extends AbstractExtension
+class ScoreExtension
 {
-    public function getFilters(): array
-    {
-        return [
-            new TwigFilter('format_score', [$this, 'formatScore']),
-        ];
-    }
-
+    #[AsTwigFilter('format_score')]
     public function formatScore(string|int|null $value, string $mask): string
     {
         return ScoreTools::formatScore($value, $mask);

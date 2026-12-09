@@ -7,10 +7,9 @@ namespace App\BoundedContext\Message\Presentation\Twig\Extension;
 use App\BoundedContext\Message\Domain\Repository\MessageRepositoryInterface;
 use App\BoundedContext\User\Domain\Entity\User;
 use Symfony\Bundle\SecurityBundle\Security;
-use Twig\Extension\AbstractExtension;
-use Twig\TwigFunction;
+use Twig\Attribute\AsTwigFunction;
 
-class MessageExtension extends AbstractExtension
+class MessageExtension
 {
     public function __construct(
         private readonly MessageRepositoryInterface $messageRepository,
@@ -18,13 +17,7 @@ class MessageExtension extends AbstractExtension
     ) {
     }
 
-    public function getFunctions(): array
-    {
-        return [
-            new TwigFunction('get_unread_messages_count', [$this, 'getUnreadMessagesCount']),
-        ];
-    }
-
+    #[AsTwigFunction('get_unread_messages_count')]
     public function getUnreadMessagesCount(): int
     {
         $user = $this->security->getUser();

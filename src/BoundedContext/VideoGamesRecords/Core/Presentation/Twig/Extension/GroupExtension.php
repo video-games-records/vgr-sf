@@ -6,22 +6,15 @@ namespace App\BoundedContext\VideoGamesRecords\Core\Presentation\Twig\Extension;
 
 use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\Group;
 use Doctrine\Common\Collections\Collection;
-use Twig\Extension\AbstractExtension;
-use Twig\TwigFunction;
+use Twig\Attribute\AsTwigFunction;
 
-class GroupExtension extends AbstractExtension
+class GroupExtension
 {
-    public function getFunctions(): array
-    {
-        return [
-            new TwigFunction('vgr_sort_groups_by_name', [$this, 'sortByName']),
-        ];
-    }
-
     /**
      * @param Collection<int, Group>|Group[] $groups
      * @return Group[]
      */
+    #[AsTwigFunction('vgr_sort_groups_by_name')]
     public function sortByName(Collection|array $groups, string $locale): array
     {
         $groups = $groups instanceof Collection ? $groups->toArray() : $groups;

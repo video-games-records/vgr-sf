@@ -8,10 +8,9 @@ use App\BoundedContext\User\Domain\Entity\User;
 use App\BoundedContext\VideoGamesRecords\Core\Infrastructure\Doctrine\Repository\LostPositionRepository;
 use App\BoundedContext\VideoGamesRecords\Core\Infrastructure\Doctrine\Repository\PlayerRepository;
 use Symfony\Bundle\SecurityBundle\Security;
-use Twig\Extension\AbstractExtension;
-use Twig\TwigFunction;
+use Twig\Attribute\AsTwigFunction;
 
-class LostPositionExtension extends AbstractExtension
+class LostPositionExtension
 {
     public function __construct(
         private readonly LostPositionRepository $lostPositionRepository,
@@ -20,13 +19,7 @@ class LostPositionExtension extends AbstractExtension
     ) {
     }
 
-    public function getFunctions(): array
-    {
-        return [
-            new TwigFunction('get_new_lost_positions_count', [$this, 'getNewLostPositionsCount']),
-        ];
-    }
-
+    #[AsTwigFunction('get_new_lost_positions_count')]
     public function getNewLostPositionsCount(): int
     {
         $user = $this->security->getUser();

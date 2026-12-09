@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\SharedKernel\Presentation\Twig;
 
-use Twig\Extension\AbstractExtension;
-use Twig\TwigFilter;
 use DateTimeInterface;
 use DateTimeImmutable;
 use DateTimeZone;
@@ -13,8 +11,9 @@ use App\SharedKernel\Application\Service\TimezoneService;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use App\BoundedContext\User\Domain\Entity\User;
 use Symfony\Contracts\Translation\TranslatorInterface;
+use Twig\Attribute\AsTwigFilter;
 
-class TimezoneExtension extends AbstractExtension
+class TimezoneExtension
 {
     public function __construct(
         private readonly TimezoneService $timezoneService,
@@ -23,20 +22,10 @@ class TimezoneExtension extends AbstractExtension
     ) {
     }
 
-    public function getFilters(): array
-    {
-        return [
-            new TwigFilter('user_date', [$this, 'formatUserDate']),
-            new TwigFilter('user_datetime', [$this, 'formatUserDateTime']),
-            new TwigFilter('user_time', [$this, 'formatUserTime']),
-            new TwigFilter('user_timezone', [$this, 'convertToUserTimezone']),
-            new TwigFilter('relative_time', [$this, 'formatRelativeTime']),
-        ];
-    }
-
     /**
      * Format a date in the user's timezone
      */
+    #[AsTwigFilter('user_date')]
     public function formatUserDate(?DateTimeInterface $date, string $format = 'd/m/Y', ?User $user = null): string
     {
         if (!$date) {
@@ -57,6 +46,7 @@ class TimezoneExtension extends AbstractExtension
     /**
      * Format a datetime in the user's timezone
      */
+    #[AsTwigFilter('user_datetime')]
     public function formatUserDateTime(?DateTimeInterface $date, string $format = 'd/m/Y H:i', ?User $user = null): string
     {
         if (!$date) {
@@ -80,6 +70,7 @@ class TimezoneExtension extends AbstractExtension
     /**
      * Format a time in the user's timezone
      */
+    #[AsTwigFilter('user_time')]
     public function formatUserTime(?DateTimeInterface $date, string $format = 'H:i', ?User $user = null): string
     {
         if (!$date) {
@@ -100,6 +91,7 @@ class TimezoneExtension extends AbstractExtension
     /**
      * Convert a datetime to user's timezone (returns DateTimeInterface)
      */
+    #[AsTwigFilter('user_timezone')]
     public function convertToUserTimezone(?DateTimeInterface $date, ?User $user = null): ?DateTimeInterface
     {
         if (!$date) {
@@ -117,6 +109,7 @@ class TimezoneExtension extends AbstractExtension
     /**
      * Format relative time (e.g., "2 hours ago", "in 3 days")
      */
+    #[AsTwigFilter('relative_time')]
     public function formatRelativeTime(?DateTimeInterface $date, ?User $user = null): string
     {
         if (!$date) {

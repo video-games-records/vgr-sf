@@ -1,8 +1,6 @@
 api_platform:
     title: Hello API Platform
     version: 1.0.0
-    resource_class_directories:
-        - '%kernel.project_dir%/src/BoundedContext/VideoGamesRecords/Core/Domain'
     mapping:
         paths:
             # Scan des dossiers Resource pour les configurations API

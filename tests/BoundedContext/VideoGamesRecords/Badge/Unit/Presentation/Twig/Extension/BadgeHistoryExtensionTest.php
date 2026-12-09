@@ -9,7 +9,7 @@ use App\BoundedContext\VideoGamesRecords\Badge\Infrastructure\Doctrine\Repositor
 use App\BoundedContext\VideoGamesRecords\Badge\Infrastructure\Doctrine\Repository\TeamBadgeRepository;
 use App\BoundedContext\VideoGamesRecords\Badge\Presentation\Twig\Extension\BadgeHistoryExtension;
 use PHPUnit\Framework\TestCase;
-use Twig\TwigFunction;
+use Twig\Attribute\AsTwigFunction;
 
 class BadgeHistoryExtensionTest extends TestCase
 {
@@ -23,25 +23,34 @@ class BadgeHistoryExtensionTest extends TestCase
         );
     }
 
-    public function testGetFunctionsReturnsTwoEntries(): void
+    /**
+     * @return list<string>
+     */
+    private function twigFunctionNames(): array
     {
-        $functions = $this->makeExtension()->getFunctions();
+        $names = [];
+        foreach ((new \ReflectionClass(BadgeHistoryExtension::class))->getMethods() as $method) {
+            foreach ($method->getAttributes(AsTwigFunction::class) as $attribute) {
+                $names[] = $attribute->newInstance()->name;
+            }
+        }
 
-        $this->assertCount(2, $functions);
+        return $names;
     }
 
-    public function testGetFunctionsRegistersPlayerBadgeHistoryFunction(): void
+    public function testDeclaresTwoTwigFunctions(): void
     {
-        $names = array_map(fn (TwigFunction $f) => $f->getName(), $this->makeExtension()->getFunctions());
-
-        $this->assertContains('vgr_player_badge_history', $names);
+        $this->assertCount(2, $this->twigFunctionNames());
     }
 
-    public function testGetFunctionsRegistersTeamBadgeHistoryFunction(): void
+    public function testDeclaresPlayerBadgeHistoryFunction(): void
     {
-        $names = array_map(fn (TwigFunction $f) => $f->getName(), $this->makeExtension()->getFunctions());
+        $this->assertContains('vgr_player_badge_history', $this->twigFunctionNames());
+    }
 
-        $this->assertContains('vgr_team_badge_history', $names);
+    public function testDeclaresTeamBadgeHistoryFunction(): void
+    {
+        $this->assertContains('vgr_team_badge_history', $this->twigFunctionNames());
     }
 
     public function testGetPlayerBadgeHistoryDelegatesToRepository(): void
