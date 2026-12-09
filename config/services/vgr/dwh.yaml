@@ -5,4 +5,7 @@ services:
 
     App\BoundedContext\VideoGamesRecords\Dwh\:
         resource: '../../../src/BoundedContext/VideoGamesRecords/Dwh/*'
+        # Dwh entities are mapped by the "dwh" entity manager only: keeping them out of the scan
+        # keeps Doctrine's entity auto-discovery from adding them to the "default" one.
+        exclude: '../../../src/BoundedContext/VideoGamesRecords/Dwh/Domain/Entity/'
 

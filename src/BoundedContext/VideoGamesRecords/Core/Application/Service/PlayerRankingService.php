@@ -8,13 +8,14 @@ use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\Player;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\PlayerTopRanking;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use App\BoundedContext\VideoGamesRecords\Core\Infrastructure\Doctrine\Repository\PlayerTopRankingRepository;
 
 class PlayerRankingService
 {
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
-        private readonly EntityManagerInterface $dwhEntityManager,
+        #[Target('dwh')] private readonly EntityManagerInterface $dwhEntityManager,
         private PlayerTopRankingRepository $rankingRepository
     ) {
     }

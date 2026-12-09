@@ -10,6 +10,7 @@ use Intervention\Image\Encoders\PngEncoder;
 use Intervention\Image\ImageManager;
 use League\Flysystem\FilesystemException;
 use League\Flysystem\FilesystemOperator;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 class PictureUploadManager
@@ -23,7 +24,7 @@ class PictureUploadManager
         'gif' => 'image/gif',
     ];
 
-    public function __construct(private readonly FilesystemOperator $pictureStorage)
+    public function __construct(#[Target('picture.storage')] private readonly FilesystemOperator $pictureStorage)
     {
     }
 

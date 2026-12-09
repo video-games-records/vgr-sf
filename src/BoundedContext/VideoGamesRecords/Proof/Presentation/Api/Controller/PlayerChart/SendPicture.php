@@ -18,6 +18,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 class SendPicture extends AbstractController
@@ -30,7 +31,7 @@ class SendPicture extends AbstractController
     ];
 
     public function __construct(
-        private readonly FilesystemOperator $proofStorage,
+        #[Target('proof.storage')] private readonly FilesystemOperator $proofStorage,
         private readonly UserProvider $userProvider,
         private readonly EntityManagerInterface $em,
         private readonly PlayerChartRepository $playerChartRepository,

@@ -14,6 +14,7 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use App\BoundedContext\VideoGamesRecords\Proof\Domain\Entity\Proof;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use App\BoundedContext\VideoGamesRecords\Proof\Domain\ValueObject\ProofStatus;
 
 /**
@@ -23,7 +24,7 @@ class ProofAdminController extends AbstractCRUDController
 {
     public function __construct(
         private readonly EntityManagerInterface $em,
-        private readonly FilesystemOperator $proofStorage,
+        #[Target('proof.storage')] private readonly FilesystemOperator $proofStorage,
     ) {
     }
 

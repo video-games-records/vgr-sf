@@ -9,13 +9,14 @@ use Doctrine\DBAL\Exception;
 use Doctrine\ORM\EntityManagerInterface;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\Game;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\GameTopRanking;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use App\BoundedContext\VideoGamesRecords\Core\Infrastructure\Doctrine\Repository\GameTopRankingRepository;
 
 readonly class GameRankingService
 {
     public function __construct(
         private EntityManagerInterface $entityManager,
-        private EntityManagerInterface $dwhEntityManager,
+        #[Target('dwh')] private EntityManagerInterface $dwhEntityManager,
         private GameTopRankingRepository $rankingRepository
     ) {
     }

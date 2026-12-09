@@ -1,5 +1,5 @@
 _security_logout:
-    resource: security.route_loader.logout
+    resource: security.route_loader
     type: service
 
 api_login_check:

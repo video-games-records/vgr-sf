@@ -141,6 +141,8 @@
     </div>
 </div>
 
+{% endblock %}
+
 {# Macro for sortable column headers #}
 {% macro sort_header(field, label, currentSort, currentOrder) %}
     {% set newOrder = (currentSort == field and currentOrder == 'ASC') ? 'DESC' : 'ASC' %}
@@ -153,4 +155,3 @@
         {% endif %}
     </a>
 {% endmacro %}
-{% endblock %}

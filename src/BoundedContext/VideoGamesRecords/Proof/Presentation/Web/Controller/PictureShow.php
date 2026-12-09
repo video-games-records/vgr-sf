@@ -9,6 +9,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Symfony\Component\HttpKernel\Attribute\Cache;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use App\BoundedContext\VideoGamesRecords\Proof\Domain\Entity\Picture;
 
 class PictureShow extends AbstractController
@@ -21,7 +22,7 @@ class PictureShow extends AbstractController
         'jpg' => 'image/jpeg'
     ];
 
-    public function __construct(FilesystemOperator $proofStorage, private readonly string $projectDir)
+    public function __construct(#[Target('proof.storage')] FilesystemOperator $proofStorage, private readonly string $projectDir)
     {
         $this->proofStorage = $proofStorage;
     }

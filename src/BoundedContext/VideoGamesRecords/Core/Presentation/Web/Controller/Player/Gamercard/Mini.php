@@ -15,6 +15,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use App\BoundedContext\VideoGamesRecords\Badge\Domain\Entity\Badge;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\Player;
 use App\SharedKernel\Domain\Traits\GetOrdinalSuffixTrait;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use App\SharedKernel\Domain\Traits\NumberFormatTrait;
 
 class Mini extends AbstractController
@@ -24,7 +25,7 @@ class Mini extends AbstractController
 
     private FilesystemOperator $pictureStorage;
 
-    public function __construct(FilesystemOperator $pictureStorage)
+    public function __construct(#[Target('picture.storage')] FilesystemOperator $pictureStorage)
     {
         $this->pictureStorage = $pictureStorage;
     }

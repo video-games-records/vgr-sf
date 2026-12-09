@@ -30,79 +30,13 @@ doctrine:
                 identity_generation_preferences:
                     Doctrine\DBAL\Platforms\PostgreSQLPlatform: identity
                 auto_mapping: true
-                mappings:
-                    UserDomain:
-                        type: attribute
-                        is_bundle: false
-                        dir: '%kernel.project_dir%/src/BoundedContext/User/Domain'
-                        prefix: 'App\BoundedContext\User\Domain'
-                        alias: UserDomain
-                    ArticleDomain:
-                        type: attribute
-                        is_bundle: false
-                        dir: '%kernel.project_dir%/src/BoundedContext/Article/Domain'
-                        prefix: 'App\BoundedContext\Article\Domain'
-                        alias: ArticleDomain
-                    ForumDomain:
-                        type: attribute
-                        is_bundle: false
-                        dir: '%kernel.project_dir%/src/BoundedContext/Forum/Domain'
-                        prefix: 'App\BoundedContext\Forum\Domain'
-                        alias: ForumDomain
-                    MessageDomain:
-                        type: attribute
-                        is_bundle: false
-                        dir: '%kernel.project_dir%/src/BoundedContext/Message/Domain'
-                        prefix: 'App\BoundedContext\Message\Domain'
-                        alias: MessageDomain
-                    VideoGamesRecordsIgdb:
-                        type: attribute
-                        is_bundle: false
-                        dir: '%kernel.project_dir%/src/BoundedContext/VideoGamesRecords/Igdb/Domain'
-                        prefix: 'App\BoundedContext\VideoGamesRecords\Igdb\Domain'
-                        alias: VideoGamesRecordsIgdb
-                    VideoGamesRecordsCore:
-                        type: attribute
-                        is_bundle: false
-                        dir: '%kernel.project_dir%/src/BoundedContext/VideoGamesRecords/Core/Domain'
-                        prefix: 'App\BoundedContext\VideoGamesRecords\Core\Domain'
-                        alias: VideoGamesRecordsCore
-                    VideoGamesRecordsBadge:
-                        type: attribute
-                        is_bundle: false
-                        dir: '%kernel.project_dir%/src/BoundedContext/VideoGamesRecords/Badge/Domain'
-                        prefix: 'App\BoundedContext\VideoGamesRecords\Badge\Domain'
-                        alias: VideoGamesRecordsBadge
-                    VideoGamesRecordsTeam:
-                        type: attribute
-                        is_bundle: false
-                        dir: '%kernel.project_dir%/src/BoundedContext/VideoGamesRecords/Team/Domain'
-                        prefix: 'App\BoundedContext\VideoGamesRecords\Team\Domain'
-                        alias: VideoGamesRecordsTeam
-                    VideoGamesRecordsProof:
-                        type: attribute
-                        is_bundle: false
-                        dir: '%kernel.project_dir%/src/BoundedContext/VideoGamesRecords/Proof/Domain'
-                        prefix: 'App\BoundedContext\VideoGamesRecords\Proof\Domain'
-                        alias: VideoGamesRecordsProof
-                    VideoGamesRecordsVideo:
-                        type: attribute
-                        is_bundle: false
-                        dir: '%kernel.project_dir%/src/BoundedContext/VideoGamesRecords/Video/Domain'
-                        prefix: 'App\BoundedContext\VideoGamesRecords\Video\Domain'
-                        alias: VideoGamesRecordsVideo
-                    VideoGamesRecordsGamingPlatform:
-                        type: attribute
-                        is_bundle: false
-                        dir: '%kernel.project_dir%/src/BoundedContext/VideoGamesRecords/GamingPlatform/Domain'
-                        prefix: 'App\BoundedContext\VideoGamesRecords\GamingPlatform\Domain'
-                        alias: VideoGamesRecordsGamingPlatform
-                    SharedKernel:
-                        type: attribute
-                        is_bundle: false
-                        dir: '%kernel.project_dir%/src/SharedKernel'
-                        prefix: 'App\SharedKernel'
-                        alias: SharedKernel
+                # Symfony 8.2 + doctrine/orm 3.6: every #[Entity] class found by the container's
+                # service scan (config/services/**) is mapped here, no per-context "mappings" needed.
+                # "auto_mapping" stays for the entities shipped by bundles (refresh token, messenger
+                # monitor...), which disables auto-discovery by default, hence the explicit flag.
+                # Dwh entities belong to the "dwh" manager: they are excluded from the service scan
+                # (config/services/vgr/dwh.yaml) so that they are not discovered here.
+                auto_discover_entities: true
                 dql:
                     string_functions:
                         ifnull: DoctrineExtensions\Query\Mysql\IfNull
@@ -119,7 +53,6 @@ doctrine:
                         is_bundle: false
                         dir: '%kernel.project_dir%/src/BoundedContext/VideoGamesRecords/Dwh/Domain'
                         prefix: 'App\BoundedContext\VideoGamesRecords\Dwh\Domain'
-                        alias: VideoGamesRecordsDwh
             audit:
                 connection: audit
                 naming_strategy: doctrine.orm.naming_strategy.underscore_number_aware

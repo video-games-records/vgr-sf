@@ -17,6 +17,7 @@ use App\BoundedContext\VideoGamesRecords\Badge\Domain\Entity\Badge;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\Player;
 use App\BoundedContext\VideoGamesRecords\Core\Infrastructure\Doctrine\Repository\PlayerGameRepository;
 use App\SharedKernel\Domain\Traits\GetOrdinalSuffixTrait;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use App\SharedKernel\Domain\Traits\NumberFormatTrait;
 
 class Classic extends AbstractController
@@ -28,7 +29,7 @@ class Classic extends AbstractController
     private PlayerGameRepository $playerGameRepository;
 
     public function __construct(
-        FilesystemOperator $pictureStorage,
+        #[Target('picture.storage')] FilesystemOperator $pictureStorage,
         PlayerGameRepository $playerGameRepository
     ) {
         $this->pictureStorage = $pictureStorage;

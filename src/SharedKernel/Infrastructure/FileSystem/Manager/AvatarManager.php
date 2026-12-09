@@ -6,6 +6,7 @@ namespace App\SharedKernel\Infrastructure\FileSystem\Manager;
 
 use League\Flysystem\FilesystemException;
 use League\Flysystem\FilesystemOperator;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class AvatarManager
@@ -19,7 +20,7 @@ class AvatarManager
     private FilesystemOperator $pictureStorage;
     private string $projectDir;
 
-    public function __construct(FilesystemOperator $pictureStorage, string $projectDir)
+    public function __construct(#[Target('picture.storage')] FilesystemOperator $pictureStorage, string $projectDir)
     {
         $this->pictureStorage = $pictureStorage;
         $this->projectDir = $projectDir;
