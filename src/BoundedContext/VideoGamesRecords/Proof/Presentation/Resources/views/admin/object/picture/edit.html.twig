@@ -1,0 +1,8 @@
+{% extends '@SonataAdmin/CRUD/edit.html.twig' %}
+
+{# Deleting a picture is reserved to ROLE_PICTURE_DELETE (see PictureAdminController::preDelete) #}
+{% block btn_delete %}
+    {% if is_granted('ROLE_PICTURE_DELETE') %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

@@ -102,11 +102,9 @@ class PictureAdmin extends BaseAdmin
             ->add('player', null, ['label' => 'picture.list.player'])
             ->add('game', null, ['label' => 'picture.list.game'])
             ->add('_action', 'actions', [
-                'actions' => [
-                    'show' => [],
-                    'edit' => [],
-                    'delete' => [],
-                ]
+                'actions' => $this->getSecurity()->isGranted(self::ROLE_PICTURE_DELETE)
+                    ? ['show' => [], 'edit' => [], 'delete' => []]
+                    : ['show' => [], 'edit' => []],
             ]);
     }
 

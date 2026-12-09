@@ -19,10 +19,16 @@ class PictureAdminController extends AbstractCRUDController
     /**
      * A picture still used by a proof cannot be deleted (FK vgr_proof.picture_id):
      * refuse with an explicit message instead of the generic Sonata delete error.
-     * Only the database row is deleted, the file stays in storage.
+     * Only the database row is deleted, the file stays in storage: deletion is reserved
+     * to ROLE_PICTURE_DELETE, so that the file can be removed by hand from S3 if needed.
      */
     protected function preDelete(Request $request, object $object): ?Response
     {
+        if (!$this->isGranted(self::ROLE_PICTURE_DELETE)) {
+            $this->addFlash('sonata_flash_error', $this->trans('picture.delete.forbidden', [], 'VgrProofAdmin'));
+            return new RedirectResponse($this->admin->generateObjectUrl('show', $object));
+        }
+
         $nbProof = $this->getEntityManager()->getRepository(Proof::class)->count(['picture' => $object]);
         if ($nbProof === 0) {
             return null;

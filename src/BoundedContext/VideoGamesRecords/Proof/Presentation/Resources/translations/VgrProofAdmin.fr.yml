@@ -167,6 +167,7 @@ proof_request:
 picture:
   label: Images
   delete:
+    forbidden: "Vous n'avez pas le droit de supprimer des images."
     used_by_proof: "Impossible de supprimer cette image : elle est encore utilisée par %count% preuve(s)."
   form:
     id: ID

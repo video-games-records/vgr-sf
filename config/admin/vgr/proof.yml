@@ -45,5 +45,7 @@ services:
         label: "picture.label"
     calls:
       - [ setTemplate, [ 'show', '@@VideoGamesRecordsProof/admin/object/picture/show.html.twig' ] ]
+      - [ setTemplate, [ 'edit', '@@VideoGamesRecordsProof/admin/object/picture/edit.html.twig' ] ]
+      - [ setSecurity, [ '@security.helper' ] ]
       - [ setTranslationDomain, [ 'VgrProofAdmin' ] ]
 
