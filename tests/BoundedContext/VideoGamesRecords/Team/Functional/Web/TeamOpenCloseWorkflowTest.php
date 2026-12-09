@@ -67,7 +67,7 @@ class TeamOpenCloseWorkflowTest extends AbstractWebFunctionalTestCase
         $crawler = $this->client->request('GET', '/en/team/manage');
         $this->assertResponseIsSuccessful();
 
-        $form = $crawler->filter('form')->first()->form();
+        $form = $crawler->filter('form[name="edit_team_form"]')->form();
         $statusField = $form->get('edit_team_form[status]');
         self::assertInstanceOf(ChoiceFormField::class, $statusField);
         $statusField->select(Team::STATUS_OPENED);

@@ -1,0 +1,13 @@
+{#
+    Logout with a CSRF-protected POST (Symfony 8.2 logout_form()): a GET link would let any site log users out.
+    Params: button_class (string), label (string, already translated), icon_class (string, optional)
+#}
+{% set form = logout_form('main') %}
+<form method="post" action="{{ form.action }}" class="m-0">
+    {% for name, value in form.fields %}
+        <input type="hidden" name="{{ name }}" value="{{ value }}">
+    {% endfor %}
+    <button type="submit" class="{{ button_class }}">
+        {% if icon_class is defined and icon_class %}<i class="{{ icon_class }}"></i> {% endif %}{{ label }}
+    </button>
+</form>

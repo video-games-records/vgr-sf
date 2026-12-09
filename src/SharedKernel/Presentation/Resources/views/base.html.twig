@@ -347,7 +347,7 @@
                                         </a>
                                     </li>
                                     <li><hr class="dropdown-divider"></li>
-                                    <li><a class="dropdown-item" href="{{ path('app_logout') }}"><i class="bi bi-box-arrow-right"></i> {{ 'navigation.user_menu.logout'|trans }}</a></li>
+                                    <li>{% include '@SharedKernel/components/_logout_form.html.twig' with {button_class: 'dropdown-item', icon_class: 'bi bi-box-arrow-right', label: 'navigation.user_menu.logout'|trans} only %}</li>
                                 </ul>
                             </li>
                         {% else %}

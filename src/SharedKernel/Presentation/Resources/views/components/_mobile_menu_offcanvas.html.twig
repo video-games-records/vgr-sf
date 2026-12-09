@@ -138,7 +138,7 @@
                             <span class="badge bg-danger">{{ lost_count }}</span>
                         {% endif %}
                     </a>
-                    <a href="{{ path('app_logout') }}" class="list-group-item list-group-item-action text-danger"><i class="bi bi-box-arrow-right me-2"></i>{{ 'navigation.user_menu.logout'|trans }}</a>
+                    {% include '@SharedKernel/components/_logout_form.html.twig' with {button_class: 'list-group-item list-group-item-action text-danger', icon_class: 'bi bi-box-arrow-right me-2', label: 'navigation.user_menu.logout'|trans} only %}
                 </div>
             {% else %}
                 <div class="p-3">

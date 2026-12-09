@@ -53,13 +53,11 @@
                                 {{ 'two_factor.form.submit'|trans }}
                             </button>
                         </div>
-
-                        <div class="text-center">
-                            <a href="{{ logoutPath }}" class="text-muted text-decoration-none">
-                                <i class="bi bi-arrow-left"></i> {{ 'two_factor.form.cancel'|trans }}
-                            </a>
-                        </div>
                     </form>
+
+                    <div class="text-center">
+                        {% include '@SharedKernel/components/_logout_form.html.twig' with {button_class: 'btn btn-link text-muted text-decoration-none', icon_class: 'bi bi-arrow-left', label: 'two_factor.form.cancel'|trans} only %}
+                    </div>
                 </div>
             </div>
         </div>

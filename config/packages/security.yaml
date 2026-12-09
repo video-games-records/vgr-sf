@@ -82,6 +82,8 @@ security:
             logout:
                 path: app_logout
                 target: app_login
+                # Logout is a POST form (logout_form()) carrying a CSRF token: a GET link could be triggered by any site
+                enable_csrf: true
             remember_me:
                 secret: '%env(APP_SECRET)%'
                 lifetime: 2629746
