@@ -339,3 +339,13 @@ twig:
 ```
 
 Cela signifie que tous les formulaires générés avec `form_widget()`, `form_label()`, etc. utilisent déjà les classes Bootstrap.
+
+---
+
+# Workflow feature
+
+Règles appliquées par les skills globaux `/start-feature` et `/continue-feature` (fichier de suivi local `.claude/feature-status/<nom>.md`, jamais commité).
+
+- **Git** : autorisé (commit, push…), mais demander confirmation avant chaque commande qui modifie l'état.
+- **Schéma** : ne PAS utiliser les migrations Doctrine. Modifier l'entité, puis écrire le SQL correspondant (CREATE TABLE, ALTER TABLE…) dans `migration.sql` à la racine du projet.
+- **Qualité** : `make qa` (phpcs + phpstan + lint) en fin de session, corriger toutes les erreurs.
