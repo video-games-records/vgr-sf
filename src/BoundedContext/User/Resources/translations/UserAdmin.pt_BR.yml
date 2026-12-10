@@ -106,12 +106,9 @@ user:
         nb_connexion: Número de conexões
         extra_data: Dados Extra
         last_login: Último login
-        password: Senha
-        confirmation_token: Token
         password_requested_at: Senha solicitada em
         section_security: Segurança
         totp_enabled: "2FA ativado"
-        totp_secret: "Chave secreta TOTP"
 
 group:
     label: Grupo

@@ -105,12 +105,9 @@ user:
         nb_connexion: 接続回数
         extra_data: 追加データ
         last_login: 最終ログイン
-        password: パスワード
-        confirmation_token: トークン
         password_requested_at: パスワード要求日時
         section_security: セキュリティ
         totp_enabled: "2FA有効"
-        totp_secret: "TOTPシークレットキー"
 
 group:
     label: グループ

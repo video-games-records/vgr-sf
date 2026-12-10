@@ -107,12 +107,9 @@ user:
         nb_connexion: Number of connections
         extra_data: Extra Data
         last_login: Last login
-        password: Password
-        confirmation_token: Token
         password_requested_at: Password requested on
         section_security: Security
         totp_enabled: "2FA enabled"
-        totp_secret: "TOTP secret"
 
 group:
     label: Group

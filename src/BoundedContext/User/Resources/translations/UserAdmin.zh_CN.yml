@@ -106,12 +106,9 @@ user:
         nb_connexion: 连接次数
         extra_data: 额外数据
         last_login: 最后登录
-        password: 密码
-        confirmation_token: 令牌
         password_requested_at: 密码请求时间
         section_security: 安全
         totp_enabled: "2FA已启用"
-        totp_secret: "TOTP密钥"
 
 group:
     label: 组

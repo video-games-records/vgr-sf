@@ -128,15 +128,13 @@ class UserAdmin extends AbstractAdmin
             ->add('nbConnexion', null, ['label' => 'user.show.nb_connexion'])
             ->add('comment', null, ['label' => 'user.show.comment'])
             ->end()
+            // Never show credentials (password hash, reset token, TOTP secret): they allow account takeover
             ->with('Connexion', ['class' => 'col-md-6'])
             ->add('lastLogin', null, ['label' => 'user.show.last_login'])
-            ->add('password', null, ['label' => 'user.show.password'])
-            ->add('confirmationToken', null, ['label' => 'user.show.confirmation_token'])
             ->add('passwordRequestedAt', 'datetime', ['label' => 'user.show.password_requested_at'])
             ->end()
             ->with('user.show.section_security', ['class' => 'col-md-6'])
             ->add('totpEnabled', null, ['label' => 'user.show.totp_enabled'])
-            ->add('totpSecret', null, ['label' => 'user.show.totp_secret'])
             ->end();
     }
 }
