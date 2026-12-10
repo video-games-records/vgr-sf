@@ -27,7 +27,7 @@ class PlayerMapperTest extends TestCase
         $this->mapper = new PlayerMapper($this->countryMapper, 'https://cdn.example.com');
     }
 
-    private function makePlayer(bool $withCountry = false): Player
+    private function makePlayer(bool $withCountry = false, bool $displayPersonalInfos = false): Player
     {
         $player = $this->createMock(Player::class);
         $player->method('getId')->willReturn(1);
@@ -40,7 +40,8 @@ class PlayerMapperTest extends TestCase
         $player->method('getCreatedAt')->willReturn(new DateTime('2020-01-01'));
         $player->method('getPresentation')->willReturn('Hello World');
         $player->method('getCollection')->willReturn('My games');
-        $player->method('getBirthDate')->willReturn(null);
+        $player->method('getBirthDate')->willReturn(new DateTime('1990-05-17'));
+        $player->method('getDisplayPersonalInfos')->willReturn($displayPersonalInfos);
         $player->method('getAvatar')->willReturn('avatar.png');
 
         // Stats from traits
@@ -142,5 +143,19 @@ class PlayerMapperTest extends TestCase
         $this->assertSame(5, $dto->stats->rankCup);
         $this->assertSame(6, $dto->stats->rankMedal);
         $this->assertSame(7, $dto->stats->rankBadge);
+    }
+
+    public function testToDTOHidesBirthDateByDefault(): void
+    {
+        $dto = $this->mapper->toDTO($this->makePlayer());
+
+        $this->assertNull($dto->birthDate);
+    }
+
+    public function testToDTOShowsBirthDateWhenPlayerAllowsIt(): void
+    {
+        $dto = $this->mapper->toDTO($this->makePlayer(displayPersonalInfos: true));
+
+        $this->assertEquals(new DateTime('1990-05-17'), $dto->birthDate);
     }
 }

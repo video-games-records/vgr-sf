@@ -33,7 +33,8 @@ readonly class PlayerMapper
             presentation: $player->getPresentation(),
             collection: $player->getCollection(),
             country: $player->getCountry() ? $this->countryMapper->toDTO($player->getCountry()) : null,
-            birthDate: $player->getBirthDate(),
+            // Personal data: only exposed when the player opted in
+            birthDate: $player->getDisplayPersonalInfos() ? $player->getBirthDate() : null,
             avatarUrl: $this->storagePublicUrl . '/user/' . $player->getAvatar(),
         );
     }
