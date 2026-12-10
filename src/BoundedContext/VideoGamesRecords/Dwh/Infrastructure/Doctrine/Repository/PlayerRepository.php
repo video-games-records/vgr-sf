@@ -4,21 +4,25 @@ declare(strict_types=1);
 
 namespace App\BoundedContext\VideoGamesRecords\Dwh\Infrastructure\Doctrine\Repository;
 
-use App\SharedKernel\Infrastructure\Doctrine\Repository\DefaultRepository;
 use DateTime;
 use Doctrine\ORM\NonUniqueResultException;
 use Doctrine\ORM\NoResultException;
-use Doctrine\Persistence\ManagerRegistry;
+use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\EntityRepository;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use App\BoundedContext\VideoGamesRecords\Dwh\Domain\Entity\Player;
 
 /**
- * @extends DefaultRepository<Player>
+ * Bound to the "dwh" entity manager explicitly: with entity auto-discovery the "default" manager also
+ * claims Dwh classes, so a ManagerRegistry-based repository would query the main database.
+ *
+ * @extends EntityRepository<Player>
  */
-class PlayerRepository extends DefaultRepository
+class PlayerRepository extends EntityRepository
 {
-    public function __construct(ManagerRegistry $registry)
+    public function __construct(#[Target('dwh')] EntityManagerInterface $em)
     {
-        parent::__construct($registry, Player::class);
+        parent::__construct($em, $em->getClassMetadata(Player::class));
     }
 
     /**
