@@ -11,11 +11,13 @@ use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\ChartType;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\Player;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\PlayerChart;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\PlayerChartLib;
+use App\BoundedContext\VideoGamesRecords\Core\Domain\ValueObject\PlayerChartStatusEnum;
 use App\BoundedContext\VideoGamesRecords\Core\Infrastructure\Doctrine\Repository\ChartRepository;
 use App\BoundedContext\VideoGamesRecords\Core\Infrastructure\Doctrine\Repository\PlatformRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Messenger\Envelope;
@@ -264,5 +266,82 @@ class PlayerScoreFormServiceTest extends TestCase
         $persistedLib = $persistedLibs->first();
         $this->assertInstanceOf(PlayerChartLib::class, $persistedLib);
         $this->assertSame('1234', $persistedLib->getValue());
+    }
+
+    /**
+     * @return iterable<string, array{PlayerChartStatusEnum}>
+     */
+    public static function lockedStatuses(): iterable
+    {
+        yield 'unproved' => [PlayerChartStatusEnum::UNPROVED];
+        yield 'request pending' => [PlayerChartStatusEnum::REQUEST_PENDING];
+        yield 'request validated' => [PlayerChartStatusEnum::REQUEST_VALIDATED];
+        yield 'request proof sent' => [PlayerChartStatusEnum::REQUEST_PROOF_SENT];
+    }
+
+    /**
+     * A score under moderation (invalidated or under proof request) must not be reset to NONE by a re-submission.
+     */
+    #[DataProvider('lockedStatuses')]
+    public function testProcessSubmissionSkipsScoreUnderModeration(PlayerChartStatusEnum $status): void
+    {
+        [$player, $playerChart] = $this->existingPlayerChart($status);
+
+        $this->em->expects($this->never())->method('persist');
+        $this->em->expects($this->never())->method('flush');
+        $this->messageBus->expects($this->never())->method('dispatch');
+
+        $result = $this->service->processSubmission($player, [
+            10 => ['modified' => '1', 'libs' => [1 => ['values' => ['5000']]]],
+        ]);
+
+        $this->assertSame([], $result['chartIds']);
+        $this->assertSame($status, $playerChart->getStatus());
+    }
+
+    /**
+     * @return iterable<string, array{PlayerChartStatusEnum}>
+     */
+    public static function editableStatuses(): iterable
+    {
+        yield 'none' => [PlayerChartStatusEnum::NONE];
+        yield 'proof sent' => [PlayerChartStatusEnum::PROOF_SENT];
+        yield 'proved' => [PlayerChartStatusEnum::PROVED];
+    }
+
+    #[DataProvider('editableStatuses')]
+    public function testProcessSubmissionUpdatesEditableScore(PlayerChartStatusEnum $status): void
+    {
+        [$player, $playerChart] = $this->existingPlayerChart($status);
+
+        $this->messageBus->method('dispatch')->willReturn(new Envelope(new \stdClass()));
+
+        $result = $this->service->processSubmission($player, [
+            10 => ['modified' => '1', 'libs' => [1 => ['values' => ['5000']]]],
+        ]);
+
+        $this->assertSame(1, $result['updated']);
+        $this->assertSame(PlayerChartStatusEnum::NONE, $playerChart->getStatus());
+    }
+
+    /**
+     * @return array{Player&MockObject, PlayerChart}
+     */
+    private function existingPlayerChart(PlayerChartStatusEnum $status): array
+    {
+        $player = $this->createMock(Player::class);
+        $player->method('getId')->willReturn(1);
+
+        $playerChart = new PlayerChart();
+        $playerChart->setPlayer($player);
+        $playerChart->setStatus($status);
+        (new \ReflectionProperty(PlayerChart::class, 'id'))->setValue($playerChart, 99);
+
+        $chart = $this->createMock(Chart::class);
+        $chart->method('getPlayerCharts')->willReturn(new ArrayCollection([$playerChart]));
+        $chart->method('getLibs')->willReturn(new ArrayCollection([]));
+        $this->chartRepository->method('find')->with(10)->willReturn($chart);
+
+        return [$player, $playerChart];
     }
 }

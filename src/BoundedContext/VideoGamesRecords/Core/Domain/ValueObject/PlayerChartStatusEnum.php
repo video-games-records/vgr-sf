@@ -40,6 +40,18 @@ enum PlayerChartStatusEnum: string
         };
     }
 
+    /**
+     * Whether the player may still change this score. Invalidated scores and scores under a proof
+     * request are locked: re-submitting them would reset the status to NONE and erase the moderation.
+     */
+    public function isEditableByPlayer(): bool
+    {
+        return match ($this) {
+            self::NONE, self::PROOF_SENT, self::PROVED => true,
+            default => false,
+        };
+    }
+
     public function requiresProof(): bool
     {
         return match ($this) {

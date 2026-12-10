@@ -3,9 +3,7 @@
 {% trans_default_domain 'VgrCore' %}
 
 {# Check if row is editable based on status #}
-{% set editableStatuses = ['none', 'proof-sent', 'proved'] %}
-{% set currentStatus = playerChart ? playerChart.status.value : 'none' %}
-{% set isEditable = currentStatus in editableStatuses %}
+{% set isEditable = playerChart is null or playerChart.status.isEditableByPlayer() %}
 
 <tr data-chart-id="{{ chart.id }}"
     data-original="{{ originalData|json_encode|e('html_attr') }}"

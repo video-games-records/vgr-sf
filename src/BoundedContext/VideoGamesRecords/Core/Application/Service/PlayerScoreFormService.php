@@ -67,6 +67,11 @@ readonly class PlayerScoreFormService
             $playerChart = $this->findOrCreatePlayerChart($player, $chart);
             $isNew = $playerChart->getId() === null;
 
+            // Server-side guard: the form only marks locked rows readonly, the API has no such guard
+            if (!$isNew && !$playerChart->getStatus()->isEditableByPlayer()) {
+                continue;
+            }
+
             // Process libs
             $this->processChartLibs($playerChart, $chart, $chartData['libs']);
 
