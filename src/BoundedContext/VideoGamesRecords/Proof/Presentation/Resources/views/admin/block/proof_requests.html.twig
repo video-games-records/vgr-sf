@@ -68,12 +68,9 @@
                                 <div class="request-message">
                                     <div class="message-content">
                                         <i class="fa fa-comment-o"></i>
-                                        {% set message = request.getMessage() %}
-                                        {% if message|striptags|length > 100 %}
-                                            {{ (message|striptags|slice(0, 100) ~ '...')|nl2br }}
-                                        {% else %}
-                                            {{ message|raw }}
-                                        {% endif %}
+                                        {# Typed by any player: always escaped, never |raw #}
+                                        {% set message = request.getMessage()|striptags|trim %}
+                                        {{ (message|length > 100 ? message|slice(0, 100) ~ '...' : message)|nl2br }}
                                     </div>
                                 </div>
                             {% endif %}

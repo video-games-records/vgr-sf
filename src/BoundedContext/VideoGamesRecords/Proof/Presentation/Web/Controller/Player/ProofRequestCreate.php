@@ -88,8 +88,10 @@ class ProofRequestCreate extends AbstractController
 
         /** @var string|null $message */
         $message = $request->request->get('message');
-        if ($message !== null && trim($message) !== '') {
-            $proofRequest->setMessage(trim($message));
+        // Plain text only: the message is shown to admins, never store markup
+        $message = $message !== null ? trim(strip_tags($message)) : '';
+        if ($message !== '') {
+            $proofRequest->setMessage($message);
         }
 
         $this->em->persist($proofRequest);

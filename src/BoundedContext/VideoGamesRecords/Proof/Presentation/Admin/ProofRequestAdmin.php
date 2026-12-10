@@ -17,6 +17,7 @@ use Sonata\AdminBundle\Show\ShowMapper;
 use Sonata\DoctrineORMAdminBundle\Filter\ChoiceFilter;
 use Sonata\DoctrineORMAdminBundle\Filter\ModelFilter;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\Intl\Locale;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\Player;
@@ -99,11 +100,13 @@ class ProofRequestAdmin extends BaseAdmin
                     'choice_value' => fn ($choice) => $choice instanceof \BackedEnum ? $choice->value : (string) $choice,
                 ]
             )
-            ->add('message', RichTextEditorType::class, [
+            // Typed by a player: plain text, never injected as HTML into a rich text editor
+            ->add('message', TextareaType::class, [
                 'label' => 'proof_request.form.message',
-                'required' => true,
+                'required' => false,
+                'disabled' => true,
                 'attr' => [
-                    'readonly' => true,
+                    'rows' => 5,
                 ],
             ])
             ->add('response', RichTextEditorType::class, [
