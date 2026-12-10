@@ -135,11 +135,17 @@ class TeamRepository extends DefaultRepository
      */
     public function autocomplete(string $q): array
     {
+        // Public endpoint: never dump the whole table
+        if (trim($q) === '') {
+            return [];
+        }
+
         $qb = $this->createQueryBuilder('team')
             ->where('team.libTeam LIKE :q')
             ->andWhere('team.nbPlayer > 0')
             ->setParameter('q', '%' . $q . '%')
-            ->orderBy('team.libTeam', 'ASC');
+            ->orderBy('team.libTeam', 'ASC')
+            ->setMaxResults(50);
 
         return $qb->getQuery()->getResult();
     }

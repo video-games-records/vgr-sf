@@ -32,12 +32,18 @@ class PlayerRepository extends DefaultRepository
      */
     public function autocomplete(string $q)
     {
+        // Public endpoint: never dump the whole table
+        if (trim($q) === '') {
+            return [];
+        }
+
         $query = $this->createQueryBuilder('p');
 
         $query
             ->where('p.pseudo LIKE :q')
             ->setParameter('q', '%' . $q . '%')
-            ->orderBy('p.pseudo', 'ASC');
+            ->orderBy('p.pseudo', 'ASC')
+            ->setMaxResults(50);
 
         return $query->getQuery()->getResult();
     }
