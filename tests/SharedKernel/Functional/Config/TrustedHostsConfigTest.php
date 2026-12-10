@@ -34,10 +34,10 @@ class TrustedHostsConfigTest extends KernelTestCase
 
     public function testForgedHostIsRejectedWhenTrustedHostsIsSet(): void
     {
-        $_SERVER['TRUSTED_HOSTS'] = $_ENV['TRUSTED_HOSTS'] = '^(www\.)?video-games-records\.com$';
+        $_SERVER['TRUSTED_HOSTS'] = $_ENV['TRUSTED_HOSTS'] = '^(www\.)?videogamesrecords\.net$';
         self::bootKernel();
 
-        $this->assertSame('www.video-games-records.com', Request::create('https://www.video-games-records.com/')->getHost());
+        $this->assertSame('www.videogamesrecords.net', Request::create('https://www.videogamesrecords.net/')->getHost());
 
         $this->expectException(SuspiciousOperationException::class);
         Request::create('https://evil.example/en/reset-password/request')->getHost();
