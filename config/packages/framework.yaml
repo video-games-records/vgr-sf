@@ -8,6 +8,9 @@ framework:
     # Only the headers Cloudflare sets itself are trusted: X-Forwarded-Host/Port/Prefix sent by a visitor would pass
     # through Cloudflare untouched and could forge the host of absolute URLs (password reset emails...).
     trusted_headers: ['x-forwarded-for', 'x-forwarded-proto']
+    # Absolute URLs (password reset emails...) are built from the Host header: in prod/staging TRUSTED_HOSTS
+    # restricts it to the real domains (empty = no restriction, dev/test).
+    trusted_hosts: '%env(TRUSTED_HOSTS)%'
 
     # Note that the session will be started ONLY if you read or write from it.
     session:
