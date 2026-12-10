@@ -138,7 +138,7 @@ class MessageController extends AbstractLocalizedController
         }
 
         $form = $this->createForm(ComposeMessageType::class, $formData ?: null, [
-            'users_autocomplete_url' => '/api/users/autocomplete',
+            'users_autocomplete_url' => $this->generateUrl('user_autocomplete'),
             'recipient_placeholder' => $this->translator->trans('compose.form.recipient_placeholder', [], 'Message'),
         ]);
 

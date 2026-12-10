@@ -62,8 +62,9 @@ class ComposeMessageType extends AbstractType
 
     public function configureOptions(OptionsResolver $resolver): void
     {
+        $resolver->setRequired('users_autocomplete_url');
+        $resolver->setAllowedTypes('users_autocomplete_url', 'string');
         $resolver->setDefaults([
-            'users_autocomplete_url' => '/api/users/autocomplete',
             'recipient_placeholder' => 'Search user...',
             'translation_domain' => 'Message',
         ]);

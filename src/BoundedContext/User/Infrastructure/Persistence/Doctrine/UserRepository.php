@@ -23,12 +23,16 @@ class UserRepository extends ServiceEntityRepository
      */
     public function autocomplete(string $q): array
     {
+        if (trim($q) === '') {
+            return [];
+        }
+
         $query = $this->createQueryBuilder('u');
 
         $query
             ->where('u.username LIKE :q')
             ->setParameter('q', '%' . $q . '%')
-            //->andWhere('u.enabled = 1')
+            ->andWhere('u.enabled = true')
             ->orderBy('u.username', 'ASC')
             ->setMaxResults(20);
 
