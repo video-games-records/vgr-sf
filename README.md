@@ -155,9 +155,6 @@ Le pipeline CI vérifie automatiquement PHPCS, PHPStan et les tests sur chaque p
 
 ## Déploiement
 
-Le déploiement est géré via GitHub Actions (`deploy.yml`) :
+Le déploiement en production est géré via GitHub Actions (`deploy.yml`), par déclenchement manuel (`workflow_dispatch`).
 
-- **Staging** : automatique à chaque push sur `dev`
-- **Production** : déclenchement manuel (`workflow_dispatch`)
-
-Le déploiement utilise `rsync` via SSH suivi d'un `cache:clear` et, en production, d'un `asset-map:compile`.
+Il utilise `rsync` via SSH suivi d'un `cache:clear` et d'un `asset-map:compile`.
