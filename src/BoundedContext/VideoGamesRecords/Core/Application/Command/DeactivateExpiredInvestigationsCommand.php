@@ -17,6 +17,11 @@ use Symfony\Component\Console\Style\SymfonyStyle;
     name: 'vgr:player-chart:deactivate-investigations',
     description: 'Set player charts in investigation for more than 14 days to unproved'
 )]
+/**
+ * A score is in investigation once its proof request is validated (REQUEST_VALIDATED, which sets
+ * dateInvestigation): without a proof sent within 14 days, it becomes unproved. A score whose proof
+ * was sent (REQUEST_PROOF_SENT) waits for the admin review and is never touched here.
+ */
 class DeactivateExpiredInvestigationsCommand extends Command
 {
     public function __construct(
@@ -37,7 +42,7 @@ class DeactivateExpiredInvestigationsCommand extends Command
             ->from('App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\PlayerChart', 'pc')
             ->where('pc.status = :status')
             ->andWhere('pc.dateInvestigation < :date')
-            ->setParameter('status', PlayerChartStatusEnum::REQUEST_PROOF_SENT)
+            ->setParameter('status', PlayerChartStatusEnum::REQUEST_VALIDATED)
             ->setParameter('date', $date->format('Y-m-d'))
             ->getQuery()
             ->getResult();
