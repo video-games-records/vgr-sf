@@ -12,6 +12,7 @@ imports:
     - { resource: services/article.yaml }
     - { resource: services/forum.yaml }
     - { resource: services/message.yaml }
+    - { resource: services/partner.yaml }
     - { resource: services/vgr/shared.yaml }
     - { resource: services/vgr/igdb.yaml }
     - { resource: services/vgr/core.yaml }

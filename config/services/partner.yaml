@@ -1,0 +1,8 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    # Partner Domain Services
+    App\BoundedContext\Partner\:
+        resource: '../../src/BoundedContext/Partner/*'
