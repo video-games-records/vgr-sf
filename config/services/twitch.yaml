@@ -1,0 +1,8 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    # Twitch Domain Services
+    App\BoundedContext\Twitch\:
+        resource: '../../src/BoundedContext/Twitch/*'
