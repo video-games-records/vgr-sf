@@ -16,11 +16,11 @@ class Stream
     private ?int $id = null;
 
     #[ORM\ManyToOne(targetEntity: Game::class)]
-    #[ORM\JoinColumn(name: 'game_id', referencedColumnName: 'id', nullable: true)]
-    private ?Game $game = null;
+    #[ORM\JoinColumn(name: 'game_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
+    private Game $game;
 
     #[ORM\ManyToOne(targetEntity: Channel::class)]
-    #[ORM\JoinColumn(name: 'channel_id', referencedColumnName: 'id', nullable: false)]
+    #[ORM\JoinColumn(name: 'channel_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
     private Channel $channel;
 
     #[ORM\Column(length: 20, unique: true)]
@@ -50,12 +50,12 @@ class Stream
         return $this->id;
     }
 
-    public function getGame(): ?Game
+    public function getGame(): Game
     {
         return $this->game;
     }
 
-    public function setGame(?Game $game): static
+    public function setGame(Game $game): static
     {
         $this->game = $game;
         return $this;

@@ -7,9 +7,13 @@ namespace App\BoundedContext\Twitch\Domain\Entity;
 use App\BoundedContext\Twitch\Infrastructure\Doctrine\Repository\GameRepository;
 use DateTime;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * A Twitch category (game) as returned by the Twitch API.
+ *
+ * Every stream has a game. A stream without a category (empty game_id and game_name in the API)
+ * is not stored, rather than being linked to a Game with empty values.
  */
 #[ORM\Table(name: 'pnt_game')]
 #[ORM\Entity(repositoryClass: GameRepository::class)]
@@ -18,9 +22,13 @@ class Game
     #[ORM\Id, ORM\Column, ORM\GeneratedValue]
     private ?int $id = null;
 
+    #[Assert\NotBlank(normalizer: 'trim')]
+    #[Assert\Length(max: 20)]
     #[ORM\Column(length: 20, unique: true)]
     private string $externalId;
 
+    #[Assert\NotBlank(normalizer: 'trim')]
+    #[Assert\Length(max: 255)]
     #[ORM\Column(length: 255)]
     private string $name;
 
