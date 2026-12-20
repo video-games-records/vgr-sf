@@ -15,11 +15,6 @@ use Symfony\Component\Scheduler\RecurringMessage;
 use Symfony\Component\Scheduler\Schedule;
 use Symfony\Component\Scheduler\ScheduleProviderInterface;
 
-/*use VideoGamesRecords\CoreBundle\Scheduler\Message\DesactivateScore;
-use VideoGamesRecords\CoreBundle\Scheduler\Message\PurgeLostPosition;
-use VideoGamesRecords\CoreBundle\Scheduler\Message\UpdatePlayerBadge;
-use VideoGamesRecords\CoreBundle\Scheduler\Message\UpdateYoutubeData;*/
-
 #[AsSchedule('default')]
 class Scheduler implements ScheduleProviderInterface
 {
@@ -66,14 +61,7 @@ class Scheduler implements ScheduleProviderInterface
             ->add(RecurringMessage::cron('0 7 * * 1', new RunCommandMessage('vgr:player-chart:integrity-check')))
 
             // Record the streams live on the followed Twitch channels (every 5 minutes)
-            ->add(RecurringMessage::cron('*/5 * * * *', new RunCommandMessage('vgr:twitch:update-streams')))
-
-            // Core Bundle Messages (keeping original schedule)
-        /*
-            ->add(RecurringMessage::cron('00 8 * * 1', new UpdateYoutubeData()))
-            ->add(RecurringMessage::cron('00 22 * * * ', new UpdatePlayerBadge()))
-            ->add(RecurringMessage::cron('00 6,12,18 * * * ', new PurgeLostPosition()))*/
-        ;
+            ->add(RecurringMessage::cron('*/5 * * * *', new RunCommandMessage('vgr:twitch:update-streams')));
 
         return $this->schedule ??= $schedule;
     }
