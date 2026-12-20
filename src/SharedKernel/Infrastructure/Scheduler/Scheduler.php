@@ -65,15 +65,15 @@ class Scheduler implements ScheduleProviderInterface
             // Player-chart integrity check (weekly, Monday at 7am)
             ->add(RecurringMessage::cron('0 7 * * 1', new RunCommandMessage('vgr:player-chart:integrity-check')))
 
+            // Record the streams live on the followed Twitch channels (every 5 minutes)
+            ->add(RecurringMessage::cron('*/5 * * * *', new RunCommandMessage('vgr:twitch:update-streams')))
+
             // Core Bundle Messages (keeping original schedule)
         /*
             ->add(RecurringMessage::cron('00 8 * * 1', new UpdateYoutubeData()))
             ->add(RecurringMessage::cron('00 22 * * * ', new UpdatePlayerBadge()))
             ->add(RecurringMessage::cron('00 6,12,18 * * * ', new PurgeLostPosition()))*/
         ;
-
-        // PN-TWITCH
-        //$schedule->add(RecurringMessage::every('5 minutes', new RedispatchMessage(new UpdateStream(), 'async')));
 
         return $this->schedule ??= $schedule;
     }

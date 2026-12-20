@@ -6,3 +6,9 @@ services:
     # Twitch Domain Services
     App\BoundedContext\Twitch\:
         resource: '../../src/BoundedContext/Twitch/*'
+
+    # The IGDB credentials are those of the Twitch application: the same app gives Helix access.
+    App\BoundedContext\Twitch\Infrastructure\Client\TwitchClient:
+        arguments:
+            $clientId: '%env(IGDB_CLIENT_ID)%'
+            $clientSecret: '%env(IGDB_CLIENT_SECRET)%'
