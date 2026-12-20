@@ -1,3 +1,7 @@
+-- ARCHIVE: hand-written schema changes used before Doctrine migrations (December 2026).
+-- Everything here is applied in production and covered by migrations/Version20261220064233.php
+-- (baseline) and migrations/Version20261220064337.php (catch-up). Do not add to this file.
+
 
 
 -- V1 : score_form_per_page (default 20 — stored only when user overrides)
