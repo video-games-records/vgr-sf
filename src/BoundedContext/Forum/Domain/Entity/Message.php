@@ -28,7 +28,7 @@ class Message
     private int $position = 1;
 
     #[ORM\ManyToOne(targetEntity: Topic::class, inversedBy: 'messages')]
-    #[ORM\JoinColumn(name:'topic_id', referencedColumnName:'id', nullable:false)]
+    #[ORM\JoinColumn(name:'topic_id', referencedColumnName:'id', nullable:false, onDelete: 'CASCADE')]
     private Topic $topic;
 
     #[ORM\ManyToOne(targetEntity: User::class)]

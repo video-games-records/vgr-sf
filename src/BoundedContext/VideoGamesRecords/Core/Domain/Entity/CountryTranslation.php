@@ -10,6 +10,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Table(name:'vgr_country_translation')]
 #[ORM\Entity]
+#[ORM\UniqueConstraint(name: 'country_translation_unique', columns: ['translatable_id', 'locale'])]
 class CountryTranslation implements OneLocaleInterface
 {
     #[ORM\Id, ORM\Column, ORM\GeneratedValue]

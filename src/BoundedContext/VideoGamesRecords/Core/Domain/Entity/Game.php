@@ -97,7 +97,7 @@ class Game implements GameInfoInterface
     private Forum $forum;
 
     #[ORM\OneToOne(targetEntity: PlayerChart::class)]
-    #[ORM\JoinColumn(name:'last_score_id', referencedColumnName:'id', nullable:true)]
+    #[ORM\JoinColumn(name:'last_score_id', referencedColumnName:'id', nullable:true, onDelete: 'SET NULL')]
     private ?PlayerChart $lastScore = null;
 
     #[ORM\Column(length: 255)]

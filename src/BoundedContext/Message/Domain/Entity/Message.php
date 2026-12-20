@@ -41,11 +41,11 @@ class Message
 
 
     #[ORM\ManyToOne(targetEntity: User::class, fetch: 'EAGER')]
-    #[ORM\JoinColumn(name:'sender_id', referencedColumnName:'id', nullable:false)]
+    #[ORM\JoinColumn(name:'sender_id', referencedColumnName:'id', nullable:false, onDelete: 'CASCADE')]
     private User $sender;
 
     #[ORM\ManyToOne(targetEntity: User::class, fetch: 'EAGER')]
-    #[ORM\JoinColumn(name:'recipient_id', referencedColumnName:'id', nullable:false)]
+    #[ORM\JoinColumn(name:'recipient_id', referencedColumnName:'id', nullable:false, onDelete: 'CASCADE')]
     private User $recipient;
 
     #[ORM\Column(nullable: false, options: ['default' => false])]

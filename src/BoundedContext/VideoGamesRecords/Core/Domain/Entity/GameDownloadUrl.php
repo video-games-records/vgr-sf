@@ -21,11 +21,11 @@ class GameDownloadUrl
     private ?int $id = null;
 
     #[ORM\ManyToOne(targetEntity: Game::class, inversedBy: 'downloadUrls')]
-    #[ORM\JoinColumn(name:'game_id', referencedColumnName:'id', nullable:false)]
+    #[ORM\JoinColumn(name:'game_id', referencedColumnName:'id', nullable:false, onDelete: 'CASCADE')]
     private Game $game;
 
     #[ORM\ManyToOne(targetEntity: Platform::class)]
-    #[ORM\JoinColumn(name:'platform_id', referencedColumnName:'id', nullable:false)]
+    #[ORM\JoinColumn(name:'platform_id', referencedColumnName:'id', nullable:false, onDelete: 'CASCADE')]
     private Platform $platform;
 
     #[Assert\NotBlank]

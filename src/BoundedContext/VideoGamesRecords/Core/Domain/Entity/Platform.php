@@ -52,7 +52,7 @@ class Platform
     private Collection $playerPlatform;
 
     #[ORM\ManyToOne(targetEntity: IgdbPlatform::class)]
-    #[ORM\JoinColumn(name: 'igdb_platform_id', referencedColumnName: 'id', nullable: true)]
+    #[ORM\JoinColumn(name: 'igdb_platform_id', referencedColumnName: 'id', nullable: true, onDelete: 'SET NULL')]
     private ?IgdbPlatform $igdbPlatform = null;
 
     #[ORM\OneToOne(targetEntity: PlatformBadge::class, cascade: ['persist'], inversedBy: 'platform')]

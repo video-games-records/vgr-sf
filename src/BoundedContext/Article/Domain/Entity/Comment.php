@@ -24,7 +24,7 @@ class Comment
     private Article $article;
 
     #[ORM\ManyToOne(targetEntity: User::class, fetch: 'EAGER')]
-    #[ORM\JoinColumn(name:'user_id', referencedColumnName:'id', nullable:false)]
+    #[ORM\JoinColumn(name:'user_id', referencedColumnName:'id', nullable:false, onDelete: 'CASCADE')]
     private User $user;
 
     #[Assert\NotBlank]

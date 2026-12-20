@@ -94,7 +94,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TotpTwo
 
     /** @var Collection<int, Group> */
     #[ORM\JoinTable(name: 'pnu_user_group')]
-    #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id')]
+    #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
     #[ORM\InverseJoinColumn(name: 'group_id', referencedColumnName: 'id')]
     #[ORM\ManyToMany(targetEntity: Group::class)]
     protected Collection $groups;

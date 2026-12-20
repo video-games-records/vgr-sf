@@ -93,7 +93,7 @@ class Team
     private string $logo = 'default.png';
 
 
-    #[ORM\Column(type: 'text', length: 30, nullable: true)]
+    #[ORM\Column(type: 'text', nullable: true)]
     private ?string $presentation = null;
 
 

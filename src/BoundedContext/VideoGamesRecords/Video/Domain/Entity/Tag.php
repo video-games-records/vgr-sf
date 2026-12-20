@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\BoundedContext\VideoGamesRecords\Video\Domain\Entity;
 
+use DateTime;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 use App\BoundedContext\VideoGamesRecords\Video\Infrastructure\Doctrine\Repository\TagRepository;
@@ -19,7 +20,7 @@ class Tag
 
     #[Assert\NotBlank]
     #[Assert\Length(max: 100)]
-    #[ORM\Column(length: 100, nullable: false)]
+    #[ORM\Column(length: 100, unique: true, nullable: false)]
     private string $name;
 
     #[Assert\Length(max: 50)]
@@ -28,6 +29,14 @@ class Tag
 
     #[ORM\Column(type: 'boolean', nullable: false, options: ['default' => false])]
     private bool $isOfficial = false;
+
+    #[ORM\Column(type: 'datetime', nullable: false)]
+    private DateTime $createdAt;
+
+    public function __construct()
+    {
+        $this->createdAt = new DateTime();
+    }
 
     public function __toString(): string
     {
@@ -81,5 +90,10 @@ class Tag
     public function getIsOfficial(): bool
     {
         return $this->isOfficial;
+    }
+
+    public function getCreatedAt(): DateTime
+    {
+        return $this->createdAt;
     }
 }
