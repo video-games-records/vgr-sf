@@ -13,7 +13,6 @@ use Sonata\AdminBundle\Datagrid\ProxyQueryInterface;
 use Sonata\AdminBundle\Form\FormMapper;
 use Sonata\AdminBundle\Route\RouteCollectionInterface;
 use Sonata\AdminBundle\Show\ShowMapper;
-use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 
 class CountryAdmin extends BaseAdmin
@@ -57,10 +56,6 @@ class CountryAdmin extends BaseAdmin
             ->add('codeIsoNumeric', TextType::class, [
                 'label' => 'country.form.codeIsoNumeric',
                 'required' => true,
-            ])
-            ->add('boolMaj', CheckboxType::class, [
-                'label' => 'country.form.boolMaj',
-                'required' => false,
             ])
             ->add('translations', TranslationsType::class, [
                 'label' => 'country.form.translations',

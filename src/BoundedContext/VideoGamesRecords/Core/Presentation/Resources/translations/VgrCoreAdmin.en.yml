@@ -431,7 +431,6 @@ country:
     codeIso2: ISO2 Code
     codeIso3: ISO3 Code
     codeIsoNumeric: ISO Numeric Code
-    boolMaj: Update Required
     translations: Translations
   filter:
     codeIso3: ISO3 Code
