@@ -1,0 +1,9 @@
+breadcrumb:
+  link_partner_list: 'Partners'
+
+partner:
+  label: Partner
+  list: { id: ID, name: Name, url: URL, status: Status, created_at: 'Created at' }
+  form: { name: Name, url: URL, status: Status, description: Description, contact: Contact, comment: Comment }
+  filter: { name: Name, status: Status }
+  show: { id: ID, name: Name, url: URL, status: Status, description: Description, contact: Contact, comment: Comment, created_at: 'Created at', updated_at: 'Updated at' }

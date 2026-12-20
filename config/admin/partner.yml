@@ -1,0 +1,13 @@
+services:
+  # Admin classes
+  sonata.admin.partner.partner:
+    class: App\BoundedContext\Partner\Presentation\Admin\PartnerAdmin
+    tags:
+      - name: sonata.admin
+        model_class: 'App\BoundedContext\Partner\Domain\Entity\Partner'
+        manager_type: orm
+        group: "group.partners"
+        label: "partner.label"
+        label_translator_strategy: "sonata.admin.label.strategy.underscore"
+    calls:
+      - [ setTranslationDomain, [ 'PartnerAdmin' ] ]
