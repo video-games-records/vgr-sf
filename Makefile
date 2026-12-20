@@ -91,14 +91,15 @@ db-local: ## Create local database with fixtures
 	@echo "$(YELLOW)Setting up local database...$(RESET)"
 	$(CONSOLE_BIN) doctrine:database:drop --force --if-exists
 	$(CONSOLE_BIN) doctrine:database:create
-	$(CONSOLE_BIN) doctrine:schema:update --force
+	$(CONSOLE_BIN) doctrine:migrations:migrate --no-interaction
 	$(CONSOLE_BIN) doctrine:fixtures:load --no-interaction
 
 db-test: ## Create test database with fixtures
 	@echo "$(YELLOW)Setting up test database...$(RESET)"
 	$(CONSOLE_BIN) doctrine:database:drop --force --env=test --if-exists
 	$(CONSOLE_BIN) doctrine:database:create --env=test
-	$(CONSOLE_BIN) doctrine:schema:update --force --env=test
+	$(CONSOLE_BIN) doctrine:migrations:migrate --no-interaction --env=test
+	$(CONSOLE_BIN) doctrine:schema:validate --skip-mapping --env=test
 	@echo "$(YELLOW)Loading fixtures...$(RESET)"
 	$(CONSOLE_BIN) doctrine:fixtures:load --env=test --no-interaction
 	@echo "$(GREEN)Test database ready with fixtures loaded!$(RESET)"
