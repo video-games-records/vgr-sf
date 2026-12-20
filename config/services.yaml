@@ -28,6 +28,7 @@ imports:
     - { resource: admin/forum.yml }
     - { resource: admin/message.yml }
     - { resource: admin/partner.yml }
+    - { resource: admin/twitch.yml }
     - { resource: admin/vgr/igdb.yml }
     - { resource: admin/vgr/core.yml }
     - { resource: admin/vgr/badge.yml }

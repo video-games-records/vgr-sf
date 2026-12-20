@@ -12,5 +12,6 @@ group:
     config: 'Configuration'
     messages: 'Messages'
     partners: 'Partenaires'
+    twitch: 'Twitch'
 
 

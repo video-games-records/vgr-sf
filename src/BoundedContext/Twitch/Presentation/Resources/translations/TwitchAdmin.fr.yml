@@ -1,0 +1,23 @@
+breadcrumb:
+  link_channel_list: 'Chaînes'
+  link_stream_list: 'Streams'
+  link_game_list: 'Jeux'
+
+channel:
+  label: Chaînes
+  list: { id: ID, name: Nom, username: Identifiant, is_community: Communauté }
+  form: { name: Nom, username: 'Identifiant Twitch', is_community: 'Chaîne communautaire' }
+  filter: { name: Nom, username: Identifiant, is_community: Communauté }
+  show: { id: ID, name: Nom, username: Identifiant, is_community: Communauté }
+
+stream:
+  label: Streams
+  list: { id: ID, channel: Chaîne, game: Jeu, title: Titre, viewer_count: Spectateurs, language: Langue, started_at: 'Démarré le' }
+  filter: { title: Titre, channel: Chaîne, game: Jeu, language: Langue }
+  show: { id: ID, external_id: 'ID Twitch', channel: Chaîne, game: Jeu, title: Titre, type: Type, viewer_count: Spectateurs, language: Langue, tags: Tags, started_at: 'Démarré le' }
+
+game:
+  label: Jeux
+  list: { id: ID, name: Nom, external_id: 'ID Twitch', last_stream_at: 'Dernier stream' }
+  filter: { name: Nom, external_id: 'ID Twitch' }
+  show: { id: ID, name: Nom, external_id: 'ID Twitch', picture: Image, url: URL, last_stream_at: 'Dernier stream' }

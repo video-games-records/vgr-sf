@@ -1,0 +1,37 @@
+services:
+  # Admin classes
+  sonata.admin.twitch.channel:
+    class: App\BoundedContext\Twitch\Presentation\Admin\ChannelAdmin
+    tags:
+      - name: sonata.admin
+        model_class: 'App\BoundedContext\Twitch\Domain\Entity\Channel'
+        manager_type: orm
+        group: "group.twitch"
+        label: "channel.label"
+        label_translator_strategy: "sonata.admin.label.strategy.underscore"
+    calls:
+      - [ setTranslationDomain, [ 'TwitchAdmin' ] ]
+
+  sonata.admin.twitch.stream:
+    class: App\BoundedContext\Twitch\Presentation\Admin\StreamAdmin
+    tags:
+      - name: sonata.admin
+        model_class: 'App\BoundedContext\Twitch\Domain\Entity\Stream'
+        manager_type: orm
+        group: "group.twitch"
+        label: "stream.label"
+        label_translator_strategy: "sonata.admin.label.strategy.underscore"
+    calls:
+      - [ setTranslationDomain, [ 'TwitchAdmin' ] ]
+
+  sonata.admin.twitch.game:
+    class: App\BoundedContext\Twitch\Presentation\Admin\GameAdmin
+    tags:
+      - name: sonata.admin
+        model_class: 'App\BoundedContext\Twitch\Domain\Entity\Game'
+        manager_type: orm
+        group: "group.twitch"
+        label: "game.label"
+        label_translator_strategy: "sonata.admin.label.strategy.underscore"
+    calls:
+      - [ setTranslationDomain, [ 'TwitchAdmin' ] ]
