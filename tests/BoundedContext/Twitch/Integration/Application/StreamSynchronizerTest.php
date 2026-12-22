@@ -67,6 +67,18 @@ class StreamSynchronizerTest extends KernelTestCase
         $this->assertNull($this->findGame(''));
     }
 
+    public function testIgnoresInactiveChannels(): void
+    {
+        $this->createChannel('active');
+        $this->createChannel('banned')->setIsActive(false);
+        $this->em->flush();
+
+        $result = $this->synchronize([$this->stream('s1', 'banned', 'g1', 'Super Game')]);
+
+        $this->assertSame(['live' => 1, 'created' => 0, 'updated' => 0, 'skipped' => 1], $result);
+        $this->assertNull($this->findStream('s1'));
+    }
+
     public function testKeepsThePeakAudienceOfAKnownStream(): void
     {
         $this->createChannel('known');

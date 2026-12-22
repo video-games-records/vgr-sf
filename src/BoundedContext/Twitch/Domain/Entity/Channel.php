@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\BoundedContext\Twitch\Domain\Entity;
 
+use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\Player;
 use App\BoundedContext\Twitch\Infrastructure\Doctrine\Repository\ChannelRepository;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -22,6 +23,15 @@ class Channel
 
     #[ORM\Column]
     private bool $isCommunity = false;
+
+    /** Inactive channels (e.g. not respecting the rules) are not synchronized. */
+    #[ORM\Column(options: ['default' => true])]
+    private bool $isActive = true;
+
+    /** The player who declared this channel on their profile, if any. */
+    #[ORM\OneToOne(targetEntity: Player::class)]
+    #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
+    private ?Player $player = null;
 
     public function __toString(): string
     {
@@ -63,6 +73,28 @@ class Channel
     public function setIsCommunity(bool $isCommunity): static
     {
         $this->isCommunity = $isCommunity;
+        return $this;
+    }
+
+    public function isActive(): bool
+    {
+        return $this->isActive;
+    }
+
+    public function setIsActive(bool $isActive): static
+    {
+        $this->isActive = $isActive;
+        return $this;
+    }
+
+    public function getPlayer(): ?Player
+    {
+        return $this->player;
+    }
+
+    public function setPlayer(?Player $player): static
+    {
+        $this->player = $player;
         return $this;
     }
 }

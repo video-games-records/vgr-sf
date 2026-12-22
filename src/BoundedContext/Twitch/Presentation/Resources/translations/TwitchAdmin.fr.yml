@@ -5,10 +5,10 @@ breadcrumb:
 
 channel:
   label: Chaînes
-  list: { id: ID, name: Nom, username: Identifiant, is_community: Communauté }
-  form: { name: Nom, username: 'Identifiant Twitch', is_community: 'Chaîne communautaire' }
-  filter: { name: Nom, username: Identifiant, is_community: Communauté }
-  show: { id: ID, name: Nom, username: Identifiant, is_community: Communauté }
+  list: { id: ID, name: Nom, username: Identifiant, is_community: Communauté, is_active: Active, player: Joueur }
+  form: { name: Nom, username: 'Identifiant Twitch', is_community: 'Chaîne communautaire', is_active: Active, player: Joueur }
+  filter: { name: Nom, username: Identifiant, is_community: Communauté, is_active: Active, player: Joueur }
+  show: { id: ID, name: Nom, username: Identifiant, is_community: Communauté, is_active: Active, player: Joueur }
 
 stream:
   label: Streams

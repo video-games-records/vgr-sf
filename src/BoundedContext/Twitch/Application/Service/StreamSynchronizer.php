@@ -15,7 +15,7 @@ use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
 
 /**
- * Records the streams currently live on the followed Twitch channels.
+ * Records the streams currently live on the active followed Twitch channels.
  */
 class StreamSynchronizer
 {
@@ -36,7 +36,7 @@ class StreamSynchronizer
         $result = ['live' => 0, 'created' => 0, 'updated' => 0, 'skipped' => 0];
 
         $channels = [];
-        foreach ($this->channelRepository->findAll() as $channel) {
+        foreach ($this->channelRepository->findActive() as $channel) {
             $channels[strtolower($channel->getUsername())] = $channel;
         }
         if ($channels === []) {

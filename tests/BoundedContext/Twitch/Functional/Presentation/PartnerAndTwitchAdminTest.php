@@ -8,6 +8,7 @@ use App\BoundedContext\Partner\Domain\Entity\Partner;
 use App\BoundedContext\Twitch\Domain\Entity\Channel;
 use App\BoundedContext\Twitch\Domain\Entity\Game;
 use App\BoundedContext\Twitch\Domain\Entity\Stream;
+use App\Tests\BoundedContext\VideoGamesRecords\Core\Factory\PlayerFactory;
 use App\Tests\BoundedContext\User\Functional\Web\AbstractWebFunctionalTestCase;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
@@ -31,6 +32,7 @@ class PartnerAndTwitchAdminTest extends AbstractWebFunctionalTestCase
         yield 'channel list' => ['/admin/twitch/domain/channel/list'];
         yield 'channel create' => ['/admin/twitch/domain/channel/create'];
         yield 'channel edit' => ['/admin/twitch/domain/channel/{channel}/edit'];
+        yield 'channel show' => ['/admin/twitch/domain/channel/{channel}/show'];
         yield 'stream list' => ['/admin/twitch/domain/stream/list'];
         yield 'stream show' => ['/admin/twitch/domain/stream/{stream}/show'];
         yield 'game list' => ['/admin/twitch/domain/game/list'];
@@ -120,7 +122,8 @@ class PartnerAndTwitchAdminTest extends AbstractWebFunctionalTestCase
         $unique = uniqid();
 
         $partner = (new Partner())->setName('Partner ' . $unique)->setUrl('https://example.com');
-        $channel = (new Channel())->setName('Channel ' . $unique)->setUsername('channel' . $unique);
+        $channel = (new Channel())->setName('Channel ' . $unique)->setUsername('channel' . $unique)
+            ->setPlayer(PlayerFactory::createOne());
         $game = (new Game())->setExternalId(substr($unique, -10))->setName('Game ' . $unique)
             ->setLastStreamAt(new DateTime());
         $stream = (new Stream())->setChannel($channel)->setGame($game)->setExternalId(strrev(substr($unique, -10)))
