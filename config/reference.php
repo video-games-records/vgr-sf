@@ -1235,6 +1235,9 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     cache?: bool|array{
  *         enabled?: bool|Param, // Resolved at compile time // Default: false
  *     },
+ *     clock?: bool|array{
+ *         enabled?: bool|Param, // Resolved at compile time // Default: false
+ *     },
  *     html?: bool|array{
  *         enabled?: bool|Param, // Resolved at compile time // Default: false
  *     },
@@ -1743,6 +1746,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             csrf_token_id?: scalar|Param|null, // Default: "two_factor"
  *             csrf_header?: scalar|Param|null, // Default: null
  *             csrf_token_manager?: scalar|Param|null, // Default: "scheb_two_factor.csrf_token_manager"
+ *             time_limit?: scalar|Param|null, // Default: 300
  *             provider?: scalar|Param|null, // Default: null
  *         },
  *     }>,
