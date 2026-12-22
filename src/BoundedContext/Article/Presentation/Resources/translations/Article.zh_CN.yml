@@ -2,6 +2,10 @@ news:
   latest_news: 最新资讯
   no_news: 暂无资讯
 
+article:
+  views: "{0}%count% 次浏览|{1}%count% 次浏览|]1,Inf[%count% 次浏览"
+  back: 返回文章列表
+
 comment:
   count: "{0}条评论|{1}条评论|]1,Inf[条评论"
   section_title: "{0}评论 (%count%)|{1}评论 (%count%)|]1,Inf[评论 (%count%)"

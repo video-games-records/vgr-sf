@@ -2,6 +2,10 @@ news:
   latest_news: 最新ニュース
   no_news: ニュースはありません
 
+article:
+  views: "{0}%count% 回閲覧|{1}%count% 回閲覧|]1,Inf[%count% 回閲覧"
+  back: 記事一覧に戻る
+
 comment:
   count: "{0}コメント|{1}コメント|]1,Inf[コメント"
   section_title: "{0}コメント (%count%)|{1}コメント (%count%)|]1,Inf[コメント (%count%)"

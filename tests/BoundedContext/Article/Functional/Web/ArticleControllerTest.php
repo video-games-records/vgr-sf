@@ -70,6 +70,33 @@ class ArticleControllerTest extends WebTestCase
         $this->assertResponseIsSuccessful();
     }
 
+    #[DataProvider('localizedDetails')]
+    public function testShowArticleIsLocalized(string $locale, string $date, string $views, string $back): void
+    {
+        $article = ArticleFactory::new()->published()->with([
+            'publishedAt' => new \DateTime('2026-12-22 12:00:00'),
+            'views' => 41,
+        ])->create();
+
+        $this->client->request('GET', '/' . $locale . '/article/' . $article->getId() . '-' . $article->getSlug());
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorTextSame('article time', $date);
+        $this->assertSelectorTextContains('article header', $views);
+        $this->assertSelectorTextContains('article a.btn', $back);
+    }
+
+    /**
+     * @return iterable<string, array{string, string, string, string}>
+     */
+    public static function localizedDetails(): iterable
+    {
+        yield 'en' => ['en', 'December 22, 2026', '41 views', 'Back to articles'];
+        yield 'fr' => ['fr', '22 décembre 2026', '41 vues', 'Retour aux articles'];
+        yield 'pt_BR' => ['pt_BR', '22 de dezembro de 2026', '41 visualizações', 'Voltar aos artigos'];
+        yield 'ja' => ['ja', '2026年12月22日', '41 回閲覧', '記事一覧に戻る'];
+    }
+
     // ------------------------------------------------------------------
     // unpublished articles
     // ------------------------------------------------------------------

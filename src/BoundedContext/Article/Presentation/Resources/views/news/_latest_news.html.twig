@@ -7,7 +7,7 @@
             {% for article in articles %}
                 <a href="{{ path('article_show', {id: article.id, slug: article.slug}) }}" class="list-group-item list-group-item-action">
                     <div class="d-flex w-100 justify-content-between align-items-center">
-                        <span class="text-truncate me-2">{{ article.title }}</span>
+                        <span class="text-truncate me-2">{{ article.title(app.locale) }}</span>
                         <small class="text-muted text-nowrap">{{ article.publishedAt|user_date('M d') }}</small>
                     </div>
                 </a>

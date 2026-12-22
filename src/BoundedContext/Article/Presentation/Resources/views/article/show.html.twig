@@ -29,14 +29,14 @@
                                         <span>
                                             <i class="bi bi-calendar3 me-1"></i>
                                             <time datetime="{{ article.publishedAt|user_date('Y-m-d') }}">
-                                                {{ article.publishedAt|user_date('F j, Y') }}
+                                                {{ article.publishedAt|user_timezone|format_date('long', timezone: false, locale: app.locale) }}
                                             </time>
                                         </span>
                                     {% endif %}
 
                                     <span>
                                         <i class="bi bi-eye me-1"></i>
-                                        {{ article.views }} views
+                                        {{ 'article.views'|trans({'%count%': article.views}) }}
                                     </span>
 
                                     <span>
@@ -55,7 +55,7 @@
 
                         <div class="mt-5">
                             <a href="{{ path('home') }}" class="btn btn-secondary">
-                                <i class="bi bi-arrow-left me-2"></i>Back to articles
+                                <i class="bi bi-arrow-left me-2"></i>{{ 'article.back'|trans }}
                             </a>
                         </div>
                     </article>

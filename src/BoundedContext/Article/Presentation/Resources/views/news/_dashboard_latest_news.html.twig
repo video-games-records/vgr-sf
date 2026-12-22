@@ -6,7 +6,7 @@
     <div class="card-body p-2 d-flex flex-column gap-2">
         {% for article in articles %}
         <a href="{{ path('article_show', {id: article.id, slug: article.slug}) }}" class="text-decoration-none">
-            <div class="small fw-semibold">{{ article.title }}</div>
+            <div class="small fw-semibold">{{ article.title(app.locale) }}</div>
             <div class="text-muted dashboard-game-thumb__date">{{ article.publishedAt|user_date('d/m/Y') }}</div>
         </a>
         {% if not loop.last %}<hr class="my-1">{% endif %}

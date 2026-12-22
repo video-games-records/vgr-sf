@@ -2,6 +2,10 @@ news:
   latest_news: Últimas noticias
   no_news: No hay noticias disponibles
 
+article:
+  views: "{0}%count% visitas|{1}%count% visita|]1,Inf[%count% visitas"
+  back: Volver a los artículos
+
 comment:
   count: "{0}comentarios|{1}comentario|]1,Inf[comentarios"
   section_title: "{0}Comentarios (%count%)|{1}Comentario (%count%)|]1,Inf[Comentarios (%count%)"
