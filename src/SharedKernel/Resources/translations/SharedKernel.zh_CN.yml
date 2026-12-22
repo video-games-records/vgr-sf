@@ -9,6 +9,9 @@ navigation:
   leaderboards: "排行榜"
   community: "社区"
   videos: "视频"
+  twitch: "Twitch"
+  twitch_live: "直播"
+  twitch_channels: "频道"
   admin: "管理"
 
   games_dropdown:

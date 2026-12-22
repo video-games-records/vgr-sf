@@ -1,0 +1,70 @@
+{% extends '@SharedKernel/base.html.twig' %}
+{% trans_default_domain 'Twitch' %}
+
+{% block title %}{{ 'live.title'|trans }} - Video Games Records{% endblock %}
+
+{% block meta_description %}{{ 'live.description'|trans }}{% endblock %}
+
+{% block canonical_url %}{{ absolute_url(path('twitch_live', {'_locale': app.request.locale})) }}{% endblock %}
+
+{% macro profile_url(stream) %}{% if stream.channel.player %}{{ path('vgr_player_profile_overview', {'id': stream.channel.player.id, 'slug': stream.channel.player.slug}) }}{% endif %}{% endmacro %}
+
+{% block body %}
+<div class="container py-4">
+    <h1 class="h3 mb-4"><i class="bi bi-broadcast text-danger me-2"></i>{{ 'live.title'|trans }}</h1>
+
+    {% if selected is null %}
+        <div class="alert alert-info">
+            {{ 'live.empty'|trans }}
+            <a href="{{ path('twitch_channels') }}" class="alert-link">{{ 'live.see_channels'|trans }}</a>
+        </div>
+    {% else %}
+        <div data-controller="twitch-player">
+            <div class="ratio ratio-16x9 mb-3">
+                <iframe data-twitch-player-target="frame"
+                        src="https://player.twitch.tv/?channel={{ selected.channel.username|url_encode }}&parent={{ app.request.host|url_encode }}&muted=true"
+                        title="{{ selected.channel.name }}"
+                        allowfullscreen></iframe>
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
+                <span class="badge text-bg-danger">{{ 'live.badge'|trans }}</span>
+                <strong data-twitch-player-target="name">{{ selected.channel.name }}</strong>
+                <span class="text-muted" data-twitch-player-target="game">{{ selected.game.name }}</span>
+                <span class="text-muted"><i class="bi bi-eye me-1"></i><span data-twitch-player-target="viewers">{{ selected.viewerCount }}</span></span>
+                <a href="{{ _self.profile_url(selected) }}"
+                   class="btn btn-sm btn-primary{{ selected.channel.player ? '' : ' d-none' }}"
+                   data-twitch-player-target="profile">
+                    <i class="bi bi-person me-1"></i>{{ 'live.player_profile'|trans }}
+                </a>
+                <p class="w-100 mb-0" data-twitch-player-target="title">{{ selected.title }}</p>
+            </div>
+
+            <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+                {% for stream in streams %}
+                    <div class="col">
+                        <a href="{{ path('twitch_live', {'channel': stream.channel.username}) }}"
+                           class="card h-100 text-decoration-none"
+                           data-action="twitch-player#select"
+                           data-twitch-player-login-param="{{ stream.channel.username }}"
+                           data-twitch-player-name-param="{{ stream.channel.name }}"
+                           data-twitch-player-game-param="{{ stream.game.name }}"
+                           data-twitch-player-title-param="{{ stream.title }}"
+                           data-twitch-player-viewers-param="{{ stream.viewerCount }}"
+                           data-twitch-player-profile-param="{{ _self.profile_url(stream) }}">
+                            <img src="https://static-cdn.jtvnw.net/previews-ttv/live_user_{{ stream.channel.username|lower|url_encode }}-440x248.jpg"
+                                 class="card-img-top" alt="{{ stream.channel.name }}" loading="lazy">
+                            <div class="card-body p-2">
+                                <div class="fw-semibold text-truncate">{{ stream.channel.name }}</div>
+                                <div class="small text-muted text-truncate">
+                                    {{ stream.game.name }} · <i class="bi bi-eye"></i> {{ stream.viewerCount }}
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

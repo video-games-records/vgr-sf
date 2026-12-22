@@ -15,6 +15,9 @@ navigation:
   leaderboards: "Ranglisten"
   community: "Community"
   videos: "Videos"
+  twitch: "Twitch"
+  twitch_live: "Live"
+  twitch_channels: "Kanäle"
   admin: "Admin"
 
   # Dropdown Games

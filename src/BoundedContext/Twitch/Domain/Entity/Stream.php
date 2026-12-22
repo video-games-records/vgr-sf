@@ -9,9 +9,13 @@ use DateTime;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Table(name: 'pnt_stream')]
+#[ORM\Index(name: 'idx_stream_last_seen_at', columns: ['last_seen_at'])]
 #[ORM\Entity(repositoryClass: StreamRepository::class)]
 class Stream
 {
+    /** A stream seen by the synchronization within this delay is live. */
+    public const int LIVE_WINDOW_MINUTES = 10;
+
     #[ORM\Id, ORM\Column, ORM\GeneratedValue]
     private ?int $id = null;
 
@@ -28,6 +32,10 @@ class Stream
 
     #[ORM\Column(type: 'datetime', nullable: true)]
     private ?DateTime $startedAt = null;
+
+    /** Last time the synchronization saw this stream live. */
+    #[ORM\Column(type: 'datetime', nullable: true)]
+    private ?DateTime $lastSeenAt = null;
 
     #[ORM\Column(length: 255)]
     private string $title;
@@ -152,6 +160,17 @@ class Stream
     public function setTags(array $tags): static
     {
         $this->tags = $tags;
+        return $this;
+    }
+
+    public function getLastSeenAt(): ?DateTime
+    {
+        return $this->lastSeenAt;
+    }
+
+    public function setLastSeenAt(?DateTime $lastSeenAt): static
+    {
+        $this->lastSeenAt = $lastSeenAt;
         return $this;
     }
 }

@@ -1,0 +1,22 @@
+live:
+  title: "En directo en Twitch"
+  description: "Mira en directo a los jugadores y la comunidad de Video Games Records en Twitch."
+  empty: "Nadie está transmitiendo ahora mismo."
+  see_channels: "Ver todos los canales"
+  player_profile: "Perfil del jugador"
+  badge: "EN DIRECTO"
+
+channels:
+  title: "Canales de Twitch"
+  description: "Los canales de Twitch de los jugadores y la comunidad de Video Games Records."
+  filter:
+    all: "Todos"
+    players: "Jugadores"
+    community: "Comunidad"
+  live: "En directo"
+  community: "Comunidad"
+  last_stream: "Última transmisión:"
+  never: "Nunca ha transmitido"
+  empty: "Ningún canal."
+  previous: "Anterior"
+  next: "Siguiente"

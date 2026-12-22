@@ -1,0 +1,76 @@
+{% extends '@SharedKernel/base.html.twig' %}
+{% trans_default_domain 'Twitch' %}
+
+{% block title %}{{ 'channels.title'|trans }} - Video Games Records{% endblock %}
+
+{% block meta_description %}{{ 'channels.description'|trans }}{% endblock %}
+
+{% block canonical_url %}{{ absolute_url(path('twitch_channels', {'_locale': app.request.locale})) }}{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    <h1 class="h3 mb-3"><i class="bi bi-twitch me-2"></i>{{ 'channels.title'|trans }}</h1>
+    <ul class="nav nav-pills mb-4">
+        {% for filter in ['all', 'players', 'community'] %}
+            <li class="nav-item">
+                <a class="nav-link{{ filter == type ? ' active' : '' }}"
+                   href="{{ path('twitch_channels', filter == 'all' ? {} : {'type': filter}) }}">
+                    {{ ('channels.filter.' ~ filter)|trans }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+
+    {% if items is empty %}
+        <div class="alert alert-info">{{ 'channels.empty'|trans }}</div>
+    {% else %}
+        <div class="list-group">
+            {% for item in items %}
+                {% set channel = item.channel %}
+                <div class="list-group-item d-flex flex-wrap align-items-center gap-2">
+                    {% if item.live %}
+                        <a href="{{ path('twitch_live', {'channel': channel.username}) }}" class="badge text-bg-danger text-decoration-none">
+                            <i class="bi bi-broadcast me-1"></i>{{ 'channels.live'|trans }}
+                        </a>
+                    {% endif %}
+                    <a href="https://www.twitch.tv/{{ channel.username|url_encode }}" target="_blank" rel="noopener" class="fw-semibold">
+                        {{ channel.name }}
+                    </a>
+                    <span class="text-muted small">{{ channel.username }}</span>
+                    {% if channel.player %}
+                        <a href="{{ path('vgr_player_profile_overview', {'id': channel.player.id, 'slug': channel.player.slug}) }}" class="small">
+                            <i class="bi bi-person me-1"></i>{{ channel.player.pseudo }}
+                        </a>
+                    {% elseif channel.community %}
+                        <span class="badge text-bg-secondary">{{ 'channels.community'|trans }}</span>
+                    {% endif %}
+                    <span class="ms-auto small text-muted">
+                        {% if item.lastStream %}
+                            {{ 'channels.last_stream'|trans }}
+                            {% if item.lastStream.startedAt %}{{ item.lastStream.startedAt|format_date('medium', locale: app.request.locale) }} ·{% endif %}
+                            {{ item.lastStream.game.name }}
+                        {% else %}
+                            {{ 'channels.never'|trans }}
+                        {% endif %}
+                    </span>
+                </div>
+            {% endfor %}
+        </div>
+
+        {% if pages > 1 %}
+            {% set params = type == 'all' ? {} : {'type': type} %}
+            <nav class="mt-4">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item{{ page == 1 ? ' disabled' : '' }}">
+                        <a class="page-link" href="{{ path('twitch_channels', params|merge({'page': page - 1})) }}">{{ 'channels.previous'|trans }}</a>
+                    </li>
+                    <li class="page-item disabled"><span class="page-link">{{ page }} / {{ pages }}</span></li>
+                    <li class="page-item{{ page == pages ? ' disabled' : '' }}">
+                        <a class="page-link" href="{{ path('twitch_channels', params|merge({'page': page + 1})) }}">{{ 'channels.next'|trans }}</a>
+                    </li>
+                </ul>
+            </nav>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

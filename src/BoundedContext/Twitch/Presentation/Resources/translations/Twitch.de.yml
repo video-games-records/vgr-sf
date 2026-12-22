@@ -1,0 +1,22 @@
+live:
+  title: "Live auf Twitch"
+  description: "Sieh dir die Spieler und die Community von Video Games Records live auf Twitch an."
+  empty: "Gerade streamt niemand."
+  see_channels: "Alle Kanäle ansehen"
+  player_profile: "Spielerprofil"
+  badge: "LIVE"
+
+channels:
+  title: "Twitch-Kanäle"
+  description: "Die Twitch-Kanäle der Spieler und der Community von Video Games Records."
+  filter:
+    all: "Alle"
+    players: "Spieler"
+    community: "Community"
+  live: "Live"
+  community: "Community"
+  last_stream: "Letzter Stream:"
+  never: "Noch nie gestreamt"
+  empty: "Kein Kanal."
+  previous: "Zurück"
+  next: "Weiter"

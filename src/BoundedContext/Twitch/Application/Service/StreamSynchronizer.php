@@ -65,8 +65,13 @@ class StreamSynchronizer
             $viewerCount = (int) ($data['viewer_count'] ?? 0);
             $stream = $this->streamRepository->findOneBy(['externalId' => $streamId]);
             if ($stream !== null) {
-                // Keep the peak audience of the stream.
-                $stream->setViewerCount(max($stream->getViewerCount(), $viewerCount));
+                // Keep the peak audience; the game stays the one the stream started with.
+                $stream->setViewerCount(max($stream->getViewerCount(), $viewerCount))
+                    ->setLastSeenAt($now);
+                $title = mb_substr($this->string($data, 'title'), 0, 255);
+                if (trim($title) !== '') {
+                    $stream->setTitle($title);
+                }
                 $result['updated']++;
                 continue;
             }
@@ -79,6 +84,7 @@ class StreamSynchronizer
                 ->setType($this->string($data, 'type') ?: null)
                 ->setStartedAt($this->date($data['started_at'] ?? null))
                 ->setViewerCount($viewerCount)
+                ->setLastSeenAt($now)
                 ->setLanguage(mb_substr($this->string($data, 'language'), 0, 10))
                 ->setTags($this->tags($data['tags'] ?? null));
             $this->em->persist($stream);

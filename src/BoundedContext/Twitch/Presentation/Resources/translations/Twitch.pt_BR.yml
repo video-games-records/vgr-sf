@@ -1,0 +1,22 @@
+live:
+  title: "Ao vivo na Twitch"
+  description: "Assista ao vivo na Twitch aos jogadores e à comunidade do Video Games Records."
+  empty: "Ninguém está transmitindo agora."
+  see_channels: "Ver todos os canais"
+  player_profile: "Perfil do jogador"
+  badge: "AO VIVO"
+
+channels:
+  title: "Canais da Twitch"
+  description: "Os canais da Twitch dos jogadores e da comunidade do Video Games Records."
+  filter:
+    all: "Todos"
+    players: "Jogadores"
+    community: "Comunidade"
+  live: "Ao vivo"
+  community: "Comunidade"
+  last_stream: "Última transmissão:"
+  never: "Nunca transmitiu"
+  empty: "Nenhum canal."
+  previous: "Anterior"
+  next: "Próximo"

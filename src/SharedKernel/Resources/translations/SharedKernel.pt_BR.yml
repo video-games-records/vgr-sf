@@ -9,6 +9,9 @@ navigation:
   leaderboards: "Classificações"
   community: "Comunidade"
   videos: "Vídeos"
+  twitch: "Twitch"
+  twitch_live: "Ao vivo"
+  twitch_channels: "Canais"
   admin: "Admin"
 
   games_dropdown:

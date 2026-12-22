@@ -44,6 +44,11 @@ class ChannelRepository extends ServiceEntityRepository
     public function findActive(): array
     {
         /** @var list<Channel> */
-        return $this->findBy(['isActive' => true]);
+        return $this->createQueryBuilder('c')
+            ->addSelect('p')
+            ->leftJoin('c.player', 'p')
+            ->where('c.isActive = true')
+            ->getQuery()
+            ->getResult();
     }
 }

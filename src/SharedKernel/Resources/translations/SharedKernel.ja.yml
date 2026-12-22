@@ -9,6 +9,9 @@ navigation:
   leaderboards: "ランキング"
   community: "コミュニティ"
   videos: "動画"
+  twitch: "Twitch"
+  twitch_live: "ライブ配信"
+  twitch_channels: "チャンネル"
   admin: "管理"
 
   games_dropdown:

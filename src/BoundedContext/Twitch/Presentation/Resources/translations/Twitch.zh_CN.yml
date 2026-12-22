@@ -1,0 +1,22 @@
+live:
+  title: "Twitch 直播"
+  description: "在 Twitch 上观看 Video Games Records 玩家和社区的直播。"
+  empty: "目前没有人在直播。"
+  see_channels: "查看所有频道"
+  player_profile: "玩家资料"
+  badge: "直播中"
+
+channels:
+  title: "Twitch 频道"
+  description: "Video Games Records 玩家和社区的 Twitch 频道。"
+  filter:
+    all: "全部"
+    players: "玩家"
+    community: "社区"
+  live: "直播中"
+  community: "社区"
+  last_stream: "最近直播："
+  never: "从未直播"
+  empty: "没有频道。"
+  previous: "上一页"
+  next: "下一页"

@@ -12,6 +12,7 @@ use App\BoundedContext\Twitch\Infrastructure\Client\TwitchClient;
 use App\BoundedContext\Twitch\Infrastructure\Doctrine\Repository\ChannelRepository;
 use App\BoundedContext\Twitch\Infrastructure\Doctrine\Repository\GameRepository;
 use App\BoundedContext\Twitch\Infrastructure\Doctrine\Repository\StreamRepository;
+use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
@@ -65,6 +66,37 @@ class StreamSynchronizerTest extends KernelTestCase
         $this->assertNull($this->findStream('s1'));
         $this->assertNull($this->findStream('s2'));
         $this->assertNull($this->findGame(''));
+    }
+
+    public function testStampsTheLastSeenDateOfNewStreams(): void
+    {
+        $this->createChannel('fresh');
+
+        $this->synchronize([$this->stream('s1', 'fresh', 'g1', 'Super Game')]);
+
+        $lastSeenAt = $this->findStream('s1')?->getLastSeenAt();
+        $this->assertNotNull($lastSeenAt);
+        $this->assertGreaterThan(new DateTime('-1 minute'), $lastSeenAt);
+    }
+
+    public function testRefreshesTheTitleAndLastSeenDateOfAKnownStream(): void
+    {
+        $this->createChannel('known');
+        $this->synchronize([$this->stream('s1', 'known', 'g1', 'Super Game')]);
+        $stream = $this->findStream('s1');
+        $this->assertNotNull($stream);
+        $stream->setLastSeenAt(new DateTime('-1 hour'));
+        $this->em->flush();
+        $gameId = $stream->getGame()->getId();
+        $this->em->clear();
+
+        $this->synchronize([$this->stream('s1', 'known', 'g2', 'Other Game', ['title' => 'New title'])]);
+
+        $stream = $this->findStream('s1');
+        $this->assertNotNull($stream);
+        $this->assertSame('New title', $stream->getTitle());
+        $this->assertGreaterThan(new DateTime('-1 minute'), $stream->getLastSeenAt());
+        $this->assertSame($gameId, $stream->getGame()->getId());
     }
 
     public function testIgnoresInactiveChannels(): void

@@ -1,0 +1,22 @@
+live:
+  title: "Live on Twitch"
+  description: "Watch the Video Games Records players and community streaming live on Twitch."
+  empty: "Nobody is streaming right now."
+  see_channels: "See all the channels"
+  player_profile: "Player profile"
+  badge: "LIVE"
+
+channels:
+  title: "Twitch channels"
+  description: "The Twitch channels of the Video Games Records players and community."
+  filter:
+    all: "All"
+    players: "Players"
+    community: "Community"
+  live: "Live"
+  community: "Community"
+  last_stream: "Last stream:"
+  never: "Never streamed"
+  empty: "No channel."
+  previous: "Previous"
+  next: "Next"

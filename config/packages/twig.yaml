@@ -15,6 +15,7 @@ twig:
         '%kernel.project_dir%/src/BoundedContext/VideoGamesRecords/Igdb/Presentation/Resources/views': 'VideoGamesRecordsIgdb'
         '%kernel.project_dir%/src/BoundedContext/VideoGamesRecords/Dwh/Presentation/Resources/views': 'VideoGamesRecordsDwh'
         '%kernel.project_dir%/src/BoundedContext/VideoGamesRecords/GamingPlatform/Presentation/Resources/views': 'VideoGamesRecordsGamingPlatform'
+        '%kernel.project_dir%/src/BoundedContext/Twitch/Presentation/Resources/views': 'Twitch'
     form_themes:
         - 'bootstrap_5_layout.html.twig'
         - '@A2lixTranslationForm/bootstrap_5_layout.html.twig'

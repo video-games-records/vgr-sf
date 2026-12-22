@@ -1,0 +1,22 @@
+live:
+  title: "Twitchでライブ配信中"
+  description: "Video Games Recordsのプレイヤーとコミュニティのライブ配信をTwitchで視聴しよう。"
+  empty: "現在配信中のチャンネルはありません。"
+  see_channels: "すべてのチャンネルを見る"
+  player_profile: "プレイヤープロフィール"
+  badge: "ライブ"
+
+channels:
+  title: "Twitchチャンネル"
+  description: "Video Games RecordsのプレイヤーとコミュニティのTwitchチャンネル。"
+  filter:
+    all: "すべて"
+    players: "プレイヤー"
+    community: "コミュニティ"
+  live: "ライブ"
+  community: "コミュニティ"
+  last_stream: "最終配信："
+  never: "配信履歴なし"
+  empty: "チャンネルがありません。"
+  previous: "前へ"
+  next: "次へ"
