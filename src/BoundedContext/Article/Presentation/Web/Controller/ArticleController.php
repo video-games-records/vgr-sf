@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\BoundedContext\Article\Presentation\Web\Controller;
 
 use App\BoundedContext\Article\Application\Service\ViewCounterService;
+use App\BoundedContext\Article\Domain\Entity\Article;
 use App\BoundedContext\Article\Domain\Entity\Comment;
 use App\BoundedContext\Article\Infrastructure\Doctrine\Repository\ArticleRepository;
 use App\BoundedContext\Article\Infrastructure\Doctrine\Repository\CommentRepository;
@@ -36,11 +37,7 @@ class ArticleController extends AbstractLocalizedController
     #[Route('/article/{id}-{slug}', name: 'article_show', requirements: ['id' => '\d+'])]
     public function show(Request $request, int $id, string $slug): Response
     {
-        $article = $this->articleRepository->find($id);
-
-        if (!$article) {
-            throw $this->createNotFoundException('Article not found');
-        }
+        $article = $this->findVisibleArticle($id);
 
         // Verify slug matches (redirect if different)
         $currentLocale = $request->getLocale();
@@ -116,11 +113,7 @@ class ArticleController extends AbstractLocalizedController
     #[IsGranted('ROLE_USER')]
     public function createComment(Request $request, int $id, string $slug): Response
     {
-        $article = $this->articleRepository->find($id);
-
-        if (!$article) {
-            throw $this->createNotFoundException('Article not found');
-        }
+        $article = $this->findVisibleArticle($id);
 
         $form = $this->createForm(CommentType::class);
         $form->handleRequest($request);
@@ -166,11 +159,7 @@ class ArticleController extends AbstractLocalizedController
     #[IsGranted('ROLE_USER')]
     public function editComment(Request $request, int $id, string $slug, int $commentId): Response
     {
-        $article = $this->articleRepository->find($id);
-
-        if (!$article) {
-            throw $this->createNotFoundException('Article not found');
-        }
+        $article = $this->findVisibleArticle($id);
 
         $comment = $this->commentRepository->find($commentId);
 
@@ -211,6 +200,20 @@ class ArticleController extends AbstractLocalizedController
             'id' => $article->getId(),
             'slug' => $article->getSlug(),
         ], 303);
+    }
+
+    /**
+     * Unpublished articles only exist for admins, who can preview them.
+     */
+    private function findVisibleArticle(int $id): Article
+    {
+        $article = $this->articleRepository->find($id);
+
+        if (!$article || (!$article->getStatus()->isPublished() && !$this->isGranted('ROLE_ADMIN'))) {
+            throw $this->createNotFoundException('Article not found');
+        }
+
+        return $article;
     }
 
     private function getCommentPage(Comment $comment): int

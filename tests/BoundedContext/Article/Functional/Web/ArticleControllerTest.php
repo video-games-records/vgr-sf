@@ -9,6 +9,7 @@ use App\BoundedContext\User\Domain\Entity\User;
 use App\Tests\BoundedContext\Article\Factory\ArticleFactory;
 use App\Tests\BoundedContext\User\Factory\UserFactory;
 use Doctrine\Persistence\ManagerRegistry;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Zenstruck\Foundry\Test\Factories;
@@ -67,6 +68,57 @@ class ArticleControllerTest extends WebTestCase
         $this->client->request('GET', '/en/article/' . $article->getId() . '-' . $article->getSlug());
 
         $this->assertResponseIsSuccessful();
+    }
+
+    // ------------------------------------------------------------------
+    // unpublished articles
+    // ------------------------------------------------------------------
+
+    #[DataProvider('unpublishedStatuses')]
+    public function testUnpublishedArticleIsHiddenFromVisitors(ArticleStatus $status): void
+    {
+        $article = ArticleFactory::createOne(['status' => $status]);
+
+        $this->client->request('GET', '/en/article/' . $article->getId() . '-' . $article->getSlug());
+        $this->assertResponseStatusCodeSame(404);
+
+        // The redirect to the right slug would disclose the title.
+        $this->client->request('GET', '/en/article/' . $article->getId() . '-x');
+        $this->assertResponseStatusCodeSame(404);
+    }
+
+    #[DataProvider('unpublishedStatuses')]
+    public function testUnpublishedArticleIsHiddenFromUsers(ArticleStatus $status): void
+    {
+        $article = ArticleFactory::createOne(['status' => $status]);
+        $this->client->loginUser(UserFactory::new()->asUser()->create(), 'user');
+        $url = '/en/article/' . $article->getId() . '-' . $article->getSlug();
+
+        $this->client->request('GET', $url);
+        $this->assertResponseStatusCodeSame(404);
+
+        $this->client->request('POST', $url . '/comment', ['comment_type' => ['content' => 'Hello']]);
+        $this->assertResponseStatusCodeSame(404);
+    }
+
+    #[DataProvider('unpublishedStatuses')]
+    public function testAdminCanPreviewAnUnpublishedArticle(ArticleStatus $status): void
+    {
+        $article = ArticleFactory::createOne(['status' => $status]);
+        $this->client->loginUser(UserFactory::new()->asAdmin()->create(), 'user');
+
+        $this->client->request('GET', '/en/article/' . $article->getId() . '-' . $article->getSlug());
+
+        $this->assertResponseIsSuccessful();
+    }
+
+    /**
+     * @return iterable<string, array{ArticleStatus}>
+     */
+    public static function unpublishedStatuses(): iterable
+    {
+        yield 'draft' => [ArticleStatus::UNDER_CONSTRUCTION];
+        yield 'canceled' => [ArticleStatus::CANCELED];
     }
 
     // ------------------------------------------------------------------
