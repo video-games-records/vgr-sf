@@ -4,6 +4,7 @@ live:
   empty: "Ninguém está transmitindo agora."
   see_channels: "Ver todos os canais"
   player_profile: "Perfil do jogador"
+  twitch_channel: "Canal da Twitch"
   badge: "AO VIVO"
 
 channels:

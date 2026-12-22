@@ -4,6 +4,7 @@ live:
   empty: "現在配信中のチャンネルはありません。"
   see_channels: "すべてのチャンネルを見る"
   player_profile: "プレイヤープロフィール"
+  twitch_channel: "Twitchチャンネル"
   badge: "ライブ"
 
 channels:

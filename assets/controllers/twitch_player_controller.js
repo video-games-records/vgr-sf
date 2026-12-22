@@ -5,7 +5,7 @@ import { Controller } from '@hotwired/stimulus';
  * without reloading the page (the card still links to ?channel=<login> without JS).
  */
 export default class extends Controller {
-    static targets = ['frame', 'name', 'game', 'title', 'viewers', 'profile'];
+    static targets = ['frame', 'name', 'game', 'title', 'viewers', 'profile', 'channel'];
 
     select(event) {
         event.preventDefault();
@@ -32,6 +32,7 @@ export default class extends Controller {
         this.viewersTarget.textContent = viewers;
         this.profileTarget.href = profile || '#';
         this.profileTarget.classList.toggle('d-none', !profile);
+        this.channelTarget.href = `https://www.twitch.tv/${encodeURIComponent(login)}`;
 
         this.frameTarget.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }

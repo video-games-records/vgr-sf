@@ -82,6 +82,18 @@ class LiveTest extends AbstractWebTestCase
         }
     }
 
+    public function testLinksToTheTwitchChannelOfTheSelectedStream(): void
+    {
+        $this->live($this->channel('chosen'), viewers: 1);
+        $this->live($this->channel('top'), viewers: 99999);
+
+        $crawler = $this->client->request('GET', '/en/twitch/live?channel=' . $this->login('chosen'));
+
+        $link = $crawler->filter('a[data-twitch-player-target="channel"]');
+        $this->assertCount(1, $link);
+        $this->assertSame('https://www.twitch.tv/' . $this->login('chosen'), $link->attr('href'));
+    }
+
     public function testMalformedChannelParameterGivesAValidPage(): void
     {
         $this->live($this->channel('robust'));

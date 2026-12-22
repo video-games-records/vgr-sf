@@ -4,6 +4,7 @@ live:
   empty: "Personne ne diffuse en ce moment."
   see_channels: "Voir toutes les chaînes"
   player_profile: "Profil du joueur"
+  twitch_channel: "Chaîne Twitch"
   badge: "EN DIRECT"
 
 channels:

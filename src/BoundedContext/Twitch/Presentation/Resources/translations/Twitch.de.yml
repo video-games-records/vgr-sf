@@ -4,6 +4,7 @@ live:
   empty: "Gerade streamt niemand."
   see_channels: "Alle Kanäle ansehen"
   player_profile: "Spielerprofil"
+  twitch_channel: "Twitch-Kanal"
   badge: "LIVE"
 
 channels:

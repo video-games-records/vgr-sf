@@ -37,6 +37,11 @@
                    data-twitch-player-target="profile">
                     <i class="bi bi-person me-1"></i>{{ 'live.player_profile'|trans }}
                 </a>
+                <a href="https://www.twitch.tv/{{ selected.channel.username|url_encode }}"
+                   class="btn btn-sm btn-outline-primary" target="_blank" rel="noopener"
+                   data-twitch-player-target="channel">
+                    <i class="bi bi-twitch me-1"></i>{{ 'live.twitch_channel'|trans }}
+                </a>
                 <p class="w-100 mb-0" data-twitch-player-target="title">{{ selected.title }}</p>
             </div>
 

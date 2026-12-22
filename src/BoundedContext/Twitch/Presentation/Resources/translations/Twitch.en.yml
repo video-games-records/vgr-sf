@@ -4,6 +4,7 @@ live:
   empty: "Nobody is streaming right now."
   see_channels: "See all the channels"
   player_profile: "Player profile"
+  twitch_channel: "Twitch channel"
   badge: "LIVE"
 
 channels:
