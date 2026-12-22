@@ -15,8 +15,8 @@ use Psr\Log\LoggerInterface;
 /**
  * Keeps the channel linked to a player in line with the Twitch field of their profile.
  * Clearing the field detaches and deactivates the channel; typing a login again attaches and
- * activates it. A rename keeps the active flag set by the admin. A community channel linked by
- * the admin is never renamed nor deactivated. Does not flush.
+ * activates it. A rename keeps the active flag set by the admin.
+ * Does not flush.
  *
  * Conflicts and invalid values are logged: the profile is saved anyway, the admin settles them.
  */
@@ -38,10 +38,7 @@ class ChannelLinker
 
         if ($login === null) {
             if ($current !== null) {
-                $current->setPlayer(null);
-                if (!$current->isCommunity()) {
-                    $current->setIsActive(false);
-                }
+                $current->setPlayer(null)->setIsActive(false);
             }
             if ($raw !== '') {
                 return $this->warn(ChannelLinkOutcome::Invalid, $player, 'invalid Twitch login');
@@ -60,9 +57,6 @@ class ChannelLinker
         // (unique player_id): the admin settles it.
         if ($other !== null && ($other->getPlayer() !== null || $current !== null)) {
             return $this->warn(ChannelLinkOutcome::Conflict, $player, sprintf('channel "%s" already exists', $login));
-        }
-        if ($current !== null && $current->isCommunity()) {
-            return $this->warn(ChannelLinkOutcome::Conflict, $player, 'linked to a community channel');
         }
 
         if ($current !== null) {

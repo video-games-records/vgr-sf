@@ -9,12 +9,7 @@ live:
 channels:
   title: "Twitch 频道"
   description: "Video Games Records 玩家和社区的 Twitch 频道。"
-  filter:
-    all: "全部"
-    players: "玩家"
-    community: "社区"
   live: "直播中"
-  community: "社区"
   last_stream: "最近直播："
   never: "从未直播"
   empty: "没有频道。"

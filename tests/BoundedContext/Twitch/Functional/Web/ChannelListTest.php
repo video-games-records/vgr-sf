@@ -50,27 +50,19 @@ class ChannelListTest extends AbstractWebTestCase
         $this->assertCount(1, $crawler->filter('a[href="/en/twitch/live?channel=' . $this->login('bblive') . '"]'));
     }
 
-    public function testFiltersPlayersAndCommunity(): void
+    public function testListsEveryActiveChannelWithoutFilters(): void
     {
         $this->channel('player')->setPlayer(PlayerFactory::createOne());
-        $this->channel('community')->setIsCommunity(true);
+        $this->channel('noplayer');
         $this->em->flush();
 
-        $this->client->request('GET', '/en/twitch/channels?type=players');
-        $content = (string) $this->client->getResponse()->getContent();
-        $this->assertStringContainsString($this->login('player'), $content);
-        $this->assertStringNotContainsString($this->login('community'), $content);
+        $crawler = $this->client->request('GET', '/en/twitch/channels?type=players');
 
-        $this->client->request('GET', '/en/twitch/channels?type=community');
-        $content = (string) $this->client->getResponse()->getContent();
-        $this->assertStringNotContainsString($this->login('player'), $content);
-        $this->assertStringContainsString($this->login('community'), $content);
-
-        $this->client->request('GET', '/en/twitch/channels?type=bogus');
         $this->assertResponseIsSuccessful();
         $content = (string) $this->client->getResponse()->getContent();
         $this->assertStringContainsString($this->login('player'), $content);
-        $this->assertStringContainsString($this->login('community'), $content);
+        $this->assertStringContainsString($this->login('noplayer'), $content);
+        $this->assertCount(0, $crawler->filter('.nav-pills'));
     }
 
     public function testLinksToThePlayerProfile(): void
@@ -97,7 +89,7 @@ class ChannelListTest extends AbstractWebTestCase
     {
         $this->channel('robust');
 
-        foreach (['page=abc', 'page=2x', 'page=99999999999999999999', 'type[]=x', 'page[]=1'] as $query) {
+        foreach (['page=abc', 'page=2x', 'page=99999999999999999999', 'page[]=1'] as $query) {
             $this->client->request('GET', '/en/twitch/channels?' . $query);
             $this->assertResponseIsSuccessful($query);
         }

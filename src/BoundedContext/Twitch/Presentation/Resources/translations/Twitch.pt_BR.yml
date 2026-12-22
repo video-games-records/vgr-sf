@@ -9,12 +9,7 @@ live:
 channels:
   title: "Canais da Twitch"
   description: "Os canais da Twitch dos jogadores e da comunidade do Video Games Records."
-  filter:
-    all: "Todos"
-    players: "Jogadores"
-    community: "Comunidade"
   live: "Ao vivo"
-  community: "Comunidade"
   last_stream: "Última transmissão:"
   never: "Nunca transmitiu"
   empty: "Nenhum canal."

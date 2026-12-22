@@ -16,7 +16,6 @@ use App\BoundedContext\Twitch\Infrastructure\Doctrine\Repository\StreamRepositor
 class ChannelDirectory
 {
     public const int PER_PAGE = 50;
-    public const array TYPES = ['all', 'players', 'community'];
 
     public function __construct(
         private readonly ChannelRepository $channelRepository,
@@ -25,12 +24,10 @@ class ChannelDirectory
     }
 
     /**
-     * @return array{items: list<array{channel: Channel, lastStream: ?Stream, live: bool}>, type: string, page: int, pages: int}
+     * @return array{items: list<array{channel: Channel, lastStream: ?Stream, live: bool}>, page: int, pages: int}
      */
-    public function list(string $type, int $page): array
+    public function list(int $page): array
     {
-        $type = in_array($type, self::TYPES, true) ? $type : 'all';
-
         $live = [];
         foreach ($this->streamRepository->findLive() as $stream) {
             $live[(int) $stream->getChannel()->getId()] = true;
@@ -39,12 +36,6 @@ class ChannelDirectory
 
         $items = [];
         foreach ($this->channelRepository->findActive() as $channel) {
-            if (
-                ($type === 'players' && $channel->getPlayer() === null)
-                || ($type === 'community' && !$channel->isCommunity())
-            ) {
-                continue;
-            }
             $id = (int) $channel->getId();
             $items[] = ['channel' => $channel, 'lastStream' => $lastStreams[$id] ?? null, 'live' => isset($live[$id])];
         }
@@ -64,7 +55,6 @@ class ChannelDirectory
 
         return [
             'items' => array_slice($items, ($page - 1) * self::PER_PAGE, self::PER_PAGE),
-            'type' => $type,
             'page' => $page,
             'pages' => $pages,
         ];

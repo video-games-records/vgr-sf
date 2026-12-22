@@ -43,7 +43,6 @@ class ChannelLinkerTest extends KernelTestCase
         $this->assertSame($this->login('new'), $channel->getUsername());
         $this->assertSame($this->login('new'), $channel->getName());
         $this->assertTrue($channel->isActive());
-        $this->assertFalse($channel->isCommunity());
     }
 
     public function testAttachesAnUnownedChannelIgnoringCase(): void
@@ -93,23 +92,21 @@ class ChannelLinkerTest extends KernelTestCase
         $this->assertSame($this->login('mine'), $this->channelOf($player)?->getUsername());
     }
 
-    public function testACommunityChannelIsNeverRenamedNorDeactivated(): void
+    public function testAChannelLinkedByTheAdminFollowsThePlayer(): void
     {
-        $community = $this->createChannel($this->login('community'))->setIsCommunity(true);
+        $channel = $this->createChannel($this->login('admin'));
         $player = PlayerFactory::createOne();
-        $community->setPlayer($player);
+        $channel->setPlayer($player);
         $this->em->flush();
 
-        $this->assertSame(ChannelLinkOutcome::Conflict, $this->link($player, $this->login('perso')));
-        $this->em->refresh($community);
-        $this->assertSame($this->login('community'), $community->getUsername());
-        $this->assertSame($player->getId(), $community->getPlayer()?->getId());
-        $this->assertCount(1, $this->logger->warnings);
+        $this->assertSame(ChannelLinkOutcome::Renamed, $this->link($player, $this->login('perso')));
+        $this->em->refresh($channel);
+        $this->assertSame($this->login('perso'), $channel->getUsername());
 
         $this->assertSame(ChannelLinkOutcome::Detached, $this->link($player, null));
-        $this->em->refresh($community);
-        $this->assertNull($community->getPlayer());
-        $this->assertTrue($community->isActive());
+        $this->em->refresh($channel);
+        $this->assertNull($channel->getPlayer());
+        $this->assertFalse($channel->isActive());
     }
 
     public function testConflictsAndInvalidValuesAreLogged(): void

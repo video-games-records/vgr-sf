@@ -21,8 +21,6 @@ class Channel
     #[ORM\Column(length: 255, unique: true)]
     private string $username;
 
-    #[ORM\Column]
-    private bool $isCommunity = false;
 
     /** Inactive channels (e.g. not respecting the rules) are not synchronized. */
     #[ORM\Column(options: ['default' => true])]
@@ -65,16 +63,6 @@ class Channel
         return $this;
     }
 
-    public function isCommunity(): bool
-    {
-        return $this->isCommunity;
-    }
-
-    public function setIsCommunity(bool $isCommunity): static
-    {
-        $this->isCommunity = $isCommunity;
-        return $this;
-    }
 
     public function isActive(): bool
     {

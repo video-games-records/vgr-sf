@@ -9,12 +9,7 @@ live:
 channels:
   title: "Twitch channels"
   description: "The Twitch channels of the Video Games Records players and community."
-  filter:
-    all: "All"
-    players: "Players"
-    community: "Community"
   live: "Live"
-  community: "Community"
   last_stream: "Last stream:"
   never: "Never streamed"
   empty: "No channel."

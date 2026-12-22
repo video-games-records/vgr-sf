@@ -11,7 +11,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 /**
- * The Twitch channels followed by VGR (players and community).
+ * The Twitch channels followed by VGR.
  */
 #[Route('/{_locale}', requirements: ['_locale' => 'en|fr|de|it|ja|es|pt_BR|zh_CN'], defaults: ['_locale' => 'en'])]
 class ChannelListController extends AbstractLocalizedController
@@ -24,13 +24,9 @@ class ChannelListController extends AbstractLocalizedController
     #[Route('/twitch/channels', name: 'twitch_channels')]
     public function __invoke(Request $request): Response
     {
-        // Read leniently: crawlers send junk (page=abc, type[]=x) that must not turn into a 500.
-        $type = $request->query->all()['type'] ?? 'all';
+        // Read leniently: crawlers send junk (page=abc, page[]=1) that must not turn into a 500.
         $page = filter_var($request->query->all()['page'] ?? 1, FILTER_VALIDATE_INT);
 
-        return $this->render('@Twitch/channels.html.twig', $this->channelDirectory->list(
-            is_string($type) ? $type : 'all',
-            is_int($page) ? $page : 1,
-        ));
+        return $this->render('@Twitch/channels.html.twig', $this->channelDirectory->list(is_int($page) ? $page : 1));
     }
 }
