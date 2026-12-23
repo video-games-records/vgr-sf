@@ -6,6 +6,8 @@ live:
   player_profile: "玩家资料"
   twitch_channel: "Twitch 频道"
   badge: "直播中"
+  banner_count: "%count% 个直播进行中"
+  watch: "观看"
 
 channels:
   title: "Twitch 频道"

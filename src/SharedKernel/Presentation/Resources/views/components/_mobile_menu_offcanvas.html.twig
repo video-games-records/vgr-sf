@@ -77,7 +77,8 @@
                 <i class="bi bi-play-circle me-2"></i>{{ 'navigation.videos'|trans }}
             </a>
             <a href="{{ path('twitch_live') }}" class="list-group-item list-group-item-action">
-                <i class="bi bi-broadcast me-2"></i>{{ 'navigation.twitch_live'|trans }}
+                {% set twitch_live_count = twitch_live_streams()|length %}
+                <i class="bi bi-broadcast me-2"></i>{{ 'navigation.twitch_live'|trans }}{% if twitch_live_count > 0 %} <span class="badge rounded-pill text-bg-danger" data-twitch-live-count>{{ twitch_live_count }}</span>{% endif %}
             </a>
             <a href="{{ path('twitch_channels') }}" class="list-group-item list-group-item-action">
                 <i class="bi bi-twitch me-2"></i>{{ 'navigation.twitch_channels'|trans }}

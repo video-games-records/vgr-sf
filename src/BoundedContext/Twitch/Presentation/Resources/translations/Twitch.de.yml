@@ -6,6 +6,8 @@ live:
   player_profile: "Spielerprofil"
   twitch_channel: "Twitch-Kanal"
   badge: "LIVE"
+  banner_count: "%count% Livestreams"
+  watch: "Ansehen"
 
 channels:
   title: "Twitch-Kanäle"

@@ -6,6 +6,8 @@ live:
   player_profile: "Profilo del giocatore"
   twitch_channel: "Canale Twitch"
   badge: "IN DIRETTA"
+  banner_count: "%count% dirette in corso"
+  watch: "Guarda"
 
 channels:
   title: "Canali Twitch"

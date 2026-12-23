@@ -1,0 +1,19 @@
+{% trans_default_domain 'Twitch' %}
+{% set live_streams = twitch_live_streams() %}
+{% if live_streams is not empty %}
+    {% set single = live_streams|length == 1 ? live_streams|first : null %}
+    <div class="alert alert-danger d-flex flex-wrap align-items-center gap-2 py-2 mb-4" data-twitch-live-banner>
+        <span class="badge text-bg-danger">
+            <i class="bi bi-broadcast me-1"></i>{{ single ? 'live.badge'|trans : 'live.banner_count'|trans({'%count%': live_streams|length}) }}
+        </span>
+        {% if single %}
+            <span><strong>{{ single.name }}</strong> · {{ single.game }} · <i class="bi bi-eye"></i> {{ single.viewers }}</span>
+        {% else %}
+            <span><strong>{{ live_streams|slice(0, 3)|map(s => s.name)|join(', ') }}</strong>{% if live_streams|length > 3 %} +{{ live_streams|length - 3 }}{% endif %}</span>
+        {% endif %}
+        <a href="{{ path('twitch_live', single ? {'channel': single.login} : {}) }}"
+           class="btn btn-sm btn-danger ms-auto" data-umami-event="twitch_live_banner">
+            {{ 'live.watch'|trans }}<i class="bi bi-arrow-right ms-1"></i>
+        </a>
+    </div>
+{% endif %}

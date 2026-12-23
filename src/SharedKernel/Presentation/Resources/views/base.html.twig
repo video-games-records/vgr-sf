@@ -187,7 +187,8 @@
                         </li>
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" id="twitchDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                <i class="bi bi-twitch"></i> {{ 'navigation.twitch'|trans }}
+                                {% set twitch_live_count = twitch_live_streams()|length %}
+                                <i class="bi bi-twitch"></i> {{ 'navigation.twitch'|trans }}{% if twitch_live_count > 0 %} <span class="badge rounded-pill text-bg-danger" data-twitch-live-count>{{ twitch_live_count }}</span>{% endif %}
                             </a>
                             <ul class="dropdown-menu" aria-labelledby="twitchDropdown">
                                 <li><a class="dropdown-item" href="{{ path('twitch_live') }}"><i class="bi bi-broadcast"></i> {{ 'navigation.twitch_live'|trans }}</a></li>

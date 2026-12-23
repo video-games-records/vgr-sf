@@ -4,6 +4,8 @@
 {% block title %}{{ player.pseudo }} - {{ 'dashboard.title'|trans({}, 'SharedKernel') }} - {{ parent() }}{% endblock %}
 
 {% block body %}
+{{ include('@Twitch/_live_banner.html.twig') }}
+
 {# Player header #}
 <div class="d-flex align-items-center gap-3 mb-4">
     <a href="{{ path('vgr_player_profile_overview', {id: player.id, slug: player.slug}) }}">

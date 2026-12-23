@@ -60,6 +60,8 @@
 {% endblock %}
 
 {% block body %}
+{{ include('@Twitch/_live_banner.html.twig') }}
+
 {{ render(controller(
     'App\\BoundedContext\\VideoGamesRecords\\Core\\Presentation\\Web\\Controller\\SiteStats',
     { ttl: 86400 }

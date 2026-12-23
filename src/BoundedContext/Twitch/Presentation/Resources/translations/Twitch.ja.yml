@@ -6,6 +6,8 @@ live:
   player_profile: "プレイヤープロフィール"
   twitch_channel: "Twitchチャンネル"
   badge: "ライブ"
+  banner_count: "%count%件のライブ配信中"
+  watch: "視聴する"
 
 channels:
   title: "Twitchチャンネル"
