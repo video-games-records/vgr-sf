@@ -64,6 +64,9 @@
                                 {{ 'player.profile.header.last_login'|trans }} {{ player.lastLogin|user_datetime }}
                             </span>
                         {% endif %}
+
+                        {# Twitch channel #}
+                        {{ include('@Twitch/_player_channel.html.twig') }}
                     </div>
                 </div>
             </div>

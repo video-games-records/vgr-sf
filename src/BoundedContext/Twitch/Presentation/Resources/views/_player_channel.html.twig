@@ -1,0 +1,15 @@
+{% trans_default_domain 'Twitch' %}
+{% set channel = twitch_player_channel(player) %}
+{% if channel %}
+    <span data-twitch-channel>
+        <i class="bi bi-twitch"></i>
+        <a href="https://www.twitch.tv/{{ channel.username|url_encode }}" target="_blank" rel="noopener"
+           class="text-decoration-none" title="{{ 'live.twitch_channel'|trans }}">{{ channel.name }}</a>
+        {% if twitch_is_live(channel) %}
+            <a href="{{ path('twitch_live', {'channel': channel.username}) }}"
+               class="badge text-bg-danger text-decoration-none ms-1" data-umami-event="twitch_live_profile">
+                <i class="bi bi-broadcast me-1"></i>{{ 'live.badge'|trans }}
+            </a>
+        {% endif %}
+    </span>
+{% endif %}
