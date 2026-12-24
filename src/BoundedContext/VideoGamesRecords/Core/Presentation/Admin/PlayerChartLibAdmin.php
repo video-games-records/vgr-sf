@@ -8,7 +8,7 @@ use App\SharedKernel\Presentation\Admin\BaseAdmin;
 use Sonata\AdminBundle\Datagrid\ListMapper;
 use Sonata\AdminBundle\Form\FormMapper;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
-use App\BoundedContext\VideoGamesRecords\PlayerChartLib;
+use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\PlayerChartLib;
 
 class PlayerChartLibAdmin extends BaseAdmin
 {

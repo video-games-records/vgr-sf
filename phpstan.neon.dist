@@ -10,7 +10,9 @@ parameters:
         - var
         - vendor
         - tests/bootstrap.php
-        # Exclude Sonata Admin classes (dynamic configuration causes PHPStan issues)
-        - src/BoundedContext/*/Presentation/Admin/*Admin.php
-        - src/BoundedContext/*/Infrastructure/Admin/Extension/*Extension.php
+    ignoreErrors:
+        # Sonata Admin classes: the generic type of AbstractAdmin and its mappers is not documented
+        -
+            identifier: missingType.generics
+            path: src/BoundedContext/*/Presentation/Admin/*Admin.php
 

@@ -91,6 +91,24 @@ parameters:
 			path: src/BoundedContext/Article/Infrastructure/Doctrine/Repository/ArticleRepository.php
 
 		-
+			message: '#^Call to an undefined method Sonata\\AdminBundle\\Datagrid\\ProxyQueryInterface\<object\>\:\:getQueryBuilder\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/Article/Presentation/Admin/ArticleAdmin.php
+
+		-
+			message: '#^Call to an undefined method Sonata\\AdminBundle\\Datagrid\\ProxyQueryInterface\<object\>\:\:getRootAliases\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: src/BoundedContext/Article/Presentation/Admin/CommentAdmin.php
+
+		-
+			message: '#^Call to an undefined method Sonata\\AdminBundle\\Datagrid\\ProxyQueryInterface\<object\>\:\:leftJoin\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/Article/Presentation/Admin/CommentAdmin.php
+
+		-
 			message: '#^Cannot call method getId\(\) on mixed\.$#'
 			identifier: method.nonObject
 			count: 2
@@ -229,6 +247,18 @@ parameters:
 			path: src/BoundedContext/Forum/Infrastructure/Doctrine/Repository/TopicUserLastVisitRepository.php
 
 		-
+			message: '#^Call to an undefined method Sonata\\AdminBundle\\Datagrid\\ProxyQueryInterface\<object\>\:\:getRootAliases\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: src/BoundedContext/Forum/Presentation/Admin/MessageAdmin.php
+
+		-
+			message: '#^Call to an undefined method Sonata\\AdminBundle\\Datagrid\\ProxyQueryInterface\<object\>\:\:leftJoin\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/Forum/Presentation/Admin/MessageAdmin.php
+
+		-
 			message: '#^Cannot access property \$hasNewContent on mixed\.$#'
 			identifier: property.nonObject
 			count: 3
@@ -343,6 +373,18 @@ parameters:
 			path: src/BoundedContext/Twitch/Application/Service/StreamSynchronizer.php
 
 		-
+			message: '#^Call to an undefined method Sonata\\AdminBundle\\Datagrid\\ProxyQueryInterface\<App\\BoundedContext\\Twitch\\Domain\\Entity\\Stream\>\:\:getRootAliases\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/Twitch/Presentation/Admin/StreamAdmin.php
+
+		-
+			message: '#^Call to an undefined method Sonata\\AdminBundle\\Datagrid\\ProxyQueryInterface\<App\\BoundedContext\\Twitch\\Domain\\Entity\\Stream\>\:\:leftJoin\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/Twitch/Presentation/Admin/StreamAdmin.php
+
+		-
 			message: '#^Method App\\BoundedContext\\User\\Application\\Service\\SecurityHistoryManager\:\:getEventsByType\(\) should return array\<App\\BoundedContext\\User\\Domain\\Entity\\SecurityEvent\> but returns mixed\.$#'
 			identifier: return.type
 			count: 1
@@ -353,6 +395,48 @@ parameters:
 			identifier: return.type
 			count: 1
 			path: src/BoundedContext/User/Application/Service/SecurityHistoryManager.php
+
+		-
+			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
+			count: 2
+			path: src/BoundedContext/User/Infrastructure/Admin/Extension/SecurityEventStatisticsExtension.php
+
+		-
+			message: '#^Cannot access offset ''count'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: src/BoundedContext/User/Infrastructure/Admin/Extension/SecurityEventStatisticsExtension.php
+
+		-
+			message: '#^Cannot access offset ''eventType'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: src/BoundedContext/User/Infrastructure/Admin/Extension/SecurityEventStatisticsExtension.php
+
+		-
+			message: '#^Method App\\BoundedContext\\User\\Infrastructure\\Admin\\Extension\\SecurityEventStatisticsExtension\:\:getSecurityStatistics\(\) should return array\<int, array\{type\: App\\SharedKernel\\Domain\\Security\\SecurityEventTypeEnum, count\: int, label\: string, icon\: string, severity\: string\}\> but returns non\-empty\-list\<array\{type\: App\\SharedKernel\\Domain\\Security\\SecurityEventTypeEnum, count\: mixed, label\: string, icon\: string, severity\: string\}\>\.$#'
+			identifier: return.type
+			count: 1
+			path: src/BoundedContext/User/Infrastructure/Admin/Extension/SecurityEventStatisticsExtension.php
+
+		-
+			message: '#^Method App\\BoundedContext\\User\\Infrastructure\\Admin\\Extension\\SecurityEventStatisticsExtension\:\:getWeeklyTrends\(\) should return array\<int, array\{week\: string, year\: string, start_date\: DateTime, end_date\: DateTime, data\: array\<string, int\>\}\> but returns list\<array\{week\: numeric\-string, year\: numeric\-string, start_date\: DateTime, end_date\: DateTime, data\: non\-empty\-array\<mixed\>\}\>\.$#'
+			identifier: return.type
+			count: 1
+			path: src/BoundedContext/User/Infrastructure/Admin/Extension/SecurityEventStatisticsExtension.php
+
+		-
+			message: '#^Parameter \#1 \$value of static method App\\SharedKernel\\Domain\\Security\\SecurityEventTypeEnum\:\:from\(\) expects int\|string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/BoundedContext/User/Infrastructure/Admin/Extension/SecurityEventStatisticsExtension.php
+
+		-
+			message: '#^Possibly invalid array key type mixed\.$#'
+			identifier: offsetAccess.invalidOffset
+			count: 1
+			path: src/BoundedContext/User/Infrastructure/Admin/Extension/SecurityEventStatisticsExtension.php
 
 		-
 			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
@@ -383,6 +467,24 @@ parameters:
 			identifier: return.type
 			count: 1
 			path: src/BoundedContext/User/Infrastructure/Persistence/Doctrine/UserRepository.php
+
+		-
+			message: '#^Call to an undefined method Sonata\\AdminBundle\\Datagrid\\ProxyQueryInterface\<App\\BoundedContext\\User\\Domain\\Entity\\SecurityEvent\>\:\:getRootAliases\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/User/Presentation/Admin/SecurityEventAdmin.php
+
+		-
+			message: '#^Call to an undefined method Sonata\\AdminBundle\\Datagrid\\ProxyQueryInterface\<App\\BoundedContext\\User\\Domain\\Entity\\SecurityEvent\>\:\:leftJoin\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/User/Presentation/Admin/SecurityEventAdmin.php
+
+		-
+			message: '#^Parameter \#1 \$buttonList of method Sonata\\AdminBundle\\Admin\\AbstractAdmin\<App\\BoundedContext\\User\\Domain\\Entity\\SecurityEvent\>\:\:configureActionButtons\(\) expects array\<string, array\<string, mixed\>\>, array\<string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/BoundedContext/User/Presentation/Admin/SecurityEventAdmin.php
 
 		-
 			message: '#^Parameter \#2 \$plainPassword of method Symfony\\Component\\PasswordHasher\\Hasher\\UserPasswordHasherInterface\:\:hashPassword\(\) expects string, mixed given\.$#'
@@ -527,6 +629,18 @@ parameters:
 			identifier: return.type
 			count: 1
 			path: src/BoundedContext/VideoGamesRecords/Badge/Infrastructure/Doctrine/Repository/TeamBadgeRepository.php
+
+		-
+			message: '#^Call to an undefined method Sonata\\AdminBundle\\Datagrid\\ProxyQueryInterface\<object\>\:\:getRootAliases\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: src/BoundedContext/VideoGamesRecords/Badge/Presentation/Admin/PlayerBadgeAdmin.php
+
+		-
+			message: '#^Call to an undefined method Sonata\\AdminBundle\\Datagrid\\ProxyQueryInterface\<object\>\:\:leftJoin\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Badge/Presentation/Admin/PlayerBadgeAdmin.php
 
 		-
 			message: '#^Cannot access offset ''order'' on mixed\.$#'
@@ -1873,6 +1987,156 @@ parameters:
 			path: src/BoundedContext/VideoGamesRecords/Core/Infrastructure/Doctrine/Repository/PlayerTopRankingRepository.php
 
 		-
+			message: '#^Call to an undefined method Sonata\\AdminBundle\\Model\\ModelManagerInterface\<object\>\:\:getEntityManager\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Core/Presentation/Admin/ChartAdmin.php
+
+		-
+			message: '#^Call to an undefined method object\:\:addLib\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Core/Presentation/Admin/ChartAdmin.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getGroup\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Core/Presentation/Admin/ChartAdmin.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getLibs\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Core/Presentation/Admin/ChartAdmin.php
+
+		-
+			message: '#^Call to an undefined method Sonata\\AdminBundle\\Datagrid\\ProxyQueryInterface\<object\>\:\:getRootAliases\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Core/Presentation/Admin/CountryAdmin.php
+
+		-
+			message: '#^Call to an undefined method Sonata\\AdminBundle\\Datagrid\\ProxyQueryInterface\<object\>\:\:leftJoin\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Core/Presentation/Admin/CountryAdmin.php
+
+		-
+			message: '#^Call to an undefined method Sonata\\AdminBundle\\Model\\ModelManagerInterface\<object\>\:\:getEntityManager\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: src/BoundedContext/VideoGamesRecords/Core/Presentation/Admin/GameAdmin.php
+
+		-
+			message: '#^Property App\\BoundedContext\\VideoGamesRecords\\Core\\Presentation\\Admin\\GameAdmin\:\:\$pendingSeries \(array\<App\\BoundedContext\\VideoGamesRecords\\Core\\Domain\\Entity\\Serie\>\) does not accept list\<int, mixed\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Core/Presentation/Admin/GameAdmin.php
+
+		-
+			message: '#^Call to an undefined method Sonata\\AdminBundle\\Model\\ModelManagerInterface\<object\>\:\:getEntityManager\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Core/Presentation/Admin/GroupAdmin.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getCharts\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Core/Presentation/Admin/GroupAdmin.php
+
+		-
+			message: '#^Call to an undefined method Sonata\\AdminBundle\\Model\\ModelManagerInterface\<object\>\:\:getEntityManager\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Core/Presentation/Admin/PlayerAdmin.php
+
+		-
+			message: '#^Property App\\BoundedContext\\VideoGamesRecords\\Core\\Presentation\\Admin\\PlayerAdmin\:\:\$originalDonation \(int\|null\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Core/Presentation/Admin/PlayerAdmin.php
+
+		-
+			message: '#^Call to an undefined method Sonata\\AdminBundle\\Datagrid\\ProxyQueryInterface\<object\>\:\:getRootAliases\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Core/Presentation/Admin/PlayerChartAdmin.php
+
+		-
+			message: '#^Call to an undefined method Sonata\\AdminBundle\\Datagrid\\ProxyQueryInterface\<object\>\:\:innerJoin\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Core/Presentation/Admin/PlayerChartAdmin.php
+
+		-
+			message: '#^Call to an undefined method Sonata\\AdminBundle\\Model\\ModelManagerInterface\<object\>\:\:getEntityManager\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Core/Presentation/Admin/PlayerChartAdmin.php
+
+		-
+			message: '#^Call to an undefined method Symfony\\Component\\HttpFoundation\\Session\\SessionInterface\:\:getFlashBag\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Core/Presentation/Admin/PlayerChartAdmin.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getChart\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Core/Presentation/Admin/PlayerChartAdmin.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Core/Presentation/Admin/PlayerChartAdmin.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getPlatform\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Core/Presentation/Admin/PlayerChartAdmin.php
+
+		-
+			message: '#^Property App\\BoundedContext\\VideoGamesRecords\\Core\\Presentation\\Admin\\PlayerChartAdmin\:\:\$originalChart \(App\\BoundedContext\\VideoGamesRecords\\Core\\Domain\\Entity\\Chart\|null\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Core/Presentation/Admin/PlayerChartAdmin.php
+
+		-
+			message: '#^Call to an undefined method Sonata\\AdminBundle\\Datagrid\\ProxyQueryInterface\<object\>\:\:getRootAliases\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Core/Presentation/Admin/RuleAdmin.php
+
+		-
+			message: '#^Call to an undefined method Sonata\\AdminBundle\\Datagrid\\ProxyQueryInterface\<object\>\:\:leftJoin\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Core/Presentation/Admin/RuleAdmin.php
+
+		-
+			message: '#^Call to an undefined method Sonata\\AdminBundle\\Model\\ModelManagerInterface\<object\>\:\:getEntityManager\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Core/Presentation/Admin/SerieAdmin.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Core/Presentation/Admin/SerieAdmin.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Core/Presentation/Admin/SerieAdmin.php
+
+		-
 			message: '#^Cannot call method getId\(\) on mixed\.$#'
 			identifier: method.nonObject
 			count: 1
@@ -2935,6 +3199,138 @@ parameters:
 			path: src/BoundedContext/VideoGamesRecords/Proof/Infrastructure/Doctrine/Repository/ProofRepository.php
 
 		-
+			message: '#^Call to an undefined method Sonata\\AdminBundle\\Datagrid\\ProxyQueryInterface\<object\>\:\:getRootAliases\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Proof/Presentation/Admin/ProofAdmin.php
+
+		-
+			message: '#^Call to an undefined method Sonata\\AdminBundle\\Datagrid\\ProxyQueryInterface\<object\>\:\:innerJoin\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Proof/Presentation/Admin/ProofAdmin.php
+
+		-
+			message: '#^Call to an undefined method Sonata\\AdminBundle\\Model\\ModelManagerInterface\<object\>\:\:getEntityManager\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: src/BoundedContext/VideoGamesRecords/Proof/Presentation/Admin/ProofAdmin.php
+
+		-
+			message: '#^Call to an undefined method Symfony\\Component\\HttpFoundation\\Session\\SessionInterface\:\:getFlashBag\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Proof/Presentation/Admin/ProofAdmin.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Proof/Presentation/Admin/ProofAdmin.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getPlayerChart\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: src/BoundedContext/VideoGamesRecords/Proof/Presentation/Admin/ProofAdmin.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: src/BoundedContext/VideoGamesRecords/Proof/Presentation/Admin/ProofAdmin.php
+
+		-
+			message: '#^Call to an undefined method object\:\:setCheckedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: src/BoundedContext/VideoGamesRecords/Proof/Presentation/Admin/ProofAdmin.php
+
+		-
+			message: '#^Call to an undefined method object\:\:setPlayerResponding\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: src/BoundedContext/VideoGamesRecords/Proof/Presentation/Admin/ProofAdmin.php
+
+		-
+			message: '#^Call to an undefined method object\:\:setStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: src/BoundedContext/VideoGamesRecords/Proof/Presentation/Admin/ProofAdmin.php
+
+		-
+			message: '#^Parameter \#1 \$proof of class App\\BoundedContext\\VideoGamesRecords\\Proof\\Domain\\Event\\ProofAccepted constructor expects App\\BoundedContext\\VideoGamesRecords\\Proof\\Domain\\Entity\\Proof, object given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Proof/Presentation/Admin/ProofAdmin.php
+
+		-
+			message: '#^Parameter \#1 \$proof of class App\\BoundedContext\\VideoGamesRecords\\Proof\\Domain\\Event\\ProofRefused constructor expects App\\BoundedContext\\VideoGamesRecords\\Proof\\Domain\\Entity\\Proof, object given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Proof/Presentation/Admin/ProofAdmin.php
+
+		-
+			message: '#^Call to an undefined method Sonata\\AdminBundle\\Model\\ModelManagerInterface\<object\>\:\:getEntityManager\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: src/BoundedContext/VideoGamesRecords/Proof/Presentation/Admin/ProofRequestAdmin.php
+
+		-
+			message: '#^Call to an undefined method Symfony\\Component\\HttpFoundation\\Session\\SessionInterface\:\:getFlashBag\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Proof/Presentation/Admin/ProofRequestAdmin.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Proof/Presentation/Admin/ProofRequestAdmin.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getPlayerChart\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: src/BoundedContext/VideoGamesRecords/Proof/Presentation/Admin/ProofRequestAdmin.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getPlayerRequesting\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Proof/Presentation/Admin/ProofRequestAdmin.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: src/BoundedContext/VideoGamesRecords/Proof/Presentation/Admin/ProofRequestAdmin.php
+
+		-
+			message: '#^Call to an undefined method object\:\:setDateAcceptance\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: src/BoundedContext/VideoGamesRecords/Proof/Presentation/Admin/ProofRequestAdmin.php
+
+		-
+			message: '#^Call to an undefined method object\:\:setStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Proof/Presentation/Admin/ProofRequestAdmin.php
+
+		-
+			message: '#^Parameter \#1 \$proofRequest of class App\\BoundedContext\\VideoGamesRecords\\Proof\\Domain\\Event\\ProofRequestAccepted constructor expects App\\BoundedContext\\VideoGamesRecords\\Proof\\Domain\\Entity\\ProofRequest, object given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Proof/Presentation/Admin/ProofRequestAdmin.php
+
+		-
+			message: '#^Parameter \#1 \$proofRequest of class App\\BoundedContext\\VideoGamesRecords\\Proof\\Domain\\Event\\ProofRequestRefused constructor expects App\\BoundedContext\\VideoGamesRecords\\Proof\\Domain\\Entity\\ProofRequest, object given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Proof/Presentation/Admin/ProofRequestAdmin.php
+
+		-
 			message: '#^Cannot access offset ''file'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
@@ -3451,6 +3847,18 @@ parameters:
 			path: src/BoundedContext/VideoGamesRecords/Team/Infrastructure/Doctrine/Repository/TeamRequestRepository.php
 
 		-
+			message: '#^Call to an undefined method Sonata\\AdminBundle\\Datagrid\\ProxyQueryInterface\<object\>\:\:getRootAliases\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: src/BoundedContext/VideoGamesRecords/Team/Presentation/Admin/TeamRequestAdmin.php
+
+		-
+			message: '#^Call to an undefined method Sonata\\AdminBundle\\Datagrid\\ProxyQueryInterface\<object\>\:\:leftJoin\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Team/Presentation/Admin/TeamRequestAdmin.php
+
+		-
 			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
 			identifier: foreach.nonIterable
 			count: 1
@@ -3695,6 +4103,18 @@ parameters:
 			identifier: return.type
 			count: 1
 			path: src/BoundedContext/VideoGamesRecords/Video/Infrastructure/Doctrine/Repository/VideoRepository.php
+
+		-
+			message: '#^Call to an undefined method Sonata\\AdminBundle\\Datagrid\\ProxyQueryInterface\<object\>\:\:getRootAliases\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: src/BoundedContext/VideoGamesRecords/Video/Presentation/Admin/VideoAdmin.php
+
+		-
+			message: '#^Call to an undefined method Sonata\\AdminBundle\\Datagrid\\ProxyQueryInterface\<object\>\:\:leftJoin\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/BoundedContext/VideoGamesRecords/Video/Presentation/Admin/VideoAdmin.php
 
 		-
 			message: '#^Cannot access offset ''game_id'' on mixed\.$#'

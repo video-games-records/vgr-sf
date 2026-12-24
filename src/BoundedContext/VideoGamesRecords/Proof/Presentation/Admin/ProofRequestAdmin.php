@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\BoundedContext\VideoGamesRecords\Proof\Presentation\Admin;
 
+use App\BoundedContext\User\Domain\Entity\User;
 use DateTime;
 use Doctrine\ORM\EntityManager;
 use App\SharedKernel\Presentation\Admin\BaseAdmin;
@@ -307,11 +308,15 @@ class ProofRequestAdmin extends BaseAdmin
         }
     }
 
-    private function getPlayer(): Player
+    private function getPlayer(): ?Player
     {
         /** @var EntityManager $em */
         $em = $this->getModelManager()->getEntityManager($this->getClass());
         $user = $this->getSecurity()->getUser();
+        if (!$user instanceof User) {
+            return null;
+        }
+
         return $em->getRepository('App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\Player')->getPlayerFromUser($user);
     }
 }
