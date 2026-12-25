@@ -86,6 +86,8 @@ readonly class UpdateTeamGameRankHandler
 
         //----- add some data
         $list = RankingTools::addRank($list, 'rankPointChart', ['pointChart'], true);
+        // Must run before the medal sort: tied teams have to be contiguous
+        $list = RankingTools::calculateGamePoints($list, ['rankPointChart', 'nbEqual'], 'pointGame', 'pointChart');
         $list = RankingTools::order(
             $list,
             [
@@ -96,7 +98,6 @@ readonly class UpdateTeamGameRankHandler
             ]
         );
         $list = RankingTools::addRank($list, 'rankMedal', ['chartRank0', 'chartRank1', 'chartRank2', 'chartRank3']);
-        $list = RankingTools::calculateGamePoints($list, ['rankPointChart', 'nbEqual'], 'pointGame', 'pointChart');
 
         $normalizer = new ObjectNormalizer();
         $serializer = new Serializer([$normalizer]);
