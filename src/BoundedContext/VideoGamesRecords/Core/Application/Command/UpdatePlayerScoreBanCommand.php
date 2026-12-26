@@ -17,7 +17,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 /**
  * Automatic score ban ("rule of three" from the legacy backoffice):
  * a player is banned when he has at least 30 unproved scores, or more than
- * 300 scores with less than 1% of them proven. The automatic ban is lifted as
+ * 300 scores with less than 3% of them proven. The automatic ban is lifted as
  * soon as the player no longer matches the rule. Manual bans are never touched.
  */
 #[AsCommand(
@@ -28,7 +28,7 @@ class UpdatePlayerScoreBanCommand extends Command
 {
     private const int MAX_CHART_DISABLED = 30;
     private const int MIN_CHART_FOR_RATIO = 300;
-    private const int MIN_PROVEN_PERCENT = 1;
+    private const int MIN_PROVEN_PERCENT = 3;
 
     private const string BAN_CONDITION = '(p.nbChartDisabled >= :maxChartDisabled'
         . ' OR (p.nbChart > :minChart AND p.nbChartProven * 100 < p.nbChart * :minPercent))';
