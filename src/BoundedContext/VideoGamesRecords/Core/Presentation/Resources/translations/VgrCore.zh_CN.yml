@@ -126,6 +126,7 @@ player_chart:
   search:
     last_update: 最后更新
   show:
+    lost_video_proof: "该记录在2021年之前已通过视频证明。视频在网站迁移到YouTube时丢失，但该记录仍被视为已证明。"
     request_proof_title: 请求证明
     request_proof_message_label: "消息（可选）"
     request_proof_message_placeholder: 添加消息以解释您的请求...

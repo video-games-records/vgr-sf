@@ -126,6 +126,7 @@ player_chart:
   search:
     last_update: Última actualización
   show:
+    lost_video_proof: "Este récord se demostró con un vídeo antes de 2021. El vídeo se perdió cuando el sitio pasó a YouTube, pero el récord sigue considerándose demostrado."
     request_proof_title: Solicitar una Prueba
     request_proof_message_label: "Mensaje (opcional)"
     request_proof_message_placeholder: Añade un mensaje para explicar tu solicitud...

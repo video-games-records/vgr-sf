@@ -164,6 +164,8 @@
                                     {% elseif playerChart.proof.video %}
                                         <span class="badge bg-danger"><i class="bi bi-play-circle"></i> {{ 'player_chart.show.proof_video'|trans }}</span>
                                     {% endif %}
+                                {% elseif playerChart.hasLostVideoProof %}
+                                    <span class="badge bg-secondary"><i class="bi bi-camera-video-off"></i> {{ 'player_chart.show.proof_video'|trans }}</span>
                                 {% else %}
                                     <span class="text-muted">{{ 'player_chart.show.no_proof'|trans }}</span>
                                 {% endif %}
@@ -188,6 +190,10 @@
                     <div class="card-body text-center">
                         {{ component('proof_display', {proof: playerChart.proof}) }}
                     </div>
+                </div>
+            {% elseif playerChart.hasLostVideoProof %}
+                <div class="alert alert-info mb-4">
+                    <i class="bi bi-info-circle"></i> {{ 'player_chart.show.lost_video_proof'|trans }}
                 </div>
             {% endif %}
 

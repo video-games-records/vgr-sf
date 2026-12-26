@@ -105,6 +105,7 @@ player_chart:
     proof: Proof
     view_proof: View Proof
     no_proof: No proof submitted
+    lost_video_proof: "This record was proven by a video before 2021. The video was lost when the site moved to YouTube, but the record is still considered proven."
     proof_picture: Picture
     proof_video: Video
     back_to_chart: Back to Chart

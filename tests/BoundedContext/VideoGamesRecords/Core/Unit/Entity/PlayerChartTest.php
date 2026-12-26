@@ -306,4 +306,34 @@ class PlayerChartTest extends TestCase
 
         $this->assertSame('1|30|45', $this->playerChart->getValuesAsString());
     }
+
+    // ------------------------------------------------------------------
+    // hasLostVideoProof()
+    // ------------------------------------------------------------------
+
+    #[DataProvider('lostVideoProofProvider')]
+    public function testHasLostVideoProof(
+        PlayerChartStatusEnum $status,
+        ?string $lastUpdate,
+        bool $withProof,
+        bool $expected
+    ): void {
+        $this->playerChart->setStatus($status);
+        $this->playerChart->setLastUpdate($lastUpdate === null ? null : new DateTime($lastUpdate));
+        $this->playerChart->setProof($withProof ? new Proof() : null);
+
+        $this->assertSame($expected, $this->playerChart->hasLostVideoProof());
+    }
+
+    /**
+     * @return iterable<string, array{PlayerChartStatusEnum, ?string, bool, bool}>
+     */
+    public static function lostVideoProofProvider(): iterable
+    {
+        yield 'proved before 2021 without proof' => [PlayerChartStatusEnum::PROVED, '2020-12-31 23:59:59', false, true];
+        yield 'proved since 2021 without proof' => [PlayerChartStatusEnum::PROVED, '2021-01-01 00:00:00', false, false];
+        yield 'proved before 2021 with a proof' => [PlayerChartStatusEnum::PROVED, '2018-05-01', true, false];
+        yield 'not proved' => [PlayerChartStatusEnum::NONE, '2018-05-01', false, false];
+        yield 'no last update' => [PlayerChartStatusEnum::PROVED, null, false, false];
+    }
 }

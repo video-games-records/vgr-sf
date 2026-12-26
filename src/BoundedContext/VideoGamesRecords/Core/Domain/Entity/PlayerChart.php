@@ -33,6 +33,9 @@ class PlayerChart
     use NbEqualTrait;
     use LastUpdateTrait;
 
+    /** Proof videos were hosted locally before the move to YouTube in 2021, and were lost in the process. */
+    private const string LOST_VIDEO_PROOFS_BEFORE = '2021-01-01';
+
     #[ORM\Id, ORM\Column, ORM\GeneratedValue]
     private ?int $id = null;
 
@@ -189,6 +192,17 @@ class PlayerChart
     public function getProof(): ?Proof
     {
         return $this->proof;
+    }
+
+    /**
+     * Proven score whose video proof was lost in the 2021 move to YouTube: no proof is attached to it anymore.
+     */
+    public function hasLostVideoProof(): bool
+    {
+        return $this->status === PlayerChartStatusEnum::PROVED
+            && $this->proof === null
+            && $this->lastUpdate !== null
+            && $this->lastUpdate < new DateTime(self::LOST_VIDEO_PROOFS_BEFORE);
     }
 
     public function setPlatform(?Platform $platform = null): static

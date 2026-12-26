@@ -105,6 +105,7 @@ player_chart:
     proof: Preuve
     view_proof: Voir la Preuve
     no_proof: Aucune preuve soumise
+    lost_video_proof: "Ce record a été prouvé par une vidéo avant 2021. La vidéo a été perdue lors du passage du site à YouTube, mais le record reste considéré comme prouvé."
     proof_picture: Image
     proof_video: Vidéo
     back_to_chart: Retour au Classement

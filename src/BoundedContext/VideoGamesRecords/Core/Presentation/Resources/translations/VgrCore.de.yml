@@ -126,6 +126,7 @@ player_chart:
   search:
     last_update: Letzte Aktualisierung
   show:
+    lost_video_proof: "Dieser Rekord wurde vor 2021 durch ein Video bewiesen. Das Video ging beim Umstieg der Website auf YouTube verloren, der Rekord gilt aber weiterhin als bewiesen."
     request_proof_title: Beweis anfordern
     request_proof_message_label: "Nachricht (optional)"
     request_proof_message_placeholder: Fügen Sie eine Nachricht hinzu, um Ihre Anfrage zu erklären...

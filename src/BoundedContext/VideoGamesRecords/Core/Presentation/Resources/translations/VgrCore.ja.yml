@@ -126,6 +126,7 @@ player_chart:
   search:
     last_update: 最終更新
   show:
+    lost_video_proof: "この記録は2021年より前に動画で証明されました。動画はサイトのYouTubeへの移行時に失われましたが、記録は引き続き証明済みとして扱われます。"
     request_proof_title: 証拠を要求する
     request_proof_message_label: "メッセージ（任意）"
     request_proof_message_placeholder: リクエストを説明するメッセージを追加してください...
