@@ -913,30 +913,6 @@ parameters:
 			path: src/BoundedContext/VideoGamesRecords/Core/Application/DataProvider/Ranking/PlayerSerieRankingProvider.php
 
 		-
-			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
-			identifier: foreach.nonIterable
-			count: 1
-			path: src/BoundedContext/VideoGamesRecords/Core/Application/DataProvider/TopScoreProvider.php
-
-		-
-			message: '#^Cannot call method getPlayerCharts\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/BoundedContext/VideoGamesRecords/Core/Application/DataProvider/TopScoreProvider.php
-
-		-
-			message: '#^Cannot call method setPlayerChart1\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/BoundedContext/VideoGamesRecords/Core/Application/DataProvider/TopScoreProvider.php
-
-		-
-			message: '#^Cannot call method setPlayerChartP\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/BoundedContext/VideoGamesRecords/Core/Application/DataProvider/TopScoreProvider.php
-
-		-
 			message: '#^Cannot access offset int\|string on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1

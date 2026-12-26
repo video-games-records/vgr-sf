@@ -2,6 +2,10 @@ game:
   show:
     inactive_admin_preview: "Você está visualizando este jogo como administrador. Ele ainda não está ativo e não é visível para outros jogadores."
 
+group:
+  top_scores:
+    tied_players: "%count% jogadores"
+
 player:
   index:
     title: Jogadores

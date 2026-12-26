@@ -73,6 +73,7 @@ group:
     your_rank: Your Rank
     best_score: Best Score
     best_player: Best Player
+    tied_players: "%count% players"
     no_data: No scores yet
 
 chart:

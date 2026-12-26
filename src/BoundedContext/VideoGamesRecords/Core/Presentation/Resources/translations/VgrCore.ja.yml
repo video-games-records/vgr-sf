@@ -2,6 +2,10 @@ game:
   show:
     inactive_admin_preview: "管理者としてこのゲームを閲覧しています。まだアクティブではなく、他のプレイヤーには表示されません。"
 
+group:
+  top_scores:
+    tied_players: "%count%人のプレイヤー"
+
 player:
   index:
     title: プレイヤー

@@ -6,6 +6,7 @@ namespace App\BoundedContext\VideoGamesRecords\Core\Application\DataProvider;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Exception\ORMException;
+use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\Chart;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\Player;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\Group;
 use App\BoundedContext\VideoGamesRecords\Core\Infrastructure\Security\UserProvider;
@@ -35,9 +36,10 @@ class TopScoreProvider
     }
 
     /**
+     * @return list<Chart>
      * @throws ORMException
      */
-    public function load(Group $group, string $locale = 'en'): mixed
+    public function load(Group $group, string $locale = 'en'): array
     {
         $player = $this->getPlayer();
         $query = $this->em->createQueryBuilder()
@@ -46,11 +48,13 @@ class TopScoreProvider
             ->join('ch.group', 'gr')
             ->addSelect('gr')
             ->addSelect('pc')
+            ->addSelect('pl')
             ->andWhere('ch.group = :group')
             ->setParameter('group', $group);
 
         $column = ($locale == 'fr') ? 'libChartFr' : 'libChartEn';
-        $query->orderBy("ch.$column", 'ASC');
+        $query->orderBy("ch.$column", 'ASC')
+            ->addOrderBy('pl.pseudo', 'ASC');
 
         if ($player !== null) {
             $query->leftJoin('ch.playerCharts', 'pc', 'WITH', 'pc.rank = 1 OR pc.player = :player')
@@ -58,18 +62,22 @@ class TopScoreProvider
         } else {
             $query->leftJoin('ch.playerCharts', 'pc', 'WITH', 'pc.rank = 1');
         }
+        $query->leftJoin('pc.player', 'pl');
+        /** @var list<Chart> $charts */
         $charts = $query->getQuery()->getResult();
 
-        // Set top1 and player score
+        // Set top1 (all the tied players) and player score
         foreach ($charts as $chart) {
+            $playerCharts1 = [];
             foreach ($chart->getPlayerCharts() as $playerChart) {
                 if ($playerChart->getRank() == 1) {
-                    $chart->setPlayerChart1($playerChart);
+                    $playerCharts1[] = $playerChart;
                 }
                 if (($player !== null) && ($playerChart->getPlayer()->getId() == $player->getId())) {
                     $chart->setPlayerChartP($playerChart);
                 }
             }
+            $chart->setPlayerCharts1($playerCharts1);
         }
         return $charts;
     }

@@ -163,6 +163,12 @@ footer {
     cursor: pointer;
 }
 
+// Players tied for the first place: up to 100+ names, and Bootstrap has no max-height utility in rem
+.top-players-list {
+    max-height: 12rem;
+    overflow-y: auto;
+}
+
 // Theme picker swatch dot
 .theme-swatch {
     display: inline-block;

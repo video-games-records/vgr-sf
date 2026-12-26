@@ -17,6 +17,7 @@
             <tbody>
                 {% for chart in charts %}
                     {% set playerChart1 = chart.playerChart1 %}
+                    {% set playerCharts1 = chart.playerCharts1 %}
                     {% set playerChartP = chart.playerChartP %}
                     <tr>
                         {# Chart Name #}
@@ -91,7 +92,31 @@
 
                         {# Best Player #}
                         <td class="text-center">
-                            {% if playerChart1 %}
+                            {% if playerCharts1|length > 1 %}
+                                {# Fixed strategy: .table-responsive would clip an absolute dropdown #}
+                                <div class="dropdown">
+                                    <button type="button"
+                                            class="btn btn-link btn-sm p-0 fw-bold text-decoration-none dropdown-toggle"
+                                            data-bs-toggle="dropdown"
+                                            data-bs-popper-config='{"strategy":"fixed"}'
+                                            aria-expanded="false"
+                                            aria-controls="top-players-{{ chart.id }}">
+                                        {{ 'group.top_scores.tied_players'|trans({'%count%': playerCharts1|length}) }}
+                                    </button>
+                                    <ul class="dropdown-menu px-3 top-players-list" id="top-players-{{ chart.id }}">
+                                        {% for tiedPlayerChart in playerCharts1 %}
+                                            <li>
+                                                {{ component('player_link', {
+                                                    player: tiedPlayerChart.player,
+                                                    showTeam: false,
+                                                    showCountry: false,
+                                                    showAvatar: false
+                                                }) }}
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            {% elseif playerChart1 %}
                                 {{ component('player_link', {
                                     player: playerChart1.player,
                                     bold: true,

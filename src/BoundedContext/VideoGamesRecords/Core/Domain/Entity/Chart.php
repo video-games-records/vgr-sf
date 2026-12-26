@@ -64,6 +64,13 @@ class Chart
     private ?PlayerChart $playerChart1 = null;
 
     /**
+     * Every playerChart.rank = 1 (several when players are tied)
+     *
+     * @var list<PlayerChart>
+     */
+    private array $playerCharts1 = [];
+
+    /**
      * Shortcut to playerChart.player = player
      */
     private ?PlayerChart $playerChartP = null;
@@ -228,6 +235,24 @@ class Chart
     public function getPlayerChart1(): ?PlayerChart
     {
         return $this->playerChart1;
+    }
+
+    /**
+     * @param list<PlayerChart> $playerCharts1
+     */
+    public function setPlayerCharts1(array $playerCharts1): static
+    {
+        $this->playerCharts1 = $playerCharts1;
+        $this->playerChart1 = $playerCharts1[0] ?? null;
+        return $this;
+    }
+
+    /**
+     * @return list<PlayerChart>
+     */
+    public function getPlayerCharts1(): array
+    {
+        return $this->playerCharts1;
     }
 
     public function setPlayerChartP(?PlayerChart $playerChartP): static
