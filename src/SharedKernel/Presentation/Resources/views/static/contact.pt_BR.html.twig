@@ -1,0 +1,298 @@
+{% extends '@SharedKernel/base.html.twig' %}
+
+{% block title %}Fale conosco - VGR{% endblock %}
+
+{% block meta_description %}Várias formas de entrar em contato e obter ajuda. Nossa equipe está aqui para ajudar você.{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    {# Header #}
+    <div class="text-center mb-5">
+        <div class="d-flex justify-content-center mb-3">
+            <div class="bg-primary bg-opacity-10 rounded-circle p-3">
+                <i class="bi bi-envelope-fill h1 text-primary mb-0"></i>
+            </div>
+        </div>
+        <h1 class="display-4 fw-bold mb-3">Fale conosco</h1>
+        <p class="lead text-muted mx-auto" style="max-width: 800px;">
+            Várias formas de entrar em contato e obter ajuda. Nossa equipe está aqui para responder às suas perguntas e oferecer o suporte de que você precisa.
+        </p>
+    </div>
+
+    {# Main Contact Methods #}
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="row g-4 mb-5">
+                {# Email General #}
+                <div class="col-md-6">
+                    <div class="card h-100 border-2 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-4">
+                                <div class="bg-primary bg-opacity-10 rounded-3 p-3 me-3">
+                                    <i class="bi bi-envelope-fill h3 text-primary mb-0"></i>
+                                </div>
+                                <div>
+                                    <h3 class="h5 mb-1">E-mail geral</h3>
+                                    <p class="text-muted small mb-0">Para todas as suas perguntas</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-light rounded-3 p-3 mb-4">
+                                <div class="d-flex gap-2 mb-2">
+                                    <span class="badge bg-secondary">Contato</span>
+                                    <span class="badge bg-success bg-opacity-10 text-success border border-success">● Disponível</span>
+                                </div>
+                                <p class="font-monospace small bg-white p-3 rounded border border-2 border-dashed mb-0">
+                                    contact@videogamesrecords.net
+                                </p>
+                            </div>
+
+                            <p class="small text-muted mb-3">Perguntas gerais, sugestões, feedback</p>
+                            <div class="d-flex align-items-center gap-2 text-muted small mb-4">
+                                <i class="bi bi-clock"></i>
+                                <span>24-48h em média</span>
+                            </div>
+
+                            <a href="mailto:contact@videogamesrecords.net" class="btn btn-primary">
+                                <i class="bi bi-envelope me-2"></i>Enviar e-mail
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                {# Discord Server #}
+                <div class="col-md-6">
+                    <div class="card h-100 border-2 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-4">
+                                <div class="bg-primary bg-opacity-10 rounded-3 p-3 me-3" style="background-color: rgba(128, 0, 128, 0.1) !important;">
+                                    <i class="bi bi-chat-dots-fill h3 mb-0" style="color: purple;"></i>
+                                </div>
+                                <div>
+                                    <h3 class="h5 mb-1">Servidor do Discord</h3>
+                                    <p class="text-muted small mb-0">Comunidade e suporte rápido</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-light rounded-3 p-3 mb-4">
+                                <div class="d-flex gap-2 mb-2">
+                                    <span class="badge bg-secondary">Contato</span>
+                                    <span class="badge bg-success bg-opacity-10 text-success border border-success">● Disponível</span>
+                                </div>
+                                <p class="font-monospace small bg-white p-3 rounded border border-2 border-dashed mb-0">
+                                    discord.gg/xh5QqaMzqm
+                                </p>
+                            </div>
+
+                            <p class="small text-muted mb-3">Chat em tempo real, ajuda da comunidade</p>
+                            <div class="d-flex align-items-center gap-2 text-muted small mb-4">
+                                <i class="bi bi-clock"></i>
+                                <span>Imediato (conforme disponibilidade)</span>
+                            </div>
+
+                            <a href="https://discord.gg/xh5QqaMzqm" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                                <i class="bi bi-chat-dots me-2"></i>Entrar no Discord
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Specialized Contacts #}
+            <div class="card mb-5 border-2">
+                <div class="card-header bg-primary bg-opacity-10">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-person me-2"></i>
+                        Contatos especializados
+                    </h2>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-4">
+                        {# Technical Support #}
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="border border-2 rounded-3 p-4 h-100 text-center">
+                                <div class="bg-primary bg-opacity-10 rounded-3 p-3 d-inline-block mb-3">
+                                    <i class="bi bi-bug-fill h4 text-primary mb-0"></i>
+                                </div>
+                                <h4 class="h6 fw-bold mb-2">Suporte técnico</h4>
+                                <p class="small text-muted mb-3">Bugs, problemas técnicos, falhas</p>
+                                <a href="mailto:support@videogamesrecords.net" class="small text-primary text-decoration-none font-monospace">
+                                    support@videogamesrecords.net
+                                </a>
+                            </div>
+                        </div>
+
+                        {# Data Protection #}
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="border border-2 rounded-3 p-4 h-100 text-center">
+                                <div class="bg-primary bg-opacity-10 rounded-3 p-3 d-inline-block mb-3">
+                                    <i class="bi bi-shield-fill-check h4 text-primary mb-0"></i>
+                                </div>
+                                <h4 class="h6 fw-bold mb-2">Proteção de dados</h4>
+                                <p class="small text-muted mb-3">RGPD, privacidade, exclusão de dados</p>
+                                <a href="mailto:dpo@videogamesrecords.net" class="small text-primary text-decoration-none font-monospace">
+                                    dpo@videogamesrecords.net
+                                </a>
+                            </div>
+                        </div>
+
+                        {# Suggestions & Ideas #}
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="border border-2 rounded-3 p-4 h-100 text-center">
+                                <div class="bg-primary bg-opacity-10 rounded-3 p-3 d-inline-block mb-3">
+                                    <i class="bi bi-lightbulb-fill h4 text-primary mb-0"></i>
+                                </div>
+                                <h4 class="h6 fw-bold mb-2">Sugestões e ideias</h4>
+                                <p class="small text-muted mb-3">Novas funcionalidades, melhorias</p>
+                                <a href="mailto:ideas@videogamesrecords.net" class="small text-primary text-decoration-none font-monospace">
+                                    ideas@videogamesrecords.net
+                                </a>
+                            </div>
+                        </div>
+
+                        {# Partnerships #}
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="border border-2 rounded-3 p-4 h-100 text-center">
+                                <div class="bg-primary bg-opacity-10 rounded-3 p-3 d-inline-block mb-3">
+                                    <i class="bi bi-briefcase-fill h4 text-primary mb-0"></i>
+                                </div>
+                                <h4 class="h6 fw-bold mb-2">Parcerias</h4>
+                                <p class="small text-muted mb-3">Colaborações, parcerias, oportunidades</p>
+                                <a href="mailto:business@videogamesrecords.net" class="small text-primary text-decoration-none font-monospace">
+                                    business@videogamesrecords.net
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Additional Info #}
+            <div class="row g-4 mb-5">
+                {# Support Hours #}
+                <div class="col-lg-4">
+                    <div class="card border-2 h-100">
+                        <div class="card-header">
+                            <h3 class="h6 mb-0">
+                                <i class="bi bi-clock me-2"></i>
+                                Horário de atendimento
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="border-bottom py-3">
+                                <div class="d-flex justify-content-between">
+                                    <span class="fw-medium small">Segunda a sexta</span>
+                                    <span class="text-muted small">9h - 18h</span>
+                                </div>
+                            </div>
+                            <div class="border-bottom py-3">
+                                <div class="d-flex justify-content-between">
+                                    <span class="fw-medium small">Fim de semana</span>
+                                    <span class="text-muted small">Suporte limitado</span>
+                                </div>
+                            </div>
+                            <div class="py-3">
+                                <div class="d-flex justify-content-between">
+                                    <span class="fw-medium small">Discord</span>
+                                    <span class="text-muted small">24 horas por dia, 7 dias por semana (comunidade)</span>
+                                </div>
+                            </div>
+                            <div class="alert alert-warning mt-3 mb-0">
+                                <p class="small mb-0">
+                                    <strong>Observação:</strong> as respostas podem demorar mais nos fins de semana e feriados.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {# Response Times #}
+                <div class="col-lg-4">
+                    <div class="card border-2 h-100">
+                        <div class="card-header">
+                            <h3 class="h6 mb-0">
+                                <i class="bi bi-chat-dots me-2"></i>
+                                Tempo de resposta
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="bg-success bg-opacity-10 border border-success rounded-3 p-3 mb-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="bg-success rounded-circle" style="width: 12px; height: 12px;"></div>
+                                        <span class="fw-medium small">Discord</span>
+                                    </div>
+                                    <span class="text-muted small">Tempo real</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-primary bg-opacity-10 border border-primary rounded-3 p-3 mb-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="bg-primary rounded-circle" style="width: 12px; height: 12px;"></div>
+                                        <span class="fw-medium small">E-mail geral</span>
+                                    </div>
+                                    <span class="text-muted small">24-48h</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-warning bg-opacity-10 border border-warning rounded-3 p-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="bg-warning rounded-circle" style="width: 12px; height: 12px;"></div>
+                                        <span class="fw-medium small">Suporte técnico</span>
+                                    </div>
+                                    <span class="text-muted small">2-5 dias</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {# Quick Help #}
+                <div class="col-lg-4">
+                    <div class="card border-2 h-100">
+                        <div class="card-header">
+                            <h3 class="h6 mb-0">
+                                <i class="bi bi-lightbulb me-2"></i>
+                                Ajuda rápida
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="bg-primary bg-opacity-10 rounded-3 p-3">
+                                <h4 class="fw-bold small mb-2">Antes de entrar em contato</h4>
+                                <ul class="small text-muted mb-0 ps-3">
+                                    <li>Consulte nossa seção de FAQ</li>
+                                    <li>Pesquise os tópicos existentes no fórum</li>
+                                    <li>Tente o Discord para respostas rápidas</li>
+                                    <li>Inclua detalhes na sua mensagem</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Footer #}
+            <div class="card border-2">
+                <div class="card-body text-center py-5">
+                    <div class="bg-primary bg-opacity-10 rounded-circle p-4 d-inline-block mb-4">
+                        <i class="bi bi-chat-dots-fill display-4 text-primary"></i>
+                    </div>
+                    <h3 class="h5 fw-bold mb-3">Estamos aqui para ajudar</h3>
+                    <p class="text-muted mb-4 mx-auto" style="max-width: 600px;">
+                        Não hesite em entrar em contato para qualquer pergunta, sugestão ou problema.
+                        Nossa equipe dedicada está pronta para ajudar e garantir a você a melhor experiência possível!
+                    </p>
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        <span class="badge bg-secondary">Suporte em inglês</span>
+                        <span class="badge bg-secondary">Comunidade ativa</span>
+                        <span class="badge bg-secondary">Resposta rápida</span>
+                        <span class="badge bg-secondary">Atendimento profissional</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

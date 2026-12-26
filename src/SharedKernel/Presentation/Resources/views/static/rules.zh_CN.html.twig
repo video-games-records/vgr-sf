@@ -1,0 +1,488 @@
+{% extends '@SharedKernel/base.html.twig' %}
+
+{% block title %}社区规则 - VGR{% endblock %}
+
+{% block meta_description %}Video Games Records 社区规则与行为准则{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    {# Header #}
+    <div class="text-center mb-5">
+        <div class="d-flex justify-content-center mb-3">
+            <div class="bg-primary bg-opacity-10 rounded-circle p-3">
+                <i class="bi bi-shield-check h1 text-primary mb-0"></i>
+            </div>
+        </div>
+        <h1 class="display-4 fw-bold mb-3">社区规则</h1>
+        <p class="lead text-muted">
+            让我们携手打造一个相互尊重、热情友好的社区
+        </p>
+    </div>
+
+    {# Important Notice #}
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="alert alert-warning mb-5" role="alert">
+                <div class="d-flex align-items-start">
+                    <i class="bi bi-exclamation-triangle-fill fs-4 me-3 flex-shrink-0"></i>
+                    <div>
+                        <h5 class="alert-heading">重要须知</h5>
+                        <p class="mb-0">
+                            本规则适用于平台的所有用户。创建账户即表示
+                            您同意遵守本规则。任何违规行为都可能受到处罚，
+                            轻则警告，重则永久封禁。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            {# General Rules #}
+            <div class="card mb-4">
+                <div class="card-header bg-primary bg-opacity-10">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-shield me-2"></i>
+                        一般规则
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="generalRules">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#respect">
+                                    尊重与礼貌 <span class="badge bg-danger ms-2">严格</span>
+                                </button>
+                            </h3>
+                            <div id="respect" class="accordion-collapse collapse show" data-bs-parent="#generalRules">
+                                <div class="accordion-body">
+                                    请以尊重和礼貌的态度对待所有社区成员。侮辱、骚扰或任何敌对行为都不会被容忍。
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#noSpam">
+                                    禁止垃圾信息或重复内容 <span class="badge bg-primary ms-2">重要</span>
+                                </button>
+                            </h3>
+                            <div id="noSpam" class="accordion-collapse collapse" data-bs-parent="#generalRules">
+                                <div class="accordion-body">
+                                    避免多次发布相同内容或刷屏。每一次发言都应当对讨论有所帮助。
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#appropriateContent">
+                                    仅限适当内容 <span class="badge bg-danger ms-2">严格</span>
+                                </button>
+                            </h3>
+                            <div id="appropriateContent" class="accordion-collapse collapse" data-bs-parent="#generalRules">
+                                <div class="accordion-body">
+                                    内容必须适合所有年龄段。禁止露骨、暴力或冒犯性内容。
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#authenticIdentity">
+                                    真实身份 <span class="badge bg-danger ms-2">严格</span>
+                                </button>
+                            </h3>
+                            <div id="authenticIdentity" class="accordion-collapse collapse" data-bs-parent="#generalRules">
+                                <div class="accordion-body">
+                                    请使用真实身份或固定的昵称。禁止使用虚假账户和冒充他人。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Community Life #}
+            <div class="card mb-4">
+                <div class="card-header bg-success bg-opacity-10">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-people me-2"></i>
+                        社区生活
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="communityLife">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#constructiveDiscussions">
+                                    建设性讨论 <span class="badge bg-secondary ms-2">推荐</span>
+                                </button>
+                            </h3>
+                            <div id="constructiveDiscussions" class="accordion-collapse collapse" data-bs-parent="#communityLife">
+                                <div class="accordion-body">
+                                    请参与有建设性且相互尊重的讨论。我们鼓励辩论，但必须保持文明。
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#helpOthers">
+                                    社区互助 <span class="badge bg-secondary ms-2">推荐</span>
+                                </button>
+                            </h3>
+                            <div id="helpOthers" class="accordion-collapse collapse" data-bs-parent="#communityLife">
+                                <div class="accordion-body">
+                                    帮助新成员，分享您的知识。强大的社区需要大家共同建设。
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#reportIssues">
+                                    举报问题 <span class="badge bg-primary ms-2">重要</span>
+                                </button>
+                            </h3>
+                            <div id="reportIssues" class="accordion-collapse collapse" data-bs-parent="#communityLife">
+                                <div class="accordion-body">
+                                    如发现不当内容或行为，请向版主举报，而不是以攻击性的方式回应。
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#stayOnTopic">
+                                    不要偏题 <span class="badge bg-secondary ms-2">推荐</span>
+                                </button>
+                            </h3>
+                            <div id="stayOnTopic" class="accordion-collapse collapse" data-bs-parent="#communityLife">
+                                <div class="accordion-body">
+                                    请确保您的发言与讨论主题或文章类别相关。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Comments and Posts #}
+            <div class="card mb-4">
+                <div class="card-header" style="background-color: rgba(128, 0, 128, 0.1);">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-chat-dots me-2"></i>
+                        评论与帖子
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="commentsPosts">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#qualityComments">
+                                    优质评论 <span class="badge bg-secondary ms-2">推荐</span>
+                                </button>
+                            </h3>
+                            <div id="qualityComments" class="accordion-collapse collapse" data-bs-parent="#commentsPosts">
+                                <div class="accordion-body">
+                                    请撰写经过思考、表达清晰的评论。避免只有一个词或没有实质内容的评论。
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#noPersonalAttacks">
+                                    禁止人身攻击 <span class="badge bg-danger ms-2">严格</span>
+                                </button>
+                            </h3>
+                            <div id="noPersonalAttacks" class="accordion-collapse collapse" data-bs-parent="#commentsPosts">
+                                <div class="accordion-body">
+                                    对事不对人。人身攻击和侮辱将立即受到处罚。
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#noHateSpeech">
+                                    禁止仇恨言论 <span class="badge bg-danger ms-2">严格</span>
+                                </button>
+                            </h3>
+                            <div id="noHateSpeech" class="accordion-collapse collapse" data-bs-parent="#commentsPosts">
+                                <div class="accordion-body">
+                                    平台不容忍任何形式的歧视、种族主义、性别歧视或仇恨言论。
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#factChecking">
+                                    核实事实 <span class="badge bg-primary ms-2">重要</span>
+                                </button>
+                            </h3>
+                            <div id="factChecking" class="accordion-collapse collapse" data-bs-parent="#commentsPosts">
+                                <div class="accordion-body">
+                                    分享信息前请核实来源。故意传播虚假信息将受到处罚。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Score Management #}
+            <div class="card mb-4">
+                <div class="card-header bg-warning bg-opacity-10">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-trophy me-2"></i>
+                        分数管理
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="scoreManagement">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#legitimateScores">
+                                    仅限正当分数 <span class="badge bg-danger ms-2">严格</span>
+                                </button>
+                            </h3>
+                            <div id="legitimateScores" class="accordion-collapse collapse" data-bs-parent="#scoreManagement">
+                                <div class="accordion-body">
+                                    <p>提交的所有分数都必须通过正当的游戏方式取得。严禁使用作弊、破解、漏洞利用或任何形式的辅助手段。</p>
+
+                                    <p>分数必须与取得该分数时的实际情况完全对应才算有效，包括平台、游戏名称、分组名称和关卡名称。提交的所有分数必须与游戏中显示的分数完全一致。如果游戏会保存分数，则以保存的分数为准，而非游戏过程中显示的分数。</p>
+
+                                    <p>提交的分数必须由您本人独自取得。禁止多人游戏。如果由电脑控制的其他角色或元素会影响分数，则禁止用非 AI 玩家代替它们（例如接入第二个闲置的手柄）。开发者分数或游戏中预先保存的分数不得作为您自己的分数提交。</p>
+
+                                    <p>您必须已完成所提交分数对应的关卡。</p>
+
+                                    <p>禁止提交并非由您本人取得的 0（零）分。</p>
+
+                                    <p><strong><em>关于合集</em></strong><br>
+                                    特别说明：如果您的分数是在合集（多款游戏捆绑销售）中取得的，默认情况下您必须在该合集下发布，而不能在原版游戏下单独发布。<br>
+                                    例外：当且仅当满足以下 3 个条件时，您才可以在原版游戏下发布在合集中取得的分数：</p>
+                                    <ul>
+                                        <li>合集与原版游戏完全相同（玩法、选项、角色、奖励内容）；</li>
+                                        <li>合集与原版游戏在同一平台上发行；</li>
+                                        <li>该游戏的特定规则中注明允许这样做。</li>
+                                    </ul>
+
+                                    <p><strong><em>关于 Virtual Console 和迷你主机</em></strong><br>
+                                    如果您所玩的游戏版本在玩法选项上与原版游戏不同（例如迷你主机版或 Virtual Console 版），则必须在这些新版本下发布，而不能在原版游戏下发布。<br>
+                                    如果即时存档或倒带功能是游戏或平台/系统自带的，并且以此形式合法销售，则允许使用。<br>
+                                    但请注意，如果这些游戏是旧版原作的官方模拟版本（VGR 允许），由于即时存档或倒带功能会带来玩法差异，VGR 会将其与原版游戏分开处理。</p>
+
+                                    <p>请严格按照您实际使用的平台或主机以及游戏版本进行发布。<br>
+                                    请注意，对于这些不同版本，证明请求（图片或视频）可能会更加频繁。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#prohibitedPractices">
+                                    禁止行为 <span class="badge bg-danger ms-2">严格</span>
+                                </button>
+                            </h3>
+                            <div id="prohibitedPractices" class="accordion-collapse collapse" data-bs-parent="#scoreManagement">
+                                <div class="accordion-body">
+                                    <p>以下行为一律禁止：</p>
+                                    <ul>
+                                        <li>作弊码</li>
+                                        <li>Action Replay 或类似系统</li>
+                                        <li>非官方模拟游戏（模拟游戏：在并非其原定开发平台的平台上复现的游戏）。允许官方模拟（Virtual Console [Wii] 和 Nintendo eShop [Wii U, 3DS]），也允许在支持向下兼容的主机上运行的游戏</li>
+                                        <li>续关（在 Game Over 画面后继续关卡），前提是续关不会重置或降低您的分数</li>
+                                        <li>非官方补丁、模组或其他游戏元素</li>
+                                        <li>改装游戏、手柄、主机或游戏配件，以提高分数或降低取得分数的难度</li>
+                                        <li>总而言之，任何不属于原版游戏或导致玩家之间竞争不公平的做法</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#glitches">
+                                    故障与游戏漏洞利用 <span class="badge bg-danger ms-2">严格</span>
+                                </button>
+                            </h3>
+                            <div id="glitches" class="accordion-collapse collapse" data-bs-parent="#scoreManagement">
+                                <div class="accordion-body">
+                                    <p>故障（Glitch）：能够实现非预期玩法的游戏错误，例如穿墙或改变计时器。</p>
+
+                                    <p>禁止利用以下类型的故障：</p>
+                                    <ul>
+                                        <li>仅能在游戏的某些版本或某些平台上实现的故障。故障必须是任何玩家都能实现的</li>
+                                        <li>使计时器停止的故障</li>
+                                    </ul>
+
+                                    <p>由于故障无法预料，其本身及后果因游戏而异，因此无法制定其他通用规则。<br>
+                                    除非记录页面上另有规定（该功能即将推出），否则默认允许其他任何故障。记录页面上显示的所有特定规则均优先于本规则。<br>
+                                    如果没有任何说明或规则，您可以向管理员询问详情，或在论坛上咨询。某些故障可能尚不为 VGR 团队所知，经个案研究后可能会被禁止。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Proof #}
+            <div class="card mb-4">
+                <div class="card-header" style="background-color: rgba(16, 185, 129, 0.1);">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-check-circle me-2"></i>
+                        证明
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="proof">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#proofRequirement">
+                                    证明要求 <span class="badge bg-secondary ms-2">推荐</span>
+                                </button>
+                            </h3>
+                            <div id="proofRequirement" class="accordion-collapse collapse" data-bs-parent="#proof">
+                                <div class="accordion-body">
+                                    <p>请尽可能为分数附上有效证明（截图、视频、回放文件）。证明有助于验证成绩，我们强烈推荐提供。</p>
+                                    <ul>
+                                        <li>如果证明未包含能够清楚、明确识别记录的全部可见元素，将被拒绝。</li>
+                                        <li>如果游戏或系统选项允许，请优先使用法语和英语，以及国际单位制（距离用 m，速度用 km/h，重量用 kg）。</li>
+                                        <li>禁止任何并非由游戏本身进行的换算。</li>
+                                        <li>您可以随时上传清楚显示分数及相应关卡的图片或视频，以证明您的分数。</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#percentageProof">
+                                    证明比例 <span class="badge bg-danger ms-2">严格</span>
+                                </button>
+                            </h3>
+                            <div id="percentageProof" class="accordion-collapse collapse" data-bs-parent="#proof">
+                                <div class="accordion-body">
+                                    <p>提交记录并不意味着必须立即证明。<br>
+                                    但是，在网站上提交的分数达到 300（三百）项后，您必须保持至少 3%（百分之三）的分数已获证明，才能继续提交。<br>
+                                    虽然 VGR 并不强制要求证明，但从长远来看，每位会员都必须能够证明自己提交的每一项分数。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#proofRequests">
+                                    证明请求 <span class="badge bg-danger ms-2">严格</span>
+                                </button>
+                            </h3>
+                            <div id="proofRequests" class="accordion-collapse collapse" data-bs-parent="#proof">
+                                <div class="accordion-body">
+                                    <p>如对某项分数的正当性存有疑问，任何会员都可以随时向其他会员提出证明请求。</p>
+                                    <ul>
+                                        <li>如果证明请求理由充分并获网站管理员批准，收到请求的会员有 2（两）周时间提供证明。</li>
+                                        <li>任何被请求证明的分数，如在这 2 周期限后仍未获证明，将被停用，只有在提交证明并通过审核后才能重新激活。</li>
+                                        <li>被停用的分数达到 30（三十）项后，会员将无法再提交新的分数。</li>
+                                        <li>已停用的分数不能应会员要求而删除，除非属于极其严格的例外情况，且会员须在证明方面付出巨大努力（由多位 VGR 管理员本着双赢的原则逐案决定）。</li>
+                                        <li>每天最多可提出 5 次证明请求</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Sanctions and Moderation #}
+            <div class="card mb-4">
+                <div class="card-header bg-danger bg-opacity-10">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-ban me-2"></i>
+                        处罚与管理
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="sanctions">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#warningSystem">
+                                    警告制度 <span class="badge bg-danger ms-2">严格</span>
+                                </button>
+                            </h3>
+                            <div id="warningSystem" class="accordion-collapse collapse" data-bs-parent="#sanctions">
+                                <div class="accordion-body">
+                                    首次违规：警告。第二次违规：暂时停用。第三次违规：封禁。
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#immediateBan">
+                                    立即封禁 <span class="badge bg-danger ms-2">严格</span>
+                                </button>
+                            </h3>
+                            <div id="immediateBan" class="accordion-collapse collapse" data-bs-parent="#sanctions">
+                                <div class="accordion-body">
+                                    某些行为（严重骚扰、非法内容、大量发送垃圾信息）将导致立即封禁。
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#appealProcess">
+                                    申诉流程 <span class="badge bg-primary ms-2">重要</span>
+                                </button>
+                            </h3>
+                            <div id="appealProcess" class="accordion-collapse collapse" data-bs-parent="#sanctions">
+                                <div class="accordion-body">
+                                    您可以联系管理团队并提供相关证据，对处罚提出申诉。
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#repeatOffenses">
+                                    屡次违规 <span class="badge bg-primary ms-2">重要</span>
+                                </button>
+                            </h3>
+                            <div id="repeatOffenses" class="accordion-collapse collapse" data-bs-parent="#sanctions">
+                                <div class="accordion-body">
+                                    屡次违规者将受到更严厉的处罚。违规记录会予以保留。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Footer Card #}
+            <div class="card">
+                <div class="card-body">
+                    <div class="text-center">
+                        <div class="d-flex justify-content-center mb-3">
+                            <i class="bi bi-check-circle fs-2 text-success"></i>
+                        </div>
+                        <h3 class="h5 mb-2">感谢您成为我们社区的一员</h3>
+                        <p class="text-muted mb-4">
+                            遵守这些规则，就是在为所有人营造良好的环境。
+                        </p>
+                        <div class="d-flex flex-column flex-sm-row align-items-center justify-content-center gap-3 text-sm">
+                            <span class="text-muted">
+                                <strong>最近更新：</strong>2025年9月1日
+                            </span>
+                            <span class="d-none d-sm-inline text-muted">•</span>
+                            <a href="mailto:support@videogamesrecords.net" class="text-decoration-none fw-medium">
+                                有疑问？联系我们
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

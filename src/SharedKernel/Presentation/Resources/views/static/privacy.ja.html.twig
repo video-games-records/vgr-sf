@@ -1,0 +1,262 @@
+{% extends '@SharedKernel/base.html.twig' %}
+
+{% block title %}プライバシーポリシー - VGR{% endblock %}
+
+{% block meta_description %}個人データの収集、利用、保護の方法について{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    {# Header #}
+    <div class="text-center mb-5">
+        <div class="d-flex justify-content-center mb-3">
+            <div class="bg-primary bg-opacity-10 rounded-circle p-3">
+                <i class="bi bi-shield-fill h1 text-primary mb-0"></i>
+            </div>
+        </div>
+        <h1 class="display-4 fw-bold mb-3">プライバシーポリシー</h1>
+        <p class="lead text-muted mx-auto" style="max-width: 600px;">
+            個人データの収集、利用、保護の方法について
+        </p>
+    </div>
+
+    {# Important Notice #}
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-10">
+            <p class="small text-muted text-center">このページは参考用の翻訳です。正式な効力を持つのは<a href="{{ path('static_privacy', {_locale: 'fr'}) }}" hreflang="fr">フランス語版</a>のみです。</p>
+            <div class="alert alert-warning mb-5" role="alert">
+                <div class="d-flex align-items-start">
+                    <i class="bi bi-exclamation-triangle-fill fs-4 me-3 flex-shrink-0"></i>
+                    <div>
+                        <h5 class="alert-heading">透明性に関するお約束</h5>
+                        <p class="mb-0">
+                            本プライバシーポリシーでは、EU一般データ保護規則（GDPR）に基づく
+                            個人データの取り扱いについて詳しく説明します。
+                            私たちは、皆さんのプライバシーを保護し、ご自身の情報を管理できるようにすることをお約束します。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            {# Data Collection #}
+            <div class="card mb-4 border-2">
+                <div class="card-header bg-primary bg-opacity-10">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-database me-2 text-primary"></i>
+                        データの収集
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="border rounded p-4 mb-4">
+                        <h4 class="h6 fw-bold mb-3">収集する個人データ</h4>
+                        <p>登録時および利用時に、次のデータを収集します。</p>
+                        <ul>
+                            <li><strong>識別データ：</strong>ユーザー名、メールアドレス</li>
+                            <li><strong>接続データ：</strong>パスワード（ハッシュ化済み）、IPアドレス、セッショントークン</li>
+                            <li><strong>利用データ：</strong>コメント、閲覧した記事、言語設定</li>
+                            <li><strong>技術データ：</strong>ブラウザの種類、オペレーティングシステム、画面解像度</li>
+                        </ul>
+                    </div>
+                    <div class="border rounded p-4">
+                        <h4 class="h6 fw-bold mb-3">収集の目的</h4>
+                        <p>データは次の目的で収集します。</p>
+                        <ul>
+                            <li>ユーザーアカウントの作成と管理</li>
+                            <li>記事へのコメント機能の提供</li>
+                            <li>利用体験のカスタマイズ（言語、各種設定）</li>
+                            <li>プラットフォームの安全性の確保</li>
+                            <li>利用統計に基づくサービスの改善</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            {# Data Usage #}
+            <div class="card mb-4 border-2">
+                <div class="card-header bg-success bg-opacity-10">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-eye me-2 text-success"></i>
+                        データの利用
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="border rounded p-4 mb-4">
+                        <h4 class="h6 fw-bold mb-3">データの処理</h4>
+                        <p>データは透明性をもって利用します。</p>
+                        <ul>
+                            <li><strong>認証：</strong>JWTトークンによる安全な本人確認</li>
+                            <li><strong>カスタマイズ：</strong>ご希望の言語での表示</li>
+                            <li><strong>連絡：</strong>アカウントに関する重要なお知らせ</li>
+                            <li><strong>モデレーション：</strong>コミュニティルールの遵守状況の確認</li>
+                        </ul>
+                    </div>
+                    <div class="border rounded p-4">
+                        <h4 class="h6 fw-bold mb-3">データの共有</h4>
+                        <p><strong>個人データを販売することは決してありません。</strong></p>
+                        <p>データを共有するのは、次の場合に限ります。</p>
+                        <ul>
+                            <li>ご本人の明示的な同意がある場合</li>
+                            <li>法的義務を果たすために必要な場合</li>
+                            <li>当サイトおよび他のユーザーの権利を保護するために必要な場合</li>
+                            <li>企業の合併または買収の場合（事前に通知します）</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            {# Cookies and Tracking #}
+            <div class="card mb-4 border-2">
+                <div class="card-header bg-warning bg-opacity-10">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-cookie me-2 text-warning"></i>
+                        Cookieとトラッキング
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="border rounded p-4 mb-4">
+                        <h4 class="h6 fw-bold mb-3">Cookieの利用</h4>
+                        <p>Cookieの利用は、必須機能に必要な最小限にとどめています。</p>
+                        <p>ユーザー設定やアプリケーションデータの大部分は、Cookieではなくブラウザ内（localStorage）に保存されます。これによりトラッキングを減らし、プライバシーを高めています。<br>
+                        アクセス解析ツール（Umami）はCookieを使用せず、個人データも一切収集しません。</p>
+                    </div>
+                    <div class="border rounded p-4">
+                        <h4 class="h6 fw-bold mb-3">第三者サービス</h4>
+                        <p>データを収集する可能性のある第三者サービスを利用しています。</p>
+                        <ul>
+                            <li><strong>Umami：</strong>自社サーバーで運用する、Cookie不使用の匿名化された利用統計</li>
+                            <li><strong>ホスティング：</strong>ヨーロッパ内の安全なサーバー（GDPR準拠）</li>
+                            <li><strong>CDN：</strong>flagcdn.com（国旗）、static-cdn.jtvnw.net（Twitchコンテンツ）、fonts.googleapis.com（Google Fonts）</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            {# Your GDPR Rights #}
+            <div class="card mb-4 border-2">
+                <div class="card-header" style="background-color: rgba(128, 0, 128, 0.1);">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-shield-check me-2" style="color: purple;"></i>
+                        GDPRに基づく権利
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="border rounded p-4 mb-4">
+                        <h4 class="h6 fw-bold mb-3">保障される権利</h4>
+                        <p>GDPRに基づき、次の権利があります。</p>
+                        <ul>
+                            <li><strong>アクセス権：</strong>当サイトが保有するご自身のすべてのデータを閲覧する権利</li>
+                            <li><strong>訂正権：</strong>ご自身の個人データを訂正する権利</li>
+                            <li><strong>消去権：</strong>アカウントとデータを削除する権利</li>
+                            <li><strong>データポータビリティ権：</strong>ご自身のデータを標準的な形式で受け取る権利</li>
+                            <li><strong>異議申立権：</strong>データの処理に異議を申し立てる権利。ただし、サービスの機能に必要な場合（ランキングの維持、フォーラムの整合性）、またはビデオゲーム記録プラットフォームの提供における当サイトの正当な利益のために必要な場合を除きます。</li>
+                            <li><strong>処理制限権：</strong>ランキングの整合性を損なわない範囲で、データの利用を制限する権利</li>
+                        </ul>
+                    </div>
+                    <div class="border rounded p-4">
+                        <h4 class="h6 fw-bold mb-3">権利の行使</h4>
+                        <p>権利を行使するには、次の方法があります。</p>
+                        <ul>
+                            <li>データの変更は、プロフィールから直接行えます</li>
+                            <li>次の宛先へのお問い合わせ：<strong>privacy@videogamesrecords.net</strong></li>
+                        </ul>
+                        <p>最長<strong>30日</strong>以内に回答することをお約束します。</p>
+                    </div>
+                </div>
+            </div>
+
+            {# Security and Retention #}
+            <div class="card mb-4 border-2">
+                <div class="card-header bg-danger bg-opacity-10">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-check-circle me-2 text-danger"></i>
+                        セキュリティと保存期間
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="border rounded p-4 mb-4">
+                        <h4 class="h6 fw-bold mb-3">セキュリティ対策</h4>
+                        <p>データは次の方法で保護されています。</p>
+                        <ul>
+                            <li><strong>暗号化：</strong>すべての通信にHTTPSを使用</li>
+                            <li><strong>認証：</strong>有効期限付きの安全なJWTトークン</li>
+                            <li><strong>パスワード：</strong>bcryptでハッシュ化し、平文では決して保存しません</li>
+                            <li><strong>サーバー：</strong>暗号化されたバックアップを備えた安全なホスティング</li>
+                            <li><strong>アクセス：</strong>権限を持つ担当者のみに厳しく制限</li>
+                        </ul>
+                    </div>
+                    <div class="border rounded p-4">
+                        <h4 class="h6 fw-bold mb-3">保存期間</h4>
+                        <p>データの保存期間は次のとおりです。</p>
+                        <ul>
+                            <li><strong>有効なアカウント：</strong>アカウントが存在する限り</li>
+                            <li><strong>削除されたアカウント：</strong>30日間（復元を可能にするため）</li>
+                            <li><strong>セキュリティログ：</strong>最長12か月</li>
+                            <li><strong>匿名化された統計：</strong>無期限（個人データではありません）</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            {# Contact and Updates #}
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <div class="card h-100 border-2">
+                        <div class="card-header">
+                            <h3 class="h6 mb-0">
+                                <i class="bi bi-envelope me-2"></i>
+                                データ保護責任者（DPO）への連絡
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="small text-muted mb-3">
+                                個人データに関するお問い合わせ：
+                            </p>
+                            <p class="small mb-2"><strong>メール：</strong>dpo@videogamesrecords.net</p>
+                            <p class="small mb-2"><strong>郵送先：</strong></p>
+                            <address class="ms-4 small text-muted">
+                                DPO - Protection des Données<br>
+                                76000 Rouen, France
+                            </address>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100 border-2">
+                        <div class="card-header">
+                            <h3 class="h6 mb-0">
+                                <i class="bi bi-calendar me-2"></i>
+                                最終更新
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="small text-muted mb-3">
+                                本ポリシーの最終更新日：
+                            </p>
+                            <p class="fw-bold">2025年8月29日</p>
+                            <p class="small text-muted">
+                                重要な変更がある場合は、メールでお知らせします。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Footer #}
+            <div class="card border-2">
+                <div class="card-body text-center py-5">
+                    <i class="bi bi-check-circle-fill text-success display-4 mb-3"></i>
+                    <h3 class="h5 fw-bold mb-3">あなたのデータ、あなたの権利</h3>
+                    <p class="text-muted mb-4">
+                        私たちは、皆さんのプライバシーを尊重し、個人データをご自身で完全に管理できるようにすることをお約束します。
+                    </p>
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        <span class="badge bg-secondary">GDPR準拠</span>
+                        <span class="badge bg-secondary">ヨーロッパでのホスティング</span>
+                        <span class="badge bg-secondary">SSL暗号化</span>
+                        <span class="badge bg-secondary">安全なアクセス</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

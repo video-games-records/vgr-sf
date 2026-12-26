@@ -1,0 +1,262 @@
+{% extends '@SharedKernel/base.html.twig' %}
+
+{% block title %}Política de Privacidade - VGR{% endblock %}
+
+{% block meta_description %}Como coletamos, usamos e protegemos seus dados pessoais{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    {# Header #}
+    <div class="text-center mb-5">
+        <div class="d-flex justify-content-center mb-3">
+            <div class="bg-primary bg-opacity-10 rounded-circle p-3">
+                <i class="bi bi-shield-fill h1 text-primary mb-0"></i>
+            </div>
+        </div>
+        <h1 class="display-4 fw-bold mb-3">Política de Privacidade</h1>
+        <p class="lead text-muted mx-auto" style="max-width: 600px;">
+            Como coletamos, usamos e protegemos seus dados pessoais
+        </p>
+    </div>
+
+    {# Important Notice #}
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-10">
+            <p class="small text-muted text-center">Esta página é uma tradução fornecida apenas para sua conveniência; somente a <a href="{{ path('static_privacy', {_locale: 'fr'}) }}" hreflang="fr">versão em francês</a> é válida para fins legais.</p>
+            <div class="alert alert-warning mb-5" role="alert">
+                <div class="d-flex align-items-start">
+                    <i class="bi bi-exclamation-triangle-fill fs-4 me-3 flex-shrink-0"></i>
+                    <div>
+                        <h5 class="alert-heading">Compromisso com a transparência</h5>
+                        <p class="mb-0">
+                            Esta política de privacidade explica em detalhes como tratamos seus dados pessoais
+                            em conformidade com o Regulamento Geral sobre a Proteção de Dados (RGPD).
+                            Temos o compromisso de proteger sua privacidade e de dar a você o controle sobre suas informações.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            {# Data Collection #}
+            <div class="card mb-4 border-2">
+                <div class="card-header bg-primary bg-opacity-10">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-database me-2 text-primary"></i>
+                        Coleta de dados
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="border rounded p-4 mb-4">
+                        <h4 class="h6 fw-bold mb-3">Dados pessoais coletados</h4>
+                        <p>Coletamos os seguintes dados durante seu cadastro e uso:</p>
+                        <ul>
+                            <li><strong>Dados de identificação:</strong> nome de usuário, endereço de e-mail</li>
+                            <li><strong>Dados de conexão:</strong> senha (com hash), endereço IP, tokens de sessão</li>
+                            <li><strong>Dados de uso:</strong> comentários, artigos visualizados, preferências de idioma</li>
+                            <li><strong>Dados técnicos:</strong> tipo de navegador, sistema operacional, resolução de tela</li>
+                        </ul>
+                    </div>
+                    <div class="border rounded p-4">
+                        <h4 class="h6 fw-bold mb-3">Finalidades da coleta</h4>
+                        <p>Seus dados são coletados para:</p>
+                        <ul>
+                            <li>Criar e gerenciar sua conta de usuário</li>
+                            <li>Permitir que você comente os artigos</li>
+                            <li>Personalizar sua experiência (idioma, preferências)</li>
+                            <li>Garantir a segurança da plataforma</li>
+                            <li>Melhorar nossos serviços por meio de estatísticas de uso</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            {# Data Usage #}
+            <div class="card mb-4 border-2">
+                <div class="card-header bg-success bg-opacity-10">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-eye me-2 text-success"></i>
+                        Uso dos dados
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="border rounded p-4 mb-4">
+                        <h4 class="h6 fw-bold mb-3">Tratamento dos dados</h4>
+                        <p>Usamos seus dados de forma transparente:</p>
+                        <ul>
+                            <li><strong>Autenticação:</strong> identificação segura por tokens JWT</li>
+                            <li><strong>Personalização:</strong> exibição no seu idioma preferido</li>
+                            <li><strong>Comunicação:</strong> notificações importantes sobre sua conta</li>
+                            <li><strong>Moderação:</strong> verificação do cumprimento das regras da comunidade</li>
+                        </ul>
+                    </div>
+                    <div class="border rounded p-4">
+                        <h4 class="h6 fw-bold mb-3">Compartilhamento de dados</h4>
+                        <p><strong>Nunca vendemos seus dados pessoais.</strong></p>
+                        <p>Seus dados podem ser compartilhados somente nos seguintes casos:</p>
+                        <ul>
+                            <li>Com seu consentimento explícito</li>
+                            <li>Para cumprir obrigações legais</li>
+                            <li>Para proteger nossos direitos e os dos outros usuários</li>
+                            <li>Em caso de fusão ou aquisição da empresa (com notificação prévia)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            {# Cookies and Tracking #}
+            <div class="card mb-4 border-2">
+                <div class="card-header bg-warning bg-opacity-10">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-cookie me-2 text-warning"></i>
+                        Cookies e rastreamento
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="border rounded p-4 mb-4">
+                        <h4 class="h6 fw-bold mb-3">Uso de cookies</h4>
+                        <p>Usamos o mínimo de cookies, para as funcionalidades essenciais.</p>
+                        <p>A maioria das preferências do usuário e dos dados do aplicativo é armazenada localmente no seu navegador (localStorage), e não em cookies, o que reduz o rastreamento e melhora a privacidade.<br>
+                        Nossa ferramenta de análise de audiência (Umami) não usa cookies e não coleta nenhum dado pessoal.</p>
+                    </div>
+                    <div class="border rounded p-4">
+                        <h4 class="h6 fw-bold mb-3">Serviços de terceiros</h4>
+                        <p>Usamos serviços de terceiros que podem coletar dados:</p>
+                        <ul>
+                            <li><strong>Umami:</strong> estatísticas de uso anonimizadas, sem cookies, em hospedagem própria</li>
+                            <li><strong>Hospedagem:</strong> servidores seguros na Europa (em conformidade com o RGPD)</li>
+                            <li><strong>CDN:</strong> flagcdn.com (bandeiras de países), static-cdn.jtvnw.net (conteúdo da Twitch), fonts.googleapis.com (Google Fonts)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            {# Your GDPR Rights #}
+            <div class="card mb-4 border-2">
+                <div class="card-header" style="background-color: rgba(128, 0, 128, 0.1);">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-shield-check me-2" style="color: purple;"></i>
+                        Seus direitos segundo o RGPD
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="border rounded p-4 mb-4">
+                        <h4 class="h6 fw-bold mb-3">Direitos garantidos</h4>
+                        <p>De acordo com o RGPD, você tem os seguintes direitos:</p>
+                        <ul>
+                            <li><strong>Direito de acesso:</strong> consultar todos os dados que temos sobre você</li>
+                            <li><strong>Direito de retificação:</strong> corrigir seus dados pessoais</li>
+                            <li><strong>Direito ao apagamento:</strong> excluir sua conta e seus dados</li>
+                            <li><strong>Direito à portabilidade:</strong> recuperar seus dados em um formato padrão</li>
+                            <li><strong>Direito de oposição:</strong> opor-se ao tratamento dos dados, exceto quando necessário ao funcionamento do serviço (manutenção das classificações, coerência do fórum) ou aos nossos interesses legítimos no fornecimento da plataforma de recordes de videogame.</li>
+                            <li><strong>Direito à limitação:</strong> limitar o uso dos seus dados, desde que preservada a integridade das classificações.</li>
+                        </ul>
+                    </div>
+                    <div class="border rounded p-4">
+                        <h4 class="h6 fw-bold mb-3">Exercer seus direitos</h4>
+                        <p>Para exercer seus direitos, há várias opções:</p>
+                        <ul>
+                            <li>Diretamente no seu perfil, para a modificação dos dados</li>
+                            <li>Entrando em contato conosco em: <strong>privacy@videogamesrecords.net</strong></li>
+                        </ul>
+                        <p>Comprometemo-nos a responder em um prazo máximo de <strong>30 dias</strong>.</p>
+                    </div>
+                </div>
+            </div>
+
+            {# Security and Retention #}
+            <div class="card mb-4 border-2">
+                <div class="card-header bg-danger bg-opacity-10">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-check-circle me-2 text-danger"></i>
+                        Segurança e conservação
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="border rounded p-4 mb-4">
+                        <h4 class="h6 fw-bold mb-3">Medidas de segurança</h4>
+                        <p>Seus dados são protegidos por:</p>
+                        <ul>
+                            <li><strong>Criptografia:</strong> HTTPS em todas as comunicações</li>
+                            <li><strong>Autenticação:</strong> tokens JWT seguros com expiração</li>
+                            <li><strong>Senhas:</strong> hash bcrypt, nunca armazenadas em texto puro</li>
+                            <li><strong>Servidores:</strong> hospedagem segura com backups criptografados</li>
+                            <li><strong>Acesso:</strong> estritamente limitado às pessoas autorizadas</li>
+                        </ul>
+                    </div>
+                    <div class="border rounded p-4">
+                        <h4 class="h6 fw-bold mb-3">Prazo de conservação</h4>
+                        <p>Conservamos seus dados pelos seguintes prazos:</p>
+                        <ul>
+                            <li><strong>Conta ativa:</strong> enquanto sua conta existir</li>
+                            <li><strong>Conta excluída:</strong> 30 dias (para permitir a recuperação)</li>
+                            <li><strong>Logs de segurança:</strong> 12 meses no máximo</li>
+                            <li><strong>Estatísticas anonimizadas:</strong> sem limite (não pessoais)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            {# Contact and Updates #}
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <div class="card h-100 border-2">
+                        <div class="card-header">
+                            <h3 class="h6 mb-0">
+                                <i class="bi bi-envelope me-2"></i>
+                                Contato do DPO
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="small text-muted mb-3">
+                                Para qualquer dúvida sobre seus dados pessoais:
+                            </p>
+                            <p class="small mb-2"><strong>E-mail:</strong> dpo@videogamesrecords.net</p>
+                            <p class="small mb-2"><strong>Correio:</strong></p>
+                            <address class="ms-4 small text-muted">
+                                DPO - Proteção de Dados<br>
+                                76000 Rouen, França
+                            </address>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100 border-2">
+                        <div class="card-header">
+                            <h3 class="h6 mb-0">
+                                <i class="bi bi-calendar me-2"></i>
+                                Última atualização
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="small text-muted mb-3">
+                                Esta política foi atualizada pela última vez em:
+                            </p>
+                            <p class="fw-bold">29 de agosto de 2025</p>
+                            <p class="small text-muted">
+                                Notificaremos você por e-mail em caso de alterações importantes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Footer #}
+            <div class="card border-2">
+                <div class="card-body text-center py-5">
+                    <i class="bi bi-check-circle-fill text-success display-4 mb-3"></i>
+                    <h3 class="h5 fw-bold mb-3">Seus dados, seus direitos</h3>
+                    <p class="text-muted mb-4">
+                        Temos o compromisso de respeitar sua privacidade e de dar a você controle total sobre seus dados pessoais.
+                    </p>
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        <span class="badge bg-secondary">Conforme o RGPD</span>
+                        <span class="badge bg-secondary">Hospedagem na Europa</span>
+                        <span class="badge bg-secondary">Criptografia SSL</span>
+                        <span class="badge bg-secondary">Acesso seguro</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

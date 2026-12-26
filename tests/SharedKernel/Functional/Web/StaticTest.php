@@ -8,11 +8,53 @@ use PHPUnit\Framework\Attributes\DataProvider;
 
 class StaticTest extends AbstractWebTestCase
 {
-    public function testFaq(): void
+    private const array LOCALES = ['en', 'fr', 'de', 'es', 'it', 'ja', 'pt_BR', 'zh_CN'];
+    private const array PAGES = ['about', 'contact', 'faq', 'privacy', 'rules', 'terms'];
+
+    #[DataProvider('localizedPages')]
+    public function testPageIsTranslated(string $locale, string $page): void
     {
-        $this->client->request('GET', '/en/faq');
+        $this->client->request('GET', sprintf('/%s/%s', $locale, $page));
 
         $this->assertResponseIsSuccessful();
+        // The controller silently falls back to English: make sure each locale has its own template
+        $this->assertFileExists(sprintf(
+            '%s/src/SharedKernel/Presentation/Resources/views/static/%s.%s.html.twig',
+            dirname(__DIR__, 4),
+            $page,
+            $locale
+        ));
+    }
+
+    /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function localizedPages(): iterable
+    {
+        foreach (self::LOCALES as $locale) {
+            foreach (self::PAGES as $page) {
+                yield "$locale $page" => [$locale, $page];
+            }
+        }
+    }
+
+    #[DataProvider('translatedLegalPages')]
+    public function testTranslatedLegalPageLinksToFrenchVersion(string $locale, string $page): void
+    {
+        $this->client->request('GET', sprintf('/%s/%s', $locale, $page));
+
+        $this->assertSelectorExists(sprintf('a[hreflang="fr"][href="/fr/%s"]', $page));
+    }
+
+    /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function translatedLegalPages(): iterable
+    {
+        foreach (array_diff(self::LOCALES, ['en', 'fr']) as $locale) {
+            yield "$locale privacy" => [$locale, 'privacy'];
+            yield "$locale terms" => [$locale, 'terms'];
+        }
     }
 
     #[DataProvider('faqLocales')]
@@ -32,43 +74,8 @@ class StaticTest extends AbstractWebTestCase
      */
     public static function faqLocales(): iterable
     {
-        yield 'english' => ['en'];
-        yield 'french' => ['fr'];
-        yield 'fallback to english' => ['de'];
-    }
-
-    public function testRules(): void
-    {
-        $this->client->request('GET', '/en/rules');
-
-        $this->assertResponseIsSuccessful();
-    }
-
-    public function testAbout(): void
-    {
-        $this->client->request('GET', '/en/about');
-
-        $this->assertResponseIsSuccessful();
-    }
-
-    public function testPrivacy(): void
-    {
-        $this->client->request('GET', '/en/privacy');
-
-        $this->assertResponseIsSuccessful();
-    }
-
-    public function testTerms(): void
-    {
-        $this->client->request('GET', '/en/terms');
-
-        $this->assertResponseIsSuccessful();
-    }
-
-    public function testContact(): void
-    {
-        $this->client->request('GET', '/en/contact');
-
-        $this->assertResponseIsSuccessful();
+        foreach (self::LOCALES as $locale) {
+            yield $locale => [$locale];
+        }
     }
 }

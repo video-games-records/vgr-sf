@@ -1,0 +1,262 @@
+{% extends '@SharedKernel/base.html.twig' %}
+
+{% block title %}隐私政策 - VGR{% endblock %}
+
+{% block meta_description %}我们如何收集、使用和保护您的个人数据{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    {# Header #}
+    <div class="text-center mb-5">
+        <div class="d-flex justify-content-center mb-3">
+            <div class="bg-primary bg-opacity-10 rounded-circle p-3">
+                <i class="bi bi-shield-fill h1 text-primary mb-0"></i>
+            </div>
+        </div>
+        <h1 class="display-4 fw-bold mb-3">隐私政策</h1>
+        <p class="lead text-muted mx-auto" style="max-width: 600px;">
+            我们如何收集、使用和保护您的个人数据
+        </p>
+    </div>
+
+    {# Important Notice #}
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-10">
+            <p class="small text-muted text-center">本页面为方便阅读而提供的译文，仅<a href="{{ path('static_privacy', {_locale: 'fr'}) }}" hreflang="fr">法语版本</a>具有效力。</p>
+            <div class="alert alert-warning mb-5" role="alert">
+                <div class="d-flex align-items-start">
+                    <i class="bi bi-exclamation-triangle-fill fs-4 me-3 flex-shrink-0"></i>
+                    <div>
+                        <h5 class="alert-heading">透明承诺</h5>
+                        <p class="mb-0">
+                            本隐私政策详细说明我们如何依据
+                            《通用数据保护条例》（GDPR）处理您的个人数据。
+                            我们致力于保护您的隐私，并让您掌控自己的信息。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            {# Data Collection #}
+            <div class="card mb-4 border-2">
+                <div class="card-header bg-primary bg-opacity-10">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-database me-2 text-primary"></i>
+                        数据收集
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="border rounded p-4 mb-4">
+                        <h4 class="h6 fw-bold mb-3">收集的个人数据</h4>
+                        <p>我们在您注册和使用期间收集以下数据：</p>
+                        <ul>
+                            <li><strong>身份数据：</strong>用户名、电子邮件地址</li>
+                            <li><strong>连接数据：</strong>密码（经哈希处理）、IP 地址、会话令牌</li>
+                            <li><strong>使用数据：</strong>评论、浏览过的文章、语言偏好</li>
+                            <li><strong>技术数据：</strong>浏览器类型、操作系统、屏幕分辨率</li>
+                        </ul>
+                    </div>
+                    <div class="border rounded p-4">
+                        <h4 class="h6 fw-bold mb-3">收集目的</h4>
+                        <p>我们收集您的数据是为了：</p>
+                        <ul>
+                            <li>创建和管理您的用户账户</li>
+                            <li>让您能够评论文章</li>
+                            <li>提供个性化体验（语言、偏好）</li>
+                            <li>确保平台安全</li>
+                            <li>通过使用统计改进我们的服务</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            {# Data Usage #}
+            <div class="card mb-4 border-2">
+                <div class="card-header bg-success bg-opacity-10">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-eye me-2 text-success"></i>
+                        数据使用
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="border rounded p-4 mb-4">
+                        <h4 class="h6 fw-bold mb-3">数据处理</h4>
+                        <p>我们以透明的方式使用您的数据：</p>
+                        <ul>
+                            <li><strong>身份验证：</strong>通过 JWT 令牌进行安全识别</li>
+                            <li><strong>个性化：</strong>以您的首选语言显示</li>
+                            <li><strong>通讯：</strong>有关您账户的重要通知</li>
+                            <li><strong>内容管理：</strong>核实社区规则的遵守情况</li>
+                        </ul>
+                    </div>
+                    <div class="border rounded p-4">
+                        <h4 class="h6 fw-bold mb-3">数据共享</h4>
+                        <p><strong>我们绝不出售您的个人数据。</strong></p>
+                        <p>仅在以下情况下，您的数据才可能被共享：</p>
+                        <ul>
+                            <li>经您明确同意</li>
+                            <li>为履行法律义务</li>
+                            <li>为保护我们和其他用户的权利</li>
+                            <li>发生公司合并或收购时（将事先通知）</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            {# Cookies and Tracking #}
+            <div class="card mb-4 border-2">
+                <div class="card-header bg-warning bg-opacity-10">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-cookie me-2 text-warning"></i>
+                        Cookie 与跟踪
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="border rounded p-4 mb-4">
+                        <h4 class="h6 fw-bold mb-3">Cookie 的使用</h4>
+                        <p>我们仅使用最低限度的 Cookie 来实现基本功能。</p>
+                        <p>大部分用户偏好和应用数据存储在您浏览器的本地存储（localStorage）中，而非 Cookie 中，从而减少跟踪并加强隐私保护。<br>
+                        我们的访问统计工具（Umami）不使用 Cookie，也不收集任何个人数据。</p>
+                    </div>
+                    <div class="border rounded p-4">
+                        <h4 class="h6 fw-bold mb-3">第三方服务</h4>
+                        <p>我们使用可能会收集数据的第三方服务：</p>
+                        <ul>
+                            <li><strong>Umami：</strong>自行托管、不使用 Cookie 的匿名使用统计</li>
+                            <li><strong>托管：</strong>位于欧洲的安全服务器（符合 GDPR）</li>
+                            <li><strong>CDN：</strong>flagcdn.com（国旗）、static-cdn.jtvnw.net（Twitch 内容）、fonts.googleapis.com（Google Fonts）</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            {# Your GDPR Rights #}
+            <div class="card mb-4 border-2">
+                <div class="card-header" style="background-color: rgba(128, 0, 128, 0.1);">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-shield-check me-2" style="color: purple;"></i>
+                        您的 GDPR 权利
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="border rounded p-4 mb-4">
+                        <h4 class="h6 fw-bold mb-3">受保障的权利</h4>
+                        <p>根据 GDPR，您享有以下权利：</p>
+                        <ul>
+                            <li><strong>访问权：</strong>查看我们持有的所有关于您的数据</li>
+                            <li><strong>更正权：</strong>更正您的个人数据</li>
+                            <li><strong>删除权：</strong>删除您的账户和数据</li>
+                            <li><strong>可携带权：</strong>以标准格式获取您的数据</li>
+                            <li><strong>反对权：</strong>反对对数据的处理，但为服务运行所必需（维护排行榜、保持论坛连贯性）或基于我们提供游戏记录平台的合法利益而进行的处理除外。</li>
+                            <li><strong>限制处理权：</strong>在不影响排行榜完整性的前提下，限制对您数据的使用。</li>
+                        </ul>
+                    </div>
+                    <div class="border rounded p-4">
+                        <h4 class="h6 fw-bold mb-3">行使您的权利</h4>
+                        <p>您可以通过以下方式行使权利：</p>
+                        <ul>
+                            <li>直接在您的个人资料中修改数据</li>
+                            <li>通过以下邮箱联系我们：<strong>privacy@videogamesrecords.net</strong></li>
+                        </ul>
+                        <p>我们承诺最迟在 <strong>30 天</strong>内答复。</p>
+                    </div>
+                </div>
+            </div>
+
+            {# Security and Retention #}
+            <div class="card mb-4 border-2">
+                <div class="card-header bg-danger bg-opacity-10">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-check-circle me-2 text-danger"></i>
+                        安全与保留
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="border rounded p-4 mb-4">
+                        <h4 class="h6 fw-bold mb-3">安全措施</h4>
+                        <p>您的数据受到以下措施的保护：</p>
+                        <ul>
+                            <li><strong>加密：</strong>所有通信均使用 HTTPS</li>
+                            <li><strong>身份验证：</strong>具有有效期的安全 JWT 令牌</li>
+                            <li><strong>密码：</strong>经 bcrypt 哈希处理，绝不以明文存储</li>
+                            <li><strong>服务器：</strong>安全托管，备份经过加密</li>
+                            <li><strong>访问：</strong>严格限于获授权人员</li>
+                        </ul>
+                    </div>
+                    <div class="border rounded p-4">
+                        <h4 class="h6 fw-bold mb-3">保留期限</h4>
+                        <p>我们按以下期限保留您的数据：</p>
+                        <ul>
+                            <li><strong>有效账户：</strong>账户存续期间</li>
+                            <li><strong>已删除的账户：</strong>30 天（以便恢复）</li>
+                            <li><strong>安全日志：</strong>最长 12 个月</li>
+                            <li><strong>匿名统计数据：</strong>无限期（非个人数据）</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            {# Contact and Updates #}
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <div class="card h-100 border-2">
+                        <div class="card-header">
+                            <h3 class="h6 mb-0">
+                                <i class="bi bi-envelope me-2"></i>
+                                联系数据保护官（DPO）
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="small text-muted mb-3">
+                                如对您的个人数据有任何疑问：
+                            </p>
+                            <p class="small mb-2"><strong>电子邮件：</strong>dpo@videogamesrecords.net</p>
+                            <p class="small mb-2"><strong>邮寄地址：</strong></p>
+                            <address class="ms-4 small text-muted">
+                                DPO - Protection des Données<br>
+                                76000 Rouen, France
+                            </address>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100 border-2">
+                        <div class="card-header">
+                            <h3 class="h6 mb-0">
+                                <i class="bi bi-calendar me-2"></i>
+                                最近更新
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="small text-muted mb-3">
+                                本政策最近更新于：
+                            </p>
+                            <p class="fw-bold">2025年8月29日</p>
+                            <p class="small text-muted">
+                                如有重大变更，我们将通过电子邮件通知您。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Footer #}
+            <div class="card border-2">
+                <div class="card-body text-center py-5">
+                    <i class="bi bi-check-circle-fill text-success display-4 mb-3"></i>
+                    <h3 class="h5 fw-bold mb-3">您的数据，您的权利</h3>
+                    <p class="text-muted mb-4">
+                        我们致力于尊重您的隐私，并让您完全掌控自己的个人数据。
+                    </p>
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        <span class="badge bg-secondary">符合 GDPR</span>
+                        <span class="badge bg-secondary">欧洲托管</span>
+                        <span class="badge bg-secondary">SSL 加密</span>
+                        <span class="badge bg-secondary">安全访问</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

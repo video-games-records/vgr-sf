@@ -1,0 +1,534 @@
+{% extends '@SharedKernel/base.html.twig' %}
+
+{% block title %}Perguntas frequentes - VGR{% endblock %}
+
+{% block meta_description %}Encontre respostas rápidas para as perguntas mais comuns sobre o Video Games Records{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    {# Header #}
+    <div class="text-center mb-5">
+        <div class="d-flex justify-content-center mb-3">
+            <div class="bg-primary bg-opacity-10 rounded-circle p-3">
+                <i class="bi bi-question-circle h1 text-primary mb-0"></i>
+            </div>
+        </div>
+        <h1 class="display-4 fw-bold mb-3">Perguntas frequentes</h1>
+        <p class="lead text-muted">
+            Encontre respostas rápidas para as perguntas mais comuns
+        </p>
+    </div>
+
+    {# FAQ Sections #}
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            {# About VGR #}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-info-circle me-2"></i>
+                        Sobre o VGR
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="aboutVGR">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#whatIsVGR">
+                                    O que é o VGR?
+                                </button>
+                            </h3>
+                            <div id="whatIsVGR" class="accordion-collapse collapse" data-bs-parent="#aboutVGR">
+                                <div class="accordion-body">
+                                    <p>O VGR (ou Video Games Records) é um site onde você pode publicar seus recordes de videogame, seja no computador, no console ou no smartphone.</p>
+                                    <p>Cada um publica seus próprios recordes. Uma classificação mostra quem é o melhor de acordo com o número de pontos/recordes obtidos conforme a posição e com o número de primeiros lugares (as medalhas de ouro).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Records and Scores #}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-trophy me-2"></i>
+                        Recordes e pontuações
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="recordsScores">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#submitScores">
+                                    Quero enviar minhas pontuações!
+                                </button>
+                            </h3>
+                            <div id="submitScores" class="accordion-collapse collapse" data-bs-parent="#recordsScores">
+                                <div class="accordion-body">
+                                    <p><strong>Como publicar um recorde?</strong></p>
+                                    <ol>
+                                        <li>Clique na aba principal "{{ 'player.profile.tabs.games'|trans({}, 'VgrCore') }}": o site exibe a lista de todos os jogos disponíveis.</li>
+                                        <li>Escolha o jogo no qual você vai publicar seus recordes. (Se o seu jogo não estiver na lista, leia "Como propor um novo jogo?").</li>
+                                        <li>Você também pode procurar seu jogo usando a busca do site.</li>
+                                        <li>Você chega à página de recordes do jogo. Clique em um grupo de recordes (ex.: Melhor tempo) e depois na fase em que deseja adicionar seu recorde.</li>
+                                        <li>Você verá uma página com vários apelidos e pontuações, tempos ou outros valores. Clique no botão "{{ 'game.show.submit_scores'|trans({}, 'VgrCore') }}" e digite seus recordes no formato correto (se for pedida uma pontuação, não digite 1:15.86).</li>
+                                        <li>Confirme seu recorde e pronto, você já está na classificação!</li>
+                                    </ol>
+                                    <p><strong>Para enviar vários recordes de uma vez:</strong> basta clicar no grupo de recordes e depois no botão "{{ 'game.show.submit_scores'|trans({}, 'VgrCore') }}". Digite suas pontuações da mesma forma que para um único recorde. Preencha apenas os campos em que você tem uma pontuação e deixe os outros em branco. Ao terminar, envie o formulário e suas pontuações entrarão na classificação.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#editScore">
+                                    Droga! Errei ao digitar minha pontuação!
+                                </button>
+                            </h3>
+                            <div id="editScore" class="accordion-collapse collapse" data-bs-parent="#recordsScores">
+                                <div class="accordion-body">
+                                    <p><strong>Como editar um recorde?</strong></p>
+                                    <p>Se você cometeu um erro ou melhorou seu recorde, pode editá-lo acessando o recorde (como para publicá-lo) e clicando no botão para editar ou provar o recorde.</p>
+                                    <p>Seu recorde será atualizado e classificado na hora!</p>
+                                    <p>Você também pode editar vários recordes ao mesmo tempo clicando em "{{ 'game.show.submit_scores'|trans({}, 'VgrCore') }}".</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#deleteScore">
+                                    Como excluir sua pontuação?
+                                </button>
+                            </h3>
+                            <div id="deleteScore" class="accordion-collapse collapse" data-bs-parent="#recordsScores">
+                                <div class="accordion-body">
+                                    <p>Você não pode excluir por conta própria uma pontuação publicada no VGR, apenas editá-la, e somente quando ela estiver com o status "quadrado cinza" (sem prova) ou "quadrado verde" (prova validada).</p>
+                                    <p><strong>Lembrete das regras:</strong> é proibido alterar suas pontuações para 0.</p>
+                                    <p>Você pode pedir a um administrador que exclua sua(s) pontuação(ões), mas isso deve ser algo muito excepcional e, claro, nunca durante uma solicitação de prova em andamento. Portanto, seja atento e responsável.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#recordDisappears">
+                                    Ué, eu não enviei uma pontuação há um mês?
+                                </button>
+                            </h3>
+                            <div id="recordDisappears" class="accordion-collapse collapse" data-bs-parent="#recordsScores">
+                                <div class="accordion-body">
+                                    <p><strong>Por que meu recorde desapareceu?</strong></p>
+                                    <p>Após uma solicitação de prova, se o membro não provar seu recorde dentro do prazo de duas semanas, a pontuação será considerada inválida e será desativada.</p>
+                                    <p>Isso não impede você de publicar outra pontuação, mas ela deverá obrigatoriamente vir acompanhada de uma prova.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#proposeGame">
+                                    Há muitos jogos, mas não o meu!
+                                </button>
+                            </h3>
+                            <div id="proposeGame" class="accordion-collapse collapse" data-bs-parent="#recordsScores">
+                                <div class="accordion-body">
+                                    <p><strong>Como propor um novo jogo?</strong></p>
+                                    <ol>
+                                        <li>Primeiro, verifique se o jogo que você quer pedir já não está no site: isso evita perda de tempo para todos.</li>
+                                        <li>Se ele não estiver no site, vá ao fórum, no tópico de sugestões do grupo de recordes, e leia as regras para saber como formatar a apresentação do novo jogo (fique à vontade para ver as apresentações de outros membros como exemplo).</li>
+                                        <li>Depois do seu pedido, os responsáveis por adicionar jogos, designers, tradutores e editores trabalham para incluir o novo jogo no site.</li>
+                                    </ol>
+                                    <p>Os jogos são adicionados no ritmo de um por dia, às vezes mais, dependendo do número de jogos na fila de espera.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Proof System #}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-shield-check me-2"></i>
+                        Sistema de provas
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="proofSystem">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#askProof">
+                                    Hum, acho que a pontuação do primeiro colocado não é verdadeira!
+                                </button>
+                            </h3>
+                            <div id="askProof" class="accordion-collapse collapse" data-bs-parent="#proofSystem">
+                                <div class="accordion-body">
+                                    <p><strong>Como solicitar uma prova?</strong></p>
+                                    <p>Para solicitar a prova de um recorde, vá à mesma página em que você edita ou publica um recorde e clique no quadradinho cinza à direita do recorde suspeito. Depois, justifique sua solicitação de prova e envie!</p>
+                                    <p><strong>Para evitar spam, você só pode solicitar 5 provas por dia.</strong></p>
+                                    <p>O quadradinho pode assumir as seguintes cores:</p>
+                                    <ul>
+                                        <li><strong>Cinza:</strong> nenhuma prova nem solicitação foi enviada.</li>
+                                        <li><strong>Azul:</strong> uma prova enviada voluntariamente está sendo analisada por um administrador.</li>
+                                        <li><strong>Laranja:</strong> uma solicitação de prova está sendo analisada por um administrador.</li>
+                                        <li><strong>Amarelo:</strong> uma prova enviada após uma solicitação está sendo analisada por um administrador.</li>
+                                        <li><strong>Vermelho:</strong> uma solicitação de prova foi validada por um administrador e enviada ao membro, que tem 14 dias para provar seu recorde.</li>
+                                        <li><strong>Verde:</strong> o recorde está provado; você pode clicar no ícone à direita do quadradinho verde para ver a prova.</li>
+                                        <li><strong>Preto:</strong> o prazo de 14 dias para responder à solicitação de prova terminou: o recorde está desativado.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#reactivateRecord">
+                                    Meu recorde foi desativado!
+                                </button>
+                            </h3>
+                            <div id="reactivateRecord" class="accordion-collapse collapse" data-bs-parent="#proofSystem">
+                                <div class="accordion-body">
+                                    <p><strong>Como reativar um recorde?</strong></p>
+                                    <p>Reativar um recorde é fácil: basta enviar uma prova válida.</p>
+                                    <p>Leia o próximo parágrafo se você não sabe como provar um recorde.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#proveRecord">
+                                    Ninguém vai acreditar em mim, preciso provar este recorde!
+                                </button>
+                            </h3>
+                            <div id="proveRecord" class="accordion-collapse collapse" data-bs-parent="#proofSystem">
+                                <div class="accordion-body">
+                                    <p><strong>Como provar meu recorde?</strong></p>
+                                    <p>Nas páginas em que você já publicou um recorde, há um botão para editar ou provar o recorde, semelhante ao de publicação; você também pode clicar no "+" verde.</p>
+                                    <p>Você chegará a uma página onde pode escolher entre uma prova em foto (tipo *.jpg - máx. 250 KB) ou em vídeo (os vídeos agora usam um link do YouTube).</p>
+                                    <p><strong>Para salvar a foto em *.jpg:</strong> é simples: abra a imagem, clique em Arquivo → Salvar como e selecione o formato *.jpg.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#proveRecordDetailed">
+                                    Como faço para provar meu recorde?
+                                </button>
+                            </h3>
+                            <div id="proveRecordDetailed" class="accordion-collapse collapse" data-bs-parent="#proofSystem">
+                                <div class="accordion-body">
+                                    <p><strong>Dois métodos para provar seu recorde:</strong></p>
+                                    <p><strong>Método 1:</strong> vá até "{{ 'player.profile.tabs.proofs'|trans({}, 'VgrCore') }}", clicando no logo do perfil no canto superior direito e depois na câmera. Selecione seu jogo e clique no nome sublinhado dele. Abra o grupo correto e encontre sua pontuação. Clique no botão de envio de arquivo e escolha o seu arquivo. Se quiser provar com um vídeo, use o segundo método.</p>
+                                    <p><strong>Método 2:</strong> vá até a pontuação existente (no jogo, grupo e recorde corretos). A pontuação sublinhada (sublinhado significa que é um link) leva diretamente à "janela de prova". O nome sublinhado do recorde leva à classificação dessa pontuação; nela, clique na pontuação sublinhada para chegar à janela de prova. O quadrado cinza não tem link, mas o quadrado verde leva à prova aceita.</p>
+                                    <p>Na janela de prova, você pode provar com uma imagem (carregue seu arquivo) ou com um vídeo (copie o link do YouTube). As provas em vídeo dependem diretamente do YouTube, então, para usar seus próprios vídeos, você também precisa ter uma conta lá.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#respondProofRequest">
+                                    Como responder a uma solicitação de prova?
+                                </button>
+                            </h3>
+                            <div id="respondProofRequest" class="accordion-collapse collapse" data-bs-parent="#proofSystem">
+                                <div class="accordion-body">
+                                    <p>Se você tem uma ou mais pontuações com o status "quadrado laranja" (prova solicitada), aguarde até que um administrador de provas analise a solicitação e a valide (status "quadrado vermelho") ou a recuse (volta ao "quadrado cinza").</p>
+                                    <p>Você não pode modificar sua pontuação enquanto houver uma solicitação de prova (nem pedir sua exclusão).</p>
+                                    <p>Depois que a solicitação for analisada (quadrado vermelho ou cinza), você pode enviar sua prova (veja "Como provar meu recorde?").</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Points and Badges #}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-award me-2"></i>
+                        Pontos e emblemas
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="pointsBadges">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pointSystem">
+                                    Explicações sobre o sistema de pontos
+                                </button>
+                            </h3>
+                            <div id="pointSystem" class="accordion-collapse collapse" data-bs-parent="#pointsBadges">
+                                <div class="accordion-body">
+                                    <p>No VGR, existem vários tipos de pontos:</p>
+                                    <p><strong>Pontos de recorde:</strong> são os pontos que você ganha ao ter um recorde em um jogo. O algoritmo funciona assim: o 1º ganha 100 * o número de participantes do recorde, o 2º ganha 80% dos pontos do 1º, o 3º 80% dos pontos do 2º, o 4º 81% dos pontos do 3º, e assim por diante, aumentando a porcentagem a cada duas posições.</p>
+                                    <p><strong>Pontos de jogo:</strong> você ganha pontos em cada jogo em que enviar pontuações. Quanto mais participantes no jogo, mais pontos você ganha. O máximo de pontos pode ser alcançado a partir de 25 participantes.</p>
+                                    <p><strong>Pontos de emblema:</strong> você ganha pontos com os emblemas conquistados no site. <em>(Os emblemas master rendem pontos de acordo com o número de jogadores do jogo)</em></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#badges">
+                                    O que são os emblemas?
+                                </button>
+                            </h3>
+                            <div id="badges" class="accordion-collapse collapse" data-bs-parent="#pointsBadges">
+                                <div class="accordion-body">
+                                    <p>Existem 10 tipos de emblemas:</p>
+                                    <p><strong>Emblemas especiais:</strong> concedidos pelo webmaster ou por um administrador que considere que você realmente ajudou o site e continuará ajudando. Entre eles está o emblema de membro, obtido na sua primeira conexão ao site.</p>
+                                    <p><strong>Emblemas master:</strong> concedidos automaticamente quando você é o primeiro na classificação geral de um jogo. Podem ser perdidos assim que você cai para o segundo lugar na classificação geral.</p>
+                                    <p><strong>Emblemas de série:</strong> concedidos automaticamente quando você é o primeiro na classificação de uma série; semelhantes aos emblemas master, mas para séries.</p>
+                                    <p><strong>Emblemas de plataforma:</strong> concedidos automaticamente quando você é o primeiro na classificação de uma plataforma; semelhantes aos emblemas master, mas para plataformas.</p>
+                                    <p><strong>Emblemas de recordes:</strong> concedidos quando você publica 20, 50, 100, 250, 500, 750, 1000, 1500, 2500, 5000, 7500 ou 10000 recordes no site.</p>
+                                    <p><strong>Emblemas de jogos completos:</strong> concedidos quando você completa 1, 5, 10, 25, 50, 75, 100, 125, 150, 175 ou 200 jogos. Um jogo está completo quando você publicou uma pontuação em todos os seus recordes, sem contar os DLCs.</p>
+                                    <p><strong>Emblemas de provas:</strong> concedidos quando você envia 20, 50, 100, 250, 500, 750, 1000, 1500, 2500, 5000, 7500 ou 10000 provas no site.</p>
+                                    <p><strong>Emblemas de fórum:</strong> concedidos quando você publica 20, 50, 100, 250, 500, 750, 1000, 1500, 2500, 5000, 7500 ou 10000 mensagens no site.</p>
+                                    <p><strong>Emblemas de doação:</strong> concedidos quando você faz doações ao site.</p>
+                                    <p><strong>Emblemas de conexão:</strong> concedidos pelas conexões ao site, contando apenas uma por dia (5, 10, 25, 50, 75, 100, 150, 200, 350, 500, 750, 1000).</p>
+                                    <p>Você pode ver seus emblemas clicando no link do seu perfil na sua área pessoal, no canto superior direito do site.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#medals">
+                                    O que significa uma medalha de ouro? E uma medalha de platina?
+                                </button>
+                            </h3>
+                            <div id="medals" class="accordion-collapse collapse" data-bs-parent="#pointsBadges">
+                                <div class="accordion-body">
+                                    <p>Uma <strong>medalha de ouro</strong> é concedida quando você é o 1º em uma pontuação, sozinho ou empatado.</p>
+                                    <p>Uma <strong>medalha de platina</strong> é concedida quando você é o 1º em uma pontuação, à frente de pelo menos um outro membro e, portanto, sem empate. Assim, as medalhas de platina podem ser consideradas "recordes".</p>
+                                    <p>No seu perfil, cada medalha de platina também é contada (somada) como medalha de ouro.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Teams #}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-people me-2"></i>
+                        Times
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="teams">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#joinTeam">
+                                    Como entrar no time que você quiser?
+                                </button>
+                            </h3>
+                            <div id="joinTeam" class="accordion-collapse collapse" data-bs-parent="#teams">
+                                <div class="accordion-body">
+                                    <ol>
+                                        <li>Conecte-se à sua conta. Você não pode já fazer parte de um time.</li>
+                                        <li>Escolha um time aberto na <a href="{{ path('vgr_team_index', {status: 'OPENED'}) }}">lista de times abertos</a>.</li>
+                                        <li>No perfil do time, clique em "{{ 'team.profile.join_button'|trans({}, 'VgrTeam') }}".</li>
+                                        <li>Aguarde o líder aceitar ou recusar seu pedido. Você pode acompanhá-lo ou cancelá-lo em <a href="{{ path('vgr_team_manage') }}">{{ 'team.manage.member.title'|trans({}, 'VgrTeam') }}</a>.</li>
+                                    </ol>
+                                    <p>Você pode enviar pedidos a vários times: assim que um for aceito, os outros são cancelados.</p>
+                                    <p class="mb-0"><strong>Não vê o botão?</strong> Ou você não está conectado, ou o time está fechado, ou você já tem um time, ou seu pedido já está pendente.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#recruitPlayer">
+                                    Sou líder de um time: como recrutar um jogador?
+                                </button>
+                            </h3>
+                            <div id="recruitPlayer" class="accordion-collapse collapse" data-bs-parent="#teams">
+                                <div class="accordion-body">
+                                    <p>Um líder não pode convidar um jogador: é o jogador que precisa enviar o pedido.</p>
+                                    <ol>
+                                        <li>Vá para <a href="{{ path('vgr_team_manage') }}">{{ 'team.manage.member.title'|trans({}, 'VgrTeam') }}</a>.</li>
+                                        <li>Defina o status do time como "{{ 'team.profile.header.status_open'|trans({}, 'VgrTeam') }}" e salve. Um time novo fica fechado por padrão.</li>
+                                        <li>Aceite ou recuse os pedidos recebidos na seção "{{ 'team.manage.requests.title'|trans({}, 'VgrTeam') }}".</li>
+                                    </ol>
+                                    <p class="mb-0">Consulte esta página regularmente: você não é notificado sobre novos pedidos.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#teamBadges">
+                                    Como ordenar os emblemas do time?
+                                </button>
+                            </h3>
+                            <div id="teamBadges" class="accordion-collapse collapse" data-bs-parent="#teams">
+                                <div class="accordion-body">
+                                    <p>Somente o líder pode ordenar os emblemas master do time.</p>
+                                    <ol>
+                                        <li>Vá ao perfil do seu time, aba "{{ 'player.profile.tabs.badges'|trans({}, 'VgrCore') }}".</li>
+                                        <li>Clique em "{{ 'player.profile.badges.manage_link'|trans({}, 'VgrCore') }}".</li>
+                                        <li>Arraste e solte os emblemas na ordem desejada.</li>
+                                        <li>Clique em "{{ 'player.badges.manage.save'|trans({}, 'VgrCore') }}": uma mensagem verde confirma que a ordem foi salva.</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Forum and Community #}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-chat-dots me-2"></i>
+                        Fórum e comunidade
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="forumCommunity">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#forumRules">
+                                    Regras do fórum
+                                </button>
+                            </h3>
+                            <div id="forumRules" class="accordion-collapse collapse" data-bs-parent="#forumCommunity">
+                                <div class="accordion-body">
+                                    <p>Como em qualquer fórum, você deve:</p>
+                                    <ul>
+                                        <li>Ler as regras de cada categoria, quando houver.</li>
+                                        <li>Explicar claramente o que deseja. Escreva normalmente, sem abreviações de "internetês".</li>
+                                        <li>Evitar posts duplos, triplos ou mais no fórum.</li>
+                                        <li>Editar seu post em vez de escrever um novo.</li>
+                                        <li>Respeitar os outros e não escrever insultos nem palavras chocantes.</li>
+                                    </ul>
+                                    <p><strong>OBSERVAÇÃO:</strong> a associação Video Games Records se isenta de qualquer responsabilidade por mensagens, imagens ou vídeos publicados no fórum que tenham caráter pornográfico, pedófilo, zoófilo, racista ou que possam ofender a sensibilidade das pessoas. Caso esse tipo de conteúdo seja publicado, os moderadores deverão remover a mensagem e aplicar uma punição severa ao autor do post.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#communityGuidelines">
+                                    Fique tranquilo e cuidado com o linguajar!
+                                </button>
+                            </h3>
+                            <div id="communityGuidelines" class="accordion-collapse collapse" data-bs-parent="#forumCommunity">
+                                <div class="accordion-body">
+                                    <p><strong>Obs.:</strong> a associação Video Games Records se isenta de qualquer responsabilidade por mensagens, imagens ou vídeos de caráter pornográfico, pedófilo, zoófilo ou que possam ofender a sensibilidade das pessoas, publicados no fórum ou em qualquer outra parte do site VGR.</p>
+                                    <p>Caso mensagens, imagens ou vídeos desse tipo sejam publicados, os moderadores aplicarão uma punição severa ao autor do post.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Account Management #}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-person-gear me-2"></i>
+                        Gerenciamento da conta
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="accountManagement">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#changeNickname">
+                                    Meu apelido não combina mais comigo
+                                </button>
+                            </h3>
+                            <div id="changeNickname" class="accordion-collapse collapse" data-bs-parent="#accountManagement">
+                                <div class="accordion-body">
+                                    <p><strong>É possível mudar meu apelido?</strong></p>
+                                    <p>Sim, é possível mudar de apelido, mas somente por um bom motivo. Essa mudança exige o recálculo de uma grande quantidade de dados do site.</p>
+                                    <p>Por isso, para mudar de apelido, você deve entrar em contato com um webmaster por mensagem privada e explicar os motivos da mudança.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Anti-Cheating and Rules #}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-shield-exclamation me-2"></i>
+                        Antitrapaça e regras
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="antiCheating">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#emulationBan">
+                                    Por que a emulação continua proibida no VGR?
+                                </button>
+                            </h3>
+                            <div id="emulationBan" class="accordion-collapse collapse" data-bs-parent="#antiCheating">
+                                <div class="accordion-body">
+                                    <p>Salvo as exceções autorizadas (Virtual Console do Wii, Nintendo eShop WiiU/3DS, sistemas retrocompatíveis, sistemas mini/classic), a emulação continua proibida no VGR, porque a diversidade de emuladores existentes torna a gestão e o controle muito difíceis.</p>
+                                    <p>Com um emulador não oficial, é possível configurar filtros gráficos, fases personalizadas, códigos de trapaça, salvamentos rápidos e outros recursos que alteram profundamente a experiência de jogo e a jogabilidade.</p>
+                                    <p>O objetivo do VGR sempre foi oferecer recordes legítimos, comparáveis nas mesmas condições, nos diversos jogos e consoles disponíveis comercialmente.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cheatingAccusation">
+                                    Por que estou sendo acusado de trapaça?
+                                </button>
+                            </h3>
+                            <div id="cheatingAccusation" class="accordion-collapse collapse" data-bs-parent="#antiCheating">
+                                <div class="accordion-body">
+                                    <p>Se houver pelo menos um recorde para o qual exista dúvida ou suspeita de que você não respeitou as regras específicas do jogo (na página principal do jogo) ou as regras do VGR, um tópico de possível trapaça será aberto.</p>
+                                    <p>O tópico de trapaça leva um "?", o que significa que serve para apresentar e discutir possíveis trapaceiros. Uma mensagem privada pode ser enviada aos membros acusados.</p>
+                                    <p>Os membros acusados devem responder em até 15 dias, com os argumentos mais detalhados possíveis, e responder a eventuais perguntas dos acusadores, sempre com respeito.</p>
+                                    <p>Se necessário, não hesite em pedir aos acusadores que esclareçam suas observações, para evitar mal-entendidos ou comentários precipitados ou parciais.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Contact Section #}
+            <div class="card">
+                <div class="card-body">
+                    <div class="text-center">
+                        <h3 class="h5 mb-2">Não encontrou sua resposta?</h3>
+                        <p class="text-muted mb-4">
+                            Nossa equipe de suporte está aqui para ajudar você
+                        </p>
+                        <div class="d-flex flex-column flex-sm-row align-items-center justify-content-center gap-3">
+                            <a href="mailto:support@videogamesrecords.net" class="text-decoration-none fw-medium">
+                                <i class="bi bi-envelope me-1"></i> support@videogamesrecords.net
+                            </a>
+                            <span class="d-none d-sm-inline text-muted">•</span>
+                            <a href="#" class="text-decoration-none fw-medium">
+                                <i class="bi bi-chat-dots me-1"></i> Fale conosco
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

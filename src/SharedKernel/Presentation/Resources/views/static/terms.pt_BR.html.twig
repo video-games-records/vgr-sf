@@ -1,0 +1,307 @@
+{% extends '@SharedKernel/base.html.twig' %}
+
+{% block title %}Termos de Uso - VGR{% endblock %}
+
+{% block meta_description %}As regras que regem o uso da nossa plataforma{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    {# Header #}
+    <div class="text-center mb-5">
+        <div class="d-flex justify-content-center mb-3">
+            <div class="bg-primary bg-opacity-10 rounded-circle p-3">
+                <i class="bi bi-file-text-fill h1 text-primary mb-0"></i>
+            </div>
+        </div>
+        <h1 class="display-4 fw-bold mb-3">Termos de Uso</h1>
+        <p class="lead text-muted">
+            As regras que regem o uso da nossa plataforma
+        </p>
+    </div>
+
+    {# Important Notice #}
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <p class="small text-muted text-center">Esta página é uma tradução fornecida apenas para sua conveniência; somente a <a href="{{ path('static_terms', {_locale: 'fr'}) }}" hreflang="fr">versão em francês</a> é válida para fins legais.</p>
+            <div class="alert alert-warning mb-5" role="alert">
+                <div class="d-flex align-items-start">
+                    <i class="bi bi-exclamation-triangle-fill fs-4 me-3 flex-shrink-0"></i>
+                    <div>
+                        <h5 class="alert-heading">Contrato juridicamente vinculativo</h5>
+                        <p class="mb-0">
+                            Estes Termos de Uso constituem um contrato legal entre você e nossa plataforma.
+                            Ao usar nossos serviços, você concorda em estar vinculado a estes termos.
+                            Leia-os com atenção antes de continuar.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            {# Acceptance of Terms #}
+            <div class="card mb-4">
+                <div class="card-header bg-primary bg-opacity-10">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-file-text me-2"></i>
+                        Aceitação dos termos
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="border rounded p-4 mb-4">
+                        <h4 class="h6 fw-bold mb-3">Acordo contratual</h4>
+                        <p>Ao criar uma conta ou usar nossa plataforma, você concorda em estar vinculado a estes Termos de Uso.</p>
+                        <p><strong>Se você não aceita estes termos, não deve usar nossos serviços.</strong></p>
+                        <ul>
+                            <li>Estes Termos de Uso constituem um contrato juridicamente vinculativo entre você e nós</li>
+                            <li>O uso contínuo do serviço constitui aceitação de qualquer modificação</li>
+                            <li>Reservamo-nos o direito de modificar estes termos a qualquer momento</li>
+                            <li>As alterações importantes serão notificadas a você por e-mail</li>
+                        </ul>
+                    </div>
+                    <div class="border rounded p-4">
+                        <h4 class="h6 fw-bold mb-3">Requisitos de elegibilidade</h4>
+                        <p>Para usar nosso serviço, você deve:</p>
+                        <ul>
+                            <li>Ter pelo menos <strong>13 anos</strong> (ou a idade legal no seu país)</li>
+                            <li>Fornecer informações exatas e completas durante o cadastro</li>
+                            <li>Manter a segurança da sua conta e da sua senha</li>
+                            <li>Aceitar a responsabilidade por toda atividade realizada na sua conta</li>
+                            <li>Não ter sido banido anteriormente da nossa plataforma</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            {# Service Description #}
+            <div class="card mb-4">
+                <div class="card-header bg-success bg-opacity-10">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-people me-2 text-success"></i>
+                        Descrição dos serviços
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="border rounded p-4 mb-4">
+                        <h4 class="h6 fw-bold mb-3">Serviços oferecidos</h4>
+                        <p>Nossa plataforma oferece a você:</p>
+                        <ul>
+                            <li><strong>Gestão de recordes de videogame:</strong> envio e acompanhamento de recordes de jogos</li>
+                            <li><strong>Sistema de verificação de provas:</strong> upload e validação das provas de recordes</li>
+                            <li><strong>Consulta de artigos:</strong> acesso gratuito ao conteúdo publicado</li>
+                            <li><strong>Sistema de comentários:</strong> participação nas discussões</li>
+                            <li><strong>Perfil de usuário:</strong> gestão das suas informações pessoais</li>
+                            <li><strong>Notificações:</strong> alertas sobre a atividade da sua conta</li>
+                            <li><strong>Interface multilíngue:</strong> uso em vários idiomas</li>
+                        </ul>
+                        <p>Esforçamo-nos para manter o serviço disponível 24 horas por dia, 7 dias por semana, mas não garantimos uma disponibilidade ininterrupta.</p>
+                    </div>
+                    <div class="border rounded p-4">
+                        <h4 class="h6 fw-bold mb-3">Evolução do serviço</h4>
+                        <p>Reservamo-nos o direito de:</p>
+                        <ul>
+                            <li>Modificar, suspender ou interromper todo ou parte do serviço</li>
+                            <li>Adicionar ou remover funcionalidades</li>
+                            <li>Realizar manutenções programadas ou de emergência</li>
+                            <li>Atualizar a interface do usuário</li>
+                        </ul>
+                        <p>As alterações importantes serão comunicadas com antecedência razoável.</p>
+                    </div>
+                </div>
+            </div>
+
+            {# User Obligations #}
+            <div class="card mb-4">
+                <div class="card-header" style="background-color: rgba(128, 0, 128, 0.1);">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-shield-check me-2" style="color: purple;"></i>
+                        Obrigações dos usuários
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="border rounded p-4 mb-4">
+                        <h4 class="h6 fw-bold mb-3">Condutas proibidas</h4>
+                        <p>É estritamente proibido:</p>
+                        <ul>
+                            <li><strong>Publicar conteúdo ilegal:</strong> difamação, assédio, discurso de ódio</li>
+                            <li><strong>Violar a propriedade intelectual:</strong> plágio, contrafação</li>
+                            <li><strong>Comprometer a segurança:</strong> hacking, phishing, malware</li>
+                            <li><strong>Fazer spam:</strong> mensagens repetitivas, publicidade não solicitada</li>
+                            <li><strong>Usurpar identidade:</strong> fazer-se passar por outra pessoa</li>
+                            <li><strong>Contornar as restrições:</strong> criar várias contas após um banimento</li>
+                        </ul>
+                    </div>
+                    <div class="border rounded p-4">
+                        <h4 class="h6 fw-bold mb-3">Responsabilidade pelo conteúdo</h4>
+                        <p>Você é inteiramente responsável pelo conteúdo que publica:</p>
+                        <ul>
+                            <li>Seus comentários devem respeitar as regras da nossa comunidade</li>
+                            <li>Você garante que detém os direitos sobre o conteúdo publicado</li>
+                            <li>Você aceita que seu conteúdo seja moderado</li>
+                            <li>Você renuncia a qualquer reclamação contra nós referente à moderação</li>
+                        </ul>
+                        <p><strong>Reservamo-nos o direito de remover qualquer conteúdo inadequado sem aviso prévio.</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            {# Intellectual Property #}
+            <div class="card mb-4">
+                <div class="card-header bg-warning bg-opacity-10">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-scale me-2 text-warning"></i>
+                        Propriedade intelectual
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="border rounded p-4 mb-4">
+                        <h4 class="h6 fw-bold mb-3">Nosso conteúdo</h4>
+                        <p>O conteúdo da plataforma nos pertence ou é usado sob licença:</p>
+                        <ul>
+                            <li><strong>Artigos:</strong> textos, imagens e vídeos publicados por nossas equipes</li>
+                            <li><strong>Interface:</strong> design, código, arquitetura técnica</li>
+                            <li><strong>Marcas:</strong> logo, nome, elementos de identidade visual</li>
+                            <li><strong>Funcionalidades:</strong> algoritmos, processos técnicos</li>
+                        </ul>
+                        <p>Qualquer reprodução sem autorização é proibida e constitui contrafação.</p>
+                    </div>
+                    <div class="border rounded p-4">
+                        <h4 class="h6 fw-bold mb-3">Conteúdo do usuário</h4>
+                        <p>Quanto ao conteúdo que você publica:</p>
+                        <ul>
+                            <li>Você mantém a propriedade do seu conteúdo</li>
+                            <li>Você nos concede uma licença para exibi-lo e tratá-lo</li>
+                            <li>Esta licença é mundial, não exclusiva e gratuita</li>
+                            <li>Ela inclui o direito de moderar e excluir o conteúdo</li>
+                            <li>A licença expira se você excluir seu conteúdo</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            {# Liability and Warranties #}
+            <div class="card mb-4">
+                <div class="card-header bg-danger bg-opacity-10">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-exclamation-triangle me-2 text-danger"></i>
+                        Responsabilidade e garantias
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="border rounded p-4 mb-4">
+                        <h4 class="h6 fw-bold mb-3">Disponibilidade do serviço</h4>
+                        <p>Quanto à disponibilidade dos nossos serviços:</p>
+                        <ul>
+                            <li>Esforçamo-nos para manter o serviço acessível</li>
+                            <li>Não é oferecida nenhuma garantia de disponibilidade de 100%</li>
+                            <li>Podem ocorrer interrupções para manutenção</li>
+                            <li>Não somos responsáveis por falhas técnicas</li>
+                            <li>Os casos de força maior nos isentam de qualquer responsabilidade</li>
+                        </ul>
+                    </div>
+                    <div class="border rounded p-4">
+                        <h4 class="h6 fw-bold mb-3">Limitação de responsabilidade</h4>
+                        <p>Nossa responsabilidade é limitada nos seguintes casos:</p>
+                        <ul>
+                            <li><strong>Conteúdo do usuário:</strong> não somos responsáveis pelos comentários</li>
+                            <li><strong>Links externos:</strong> nenhuma responsabilidade por sites de terceiros</li>
+                            <li><strong>Perda de dados:</strong> faça backup das suas informações importantes</li>
+                            <li><strong>Danos indiretos:</strong> nenhuma responsabilidade por prejuízos indiretos</li>
+                        </ul>
+                        <p>Em caso de dano comprovado, nossa responsabilidade é limitada ao valor das taxas pagas (serviço gratuito = 0 €).</p>
+                    </div>
+                </div>
+            </div>
+
+            {# Termination and Sanctions #}
+            <div class="card mb-4">
+                <div class="card-header bg-secondary bg-opacity-10">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-ban me-2 text-secondary"></i>
+                        Rescisão e sanções
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="border rounded p-4 mb-4">
+                        <h4 class="h6 fw-bold mb-3">Encerramento da conta</h4>
+                        <p>Sua conta pode ser encerrada nos seguintes casos:</p>
+                        <ul>
+                            <li><strong>A seu pedido:</strong> exclusão voluntária da sua conta</li>
+                            <li><strong>Violação dos Termos de Uso:</strong> descumprimento das regras</li>
+                            <li><strong>Comportamento abusivo:</strong> assédio, spam persistente</li>
+                            <li><strong>Nenhuma atividade:</strong> exclusão 1 ano após a criação se não houver nenhuma conexão</li>
+                            <li><strong>Encerramento do serviço:</strong> desativação da plataforma</li>
+                        </ul>
+                    </div>
+                    <div class="border rounded p-4">
+                        <h4 class="h6 fw-bold mb-3">Consequências do encerramento</h4>
+                        <p>Em caso de encerramento da sua conta:</p>
+                        <ul>
+                            <li>Você perde o acesso ao seu perfil e aos seus dados</li>
+                            <li>Seus comentários podem ser mantidos (anonimizados)</li>
+                            <li>Os dados pessoais são excluídos de acordo com nossa política</li>
+                            <li>Você não pode criar uma nova conta sem autorização</li>
+                            <li>As obrigações legais subsistem após o encerramento</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            {# Legal Information #}
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h3 class="h6 mb-0">
+                                <i class="bi bi-envelope me-2"></i>
+                                Contato jurídico
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="small text-muted mb-3">
+                                Para qualquer dúvida sobre estes Termos de Uso:
+                            </p>
+                            <p class="small mb-2"><strong>E-mail:</strong> legal@videogamesrecords.net</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h3 class="h6 mb-0">
+                                <i class="bi bi-scale me-2"></i>
+                                Lei aplicável
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="small">
+                                <p class="mb-2"><strong>Legislação aplicável:</strong> direito francês</p>
+                                <p class="mb-2"><strong>Jurisdição:</strong> tribunais de Paris</p>
+                                <p class="mb-0"><strong>Idioma:</strong> a versão em francês prevalece</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Footer #}
+            <div class="card">
+                <div class="card-body text-center py-5">
+                    <i class="bi bi-check-circle-fill text-success display-4 mb-3"></i>
+                    <h3 class="h5 fw-bold mb-3">Uso responsável</h3>
+                    <p class="text-muted mb-4">
+                        Ao respeitar estes termos, você ajuda a manter uma comunidade saudável e respeitosa para todos.
+                    </p>
+                    <div class="d-flex flex-column flex-sm-row justify-content-center align-items-center gap-3 small">
+                        <span class="text-muted">
+                            <strong>Versão em vigor desde:</strong> 30 de agosto de 2025
+                        </span>
+                        <span class="d-none d-sm-inline text-muted">•</span>
+                        <a href="{{ path('static_rules') }}" class="fw-bold text-decoration-none">
+                            Consultar as regras da comunidade
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

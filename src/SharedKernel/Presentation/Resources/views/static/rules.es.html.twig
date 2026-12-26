@@ -1,0 +1,488 @@
+{% extends '@SharedKernel/base.html.twig' %}
+
+{% block title %}Reglas de la comunidad - VGR{% endblock %}
+
+{% block meta_description %}Reglas y pautas de la comunidad de Video Games Records{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    {# Header #}
+    <div class="text-center mb-5">
+        <div class="d-flex justify-content-center mb-3">
+            <div class="bg-primary bg-opacity-10 rounded-circle p-3">
+                <i class="bi bi-shield-check h1 text-primary mb-0"></i>
+            </div>
+        </div>
+        <h1 class="display-4 fw-bold mb-3">Reglas de la comunidad</h1>
+        <p class="lead text-muted">
+            Construyamos juntos una comunidad respetuosa y acogedora
+        </p>
+    </div>
+
+    {# Important Notice #}
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="alert alert-warning mb-5" role="alert">
+                <div class="d-flex align-items-start">
+                    <i class="bi bi-exclamation-triangle-fill fs-4 me-3 flex-shrink-0"></i>
+                    <div>
+                        <h5 class="alert-heading">Importante</h5>
+                        <p class="mb-0">
+                            Estas reglas se aplican a todos los usuarios de la plataforma. Al crear una cuenta,
+                            aceptas respetarlas. Cualquier infracción puede dar lugar a sanciones
+                            que van desde la advertencia hasta la expulsión definitiva.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            {# General Rules #}
+            <div class="card mb-4">
+                <div class="card-header bg-primary bg-opacity-10">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-shield me-2"></i>
+                        Reglas generales
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="generalRules">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#respect">
+                                    Respeto y cortesía <span class="badge bg-danger ms-2">Estricto</span>
+                                </button>
+                            </h3>
+                            <div id="respect" class="accordion-collapse collapse show" data-bs-parent="#generalRules">
+                                <div class="accordion-body">
+                                    Trata a todos los miembros de la comunidad con respeto y cortesía. No se tolerarán insultos, acoso ni ningún comportamiento hostil.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#noSpam">
+                                    Sin spam ni contenido repetitivo <span class="badge bg-primary ms-2">Importante</span>
+                                </button>
+                            </h3>
+                            <div id="noSpam" class="accordion-collapse collapse" data-bs-parent="#generalRules">
+                                <div class="accordion-body">
+                                    Evita publicar el mismo contenido varias veces o hacer spam. Cada contribución debe aportar valor al debate.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#appropriateContent">
+                                    Solo contenido apropiado <span class="badge bg-danger ms-2">Estricto</span>
+                                </button>
+                            </h3>
+                            <div id="appropriateContent" class="accordion-collapse collapse" data-bs-parent="#generalRules">
+                                <div class="accordion-body">
+                                    El contenido debe ser apto para todas las edades. No se permite contenido explícito, violento ni ofensivo.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#authenticIdentity">
+                                    Identidad auténtica <span class="badge bg-danger ms-2">Estricto</span>
+                                </button>
+                            </h3>
+                            <div id="authenticIdentity" class="accordion-collapse collapse" data-bs-parent="#generalRules">
+                                <div class="accordion-body">
+                                    Usa tu identidad real o un seudónimo estable. Están prohibidas las cuentas falsas y la suplantación de identidad.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Community Life #}
+            <div class="card mb-4">
+                <div class="card-header bg-success bg-opacity-10">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-people me-2"></i>
+                        Vida de la comunidad
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="communityLife">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#constructiveDiscussions">
+                                    Debates constructivos <span class="badge bg-secondary ms-2">Recomendado</span>
+                                </button>
+                            </h3>
+                            <div id="constructiveDiscussions" class="accordion-collapse collapse" data-bs-parent="#communityLife">
+                                <div class="accordion-body">
+                                    Participa en debates constructivos y respetuosos. Animamos al debate, siempre con educación.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#helpOthers">
+                                    Ayuda entre miembros <span class="badge bg-secondary ms-2">Recomendado</span>
+                                </button>
+                            </h3>
+                            <div id="helpOthers" class="accordion-collapse collapse" data-bs-parent="#communityLife">
+                                <div class="accordion-body">
+                                    Ayuda a los nuevos miembros y comparte tus conocimientos. Una comunidad fuerte se construye entre todos.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#reportIssues">
+                                    Informar de los problemas <span class="badge bg-primary ms-2">Importante</span>
+                                </button>
+                            </h3>
+                            <div id="reportIssues" class="accordion-collapse collapse" data-bs-parent="#communityLife">
+                                <div class="accordion-body">
+                                    Informa a los moderadores de cualquier contenido o comportamiento inapropiado en lugar de responder de forma agresiva.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#stayOnTopic">
+                                    No desviarse del tema <span class="badge bg-secondary ms-2">Recomendado</span>
+                                </button>
+                            </h3>
+                            <div id="stayOnTopic" class="accordion-collapse collapse" data-bs-parent="#communityLife">
+                                <div class="accordion-body">
+                                    Procura que tus contribuciones sean pertinentes para el tema del debate o la categoría del artículo.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Comments and Posts #}
+            <div class="card mb-4">
+                <div class="card-header" style="background-color: rgba(128, 0, 128, 0.1);">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-chat-dots me-2"></i>
+                        Comentarios y publicaciones
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="commentsPosts">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#qualityComments">
+                                    Comentarios de calidad <span class="badge bg-secondary ms-2">Recomendado</span>
+                                </button>
+                            </h3>
+                            <div id="qualityComments" class="accordion-collapse collapse" data-bs-parent="#commentsPosts">
+                                <div class="accordion-body">
+                                    Escribe comentarios meditados y bien argumentados. Evita los comentarios de una sola palabra o que no aporten nada.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#noPersonalAttacks">
+                                    Sin ataques personales <span class="badge bg-danger ms-2">Estricto</span>
+                                </button>
+                            </h3>
+                            <div id="noPersonalAttacks" class="accordion-collapse collapse" data-bs-parent="#commentsPosts">
+                                <div class="accordion-body">
+                                    Critica las ideas, no a las personas. Los ataques personales y los insultos conllevan sanciones inmediatas.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#noHateSpeech">
+                                    Sin discursos de odio <span class="badge bg-danger ms-2">Estricto</span>
+                                </button>
+                            </h3>
+                            <div id="noHateSpeech" class="accordion-collapse collapse" data-bs-parent="#commentsPosts">
+                                <div class="accordion-body">
+                                    No se tolera en la plataforma ninguna forma de discriminación, racismo, sexismo ni discurso de odio.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#factChecking">
+                                    Verificación de la información <span class="badge bg-primary ms-2">Importante</span>
+                                </button>
+                            </h3>
+                            <div id="factChecking" class="accordion-collapse collapse" data-bs-parent="#commentsPosts">
+                                <div class="accordion-body">
+                                    Verifica tus fuentes antes de compartir información. La desinformación deliberada se sanciona.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Score Management #}
+            <div class="card mb-4">
+                <div class="card-header bg-warning bg-opacity-10">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-trophy me-2"></i>
+                        Gestión de las puntuaciones
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="scoreManagement">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#legitimateScores">
+                                    Solo puntuaciones legítimas <span class="badge bg-danger ms-2">Estricto</span>
+                                </button>
+                            </h3>
+                            <div id="legitimateScores" class="accordion-collapse collapse" data-bs-parent="#scoreManagement">
+                                <div class="accordion-body">
+                                    <p>Todas las puntuaciones enviadas deben haberse logrado jugando de forma legítima. Está estrictamente prohibido el uso de trucos, hacks, exploits o cualquier forma de asistencia.</p>
+
+                                    <p>Para ser válida, una puntuación debe corresponder exactamente al formato en que se logró, incluidos la plataforma, el nombre del juego, el del grupo y el del nivel. Todas las puntuaciones enviadas deben coincidir exactamente con la que muestra el juego. Si el juego guarda la puntuación, la guardada prevalece sobre la mostrada durante la partida.</p>
+
+                                    <p>Las puntuaciones enviadas deben haber sido logradas por ti y solo por ti. El multijugador está prohibido. Si otros personajes o elementos controlados por el ordenador influyen en la puntuación, está prohibido sustituirlos por jugadores que no sean la IA (por ejemplo, un segundo mando inactivo). No puedes enviar como propias las puntuaciones de los desarrolladores ni las guardadas originalmente en el juego.</p>
+
+                                    <p>Debes haber terminado el nivel para el que envías una puntuación.</p>
+
+                                    <p>Está prohibido enviar una puntuación de 0 (cero) que no hayas logrado tú.</p>
+
+                                    <p><strong><em>El caso de las compilaciones</em></strong><br>
+                                    En particular, si has logrado tu puntuación en una compilación (varios juegos vendidos juntos), DEBES publicarla por defecto en esa compilación y no por separado en los juegos originales.<br>
+                                    Excepciones: puedes publicar en los juegos originales las puntuaciones de estas compilaciones únicamente si se cumplen estas 3 condiciones:</p>
+                                    <ul>
+                                        <li>la compilación es estrictamente idéntica al juego original (jugabilidad, opciones, personajes, bonus),</li>
+                                        <li>la compilación salió en la misma plataforma que el juego original,</li>
+                                        <li>las reglas específicas del juego indican que está permitido.</li>
+                                    </ul>
+
+                                    <p><strong><em>El caso de la Consola Virtual y las consolas Mini</em></strong><br>
+                                    Si juegas a una versión con opciones de juego distintas de las del juego original (como las consolas Mini o la Consola Virtual), DEBES publicar en estas nuevas versiones y no en los juegos originales.<br>
+                                    Si un juego o una plataforma/sistema incluye guardados de estado o rebobinado, y se vende así legalmente, estos están permitidos.<br>
+                                    Ten en cuenta, no obstante, que si estos juegos son una emulación oficial (permitida por VGR) de juegos originales más antiguos, VGR los separará del juego original por la diferencia de jugabilidad que aportan los guardados de estado o el rebobinado.</p>
+
+                                    <p>Respeta estrictamente el tipo de plataforma o consola y el juego en el que has jugado.<br>
+                                    Atención: las solicitudes de prueba (imagen o vídeo) pueden ser más frecuentes para estas versiones.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#prohibitedPractices">
+                                    Prácticas prohibidas <span class="badge bg-danger ms-2">Estricto</span>
+                                </button>
+                            </h3>
+                            <div id="prohibitedPractices" class="accordion-collapse collapse" data-bs-parent="#scoreManagement">
+                                <div class="accordion-body">
+                                    <p>Está prohibido todo lo siguiente:</p>
+                                    <ul>
+                                        <li>Los códigos de trucos</li>
+                                        <li>Action Replay o sistemas equivalentes</li>
+                                        <li>Los juegos emulados no oficiales (juego emulado: juego reproducido en una plataforma para la que no fue desarrollado). La emulación oficial (en la Consola Virtual [Wii] y la Nintendo eShop [Wii U, 3DS]) está autorizada, al igual que los juegos en consolas retrocompatibles</li>
+                                        <li>Las continuaciones (seguir un nivel tras una pantalla de Game Over) si no ponen a cero o reducen tu puntuación</li>
+                                        <li>Los parches no oficiales, mods u otros elementos de juego</li>
+                                        <li>Modificar un juego, un mando, una consola o un accesorio para mejorar las puntuaciones o facilitar su obtención</li>
+                                        <li>En general, cualquier práctica que no esté integrada en el juego original o que haga desleal la competición entre jugadores</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#glitches">
+                                    Glitches y exploits <span class="badge bg-danger ms-2">Estricto</span>
+                                </button>
+                            </h3>
+                            <div id="glitches" class="accordion-collapse collapse" data-bs-parent="#scoreManagement">
+                                <div class="accordion-body">
+                                    <p>Glitch: error de un videojuego que permite acciones no previstas, como atravesar paredes o alterar los cronómetros.</p>
+
+                                    <p>Están prohibidos los siguientes tipos de glitches:</p>
+                                    <ul>
+                                        <li>Los glitches que solo pueden realizarse en algunas versiones de un juego o en algunas plataformas. Un glitch debe estar al alcance de cualquier jugador</li>
+                                        <li>Los glitches que detienen el cronómetro</li>
+                                    </ul>
+
+                                    <p>Al ser imprevistos, los glitches y sus consecuencias varían mucho de un juego a otro, por lo que no es posible definir otras reglas generales.<br>
+                                    Cualquier otro glitch está autorizado por defecto, salvo que se especifique una regla en la página del récord (función próximamente disponible). Las reglas específicas indicadas en la página de un récord prevalecen sobre las definidas en este reglamento.<br>
+                                    Si no hay ninguna indicación ni regla, puedes pedir más información a un administrador o preguntar en el foro. Es posible que el equipo de VGR desconozca un glitch y que este se prohíba tras estudiar el caso.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Proof #}
+            <div class="card mb-4">
+                <div class="card-header" style="background-color: rgba(16, 185, 129, 0.1);">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-check-circle me-2"></i>
+                        Pruebas
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="proof">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#proofRequirement">
+                                    Presentación de pruebas <span class="badge bg-secondary ms-2">Recomendado</span>
+                                </button>
+                            </h3>
+                            <div id="proofRequirement" class="accordion-collapse collapse" data-bs-parent="#proof">
+                                <div class="accordion-body">
+                                    <p>Siempre que sea posible, las puntuaciones deben ir acompañadas de una prueba válida (captura de pantalla, vídeo, archivo de repetición). Las pruebas ayudan a validar los logros y son muy recomendables.</p>
+                                    <ul>
+                                        <li>Se rechazará toda prueba que no contenga todos los elementos visibles necesarios para identificar un récord de forma clara y precisa.</li>
+                                        <li>Cuando las opciones del juego o del sistema lo permitan, se prefieren los idiomas francés e inglés, así como las unidades del Sistema Internacional (distancias en m, velocidad en km/h, peso en kg).</li>
+                                        <li>Está prohibido cualquier tipo de conversión que no provenga del juego.</li>
+                                        <li>Puedes probar tus puntuaciones en cualquier momento subiendo una imagen o un vídeo que muestre claramente la puntuación y el nivel correspondiente.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#percentageProof">
+                                    Porcentaje de pruebas <span class="badge bg-danger ms-2">Estricto</span>
+                                </button>
+                            </h3>
+                            <div id="percentageProof" class="accordion-collapse collapse" data-bs-parent="#proof">
+                                <div class="accordion-body">
+                                    <p>Enviar un récord no implica tener que probarlo de inmediato.<br>
+                                    Sin embargo, a partir de 300 (trescientas) puntuaciones enviadas en el sitio, debes mantener al menos un 3 % (tres por ciento) de puntuaciones probadas para poder seguir enviando.<br>
+                                    Aunque en VGR las pruebas no son obligatorias, todo miembro debe poder probar, a largo plazo, cada puntuación enviada.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#proofRequests">
+                                    Solicitudes de prueba <span class="badge bg-danger ms-2">Estricto</span>
+                                </button>
+                            </h3>
+                            <div id="proofRequests" class="accordion-collapse collapse" data-bs-parent="#proof">
+                                <div class="accordion-body">
+                                    <p>Cualquier miembro puede enviar una solicitud de prueba a otro miembro, en cualquier momento, si tiene dudas sobre la legitimidad de una puntuación.</p>
+                                    <ul>
+                                        <li>Si la solicitud está justificada y la aprueba un administrador del sitio, el miembro que la recibe dispone de 2 (dos) semanas para aportar una prueba.</li>
+                                        <li>Toda puntuación cuestionada que no se haya probado al término de esas 2 semanas se desactivará y solo podrá reactivarse si se envía y valida una prueba.</li>
+                                        <li>A partir de 30 (treinta) puntuaciones desactivadas, un miembro ya no puede enviar puntuaciones nuevas.</li>
+                                        <li>Una puntuación desactivada no puede eliminarse a petición de un miembro, salvo excepciones muy restrictivas que exigen un gran esfuerzo en materia de pruebas (varios administradores de VGR lo decidirán caso por caso, en interés de ambas partes).</li>
+                                        <li>Se permite un máximo de 5 solicitudes de prueba al día</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Sanctions and Moderation #}
+            <div class="card mb-4">
+                <div class="card-header bg-danger bg-opacity-10">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-ban me-2"></i>
+                        Sanciones y moderación
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="sanctions">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#warningSystem">
+                                    Sistema de advertencias <span class="badge bg-danger ms-2">Estricto</span>
+                                </button>
+                            </h3>
+                            <div id="warningSystem" class="accordion-collapse collapse" data-bs-parent="#sanctions">
+                                <div class="accordion-body">
+                                    Primera infracción: advertencia. Segunda infracción: suspensión temporal. Tercera infracción: expulsión.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#immediateBan">
+                                    Expulsión inmediata <span class="badge bg-danger ms-2">Estricto</span>
+                                </button>
+                            </h3>
+                            <div id="immediateBan" class="accordion-collapse collapse" data-bs-parent="#sanctions">
+                                <div class="accordion-body">
+                                    Algunos comportamientos (acoso grave, contenido ilegal, spam masivo) conllevan la expulsión inmediata.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#appealProcess">
+                                    Proceso de apelación <span class="badge bg-primary ms-2">Importante</span>
+                                </button>
+                            </h3>
+                            <div id="appealProcess" class="accordion-collapse collapse" data-bs-parent="#sanctions">
+                                <div class="accordion-body">
+                                    Puedes impugnar una sanción contactando con el equipo de moderación y aportando elementos que lo justifiquen.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#repeatOffenses">
+                                    Reincidencia <span class="badge bg-primary ms-2">Importante</span>
+                                </button>
+                            </h3>
+                            <div id="repeatOffenses" class="accordion-collapse collapse" data-bs-parent="#sanctions">
+                                <div class="accordion-body">
+                                    Los reincidentes se exponen a sanciones más severas. Se conserva un historial de infracciones.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Footer Card #}
+            <div class="card">
+                <div class="card-body">
+                    <div class="text-center">
+                        <div class="d-flex justify-content-center mb-3">
+                            <i class="bi bi-check-circle fs-2 text-success"></i>
+                        </div>
+                        <h3 class="h5 mb-2">Gracias por formar parte de nuestra comunidad</h3>
+                        <p class="text-muted mb-4">
+                            Al respetar estas reglas, contribuyes a crear un entorno positivo para todos.
+                        </p>
+                        <div class="d-flex flex-column flex-sm-row align-items-center justify-content-center gap-3 text-sm">
+                            <span class="text-muted">
+                                <strong>Última actualización:</strong> 1 de septiembre de 2025
+                            </span>
+                            <span class="d-none d-sm-inline text-muted">•</span>
+                            <a href="mailto:support@videogamesrecords.net" class="text-decoration-none fw-medium">
+                                ¿Tienes alguna pregunta? Contáctanos
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,534 @@
+{% extends '@SharedKernel/base.html.twig' %}
+
+{% block title %}よくある質問 - VGR{% endblock %}
+
+{% block meta_description %}Video Games Recordsに関するよくある質問への答えをすぐに見つけられます{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    {# Header #}
+    <div class="text-center mb-5">
+        <div class="d-flex justify-content-center mb-3">
+            <div class="bg-primary bg-opacity-10 rounded-circle p-3">
+                <i class="bi bi-question-circle h1 text-primary mb-0"></i>
+            </div>
+        </div>
+        <h1 class="display-4 fw-bold mb-3">よくある質問</h1>
+        <p class="lead text-muted">
+            よくある質問への答えをすぐに見つけられます
+        </p>
+    </div>
+
+    {# FAQ Sections #}
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            {# About VGR #}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-info-circle me-2"></i>
+                        VGRについて
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="aboutVGR">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#whatIsVGR">
+                                    VGRとは？
+                                </button>
+                            </h3>
+                            <div id="whatIsVGR" class="accordion-collapse collapse" data-bs-parent="#aboutVGR">
+                                <div class="accordion-body">
+                                    <p>VGR（Video Games Records）は、PC、家庭用ゲーム機、スマートフォンを問わず、ビデオゲームの記録を投稿できるサイトです。</p>
+                                    <p>各プレイヤーが自分のレコードを投稿します。順位に応じて獲得したポイントやレコードの数、そして1位の獲得数（ゴールドメダル）をもとにランキングが作成され、誰が一番かが決まります。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Records and Scores #}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-trophy me-2"></i>
+                        レコードとスコア
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="recordsScores">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#submitScores">
+                                    スコアを投稿したい！
+                                </button>
+                            </h3>
+                            <div id="submitScores" class="accordion-collapse collapse" data-bs-parent="#recordsScores">
+                                <div class="accordion-body">
+                                    <p><strong>レコードの投稿方法は？</strong></p>
+                                    <ol>
+                                        <li>メインメニューの「{{ 'player.profile.tabs.games'|trans({}, 'VgrCore') }}」をクリックすると、登録されているすべてのゲームの一覧が表示されます。</li>
+                                        <li>レコードを投稿するゲームを選びます。（ゲームが一覧にない場合は、「新しいゲームを提案するには？」をご覧ください。）</li>
+                                        <li>サイトの検索機能を使ってゲームを探すこともできます。</li>
+                                        <li>ゲームのレコードページが表示されます。レコードのグループ（例：ベストタイム）をクリックし、続いてレコードを追加したいステージをクリックします。</li>
+                                        <li>プレイヤー名とスコアやタイムなどが並んだページが表示されます。「{{ 'game.show.submit_scores'|trans({}, 'VgrCore') }}」ボタンをクリックし、正しい形式で記録を入力してください（スコアを求められているときに「1:15.86」のように入力しないでください）。</li>
+                                        <li>送信すれば、すぐにランキングに反映されます！</li>
+                                    </ol>
+                                    <p><strong>複数のレコードをまとめて投稿するには：</strong>レコードのグループをクリックし、「{{ 'game.show.submit_scores'|trans({}, 'VgrCore') }}」ボタンをクリックします。あとは1件ずつ投稿するときと同じ要領でスコアを入力します。スコアがある欄だけを入力し、それ以外は空欄のままにしてください。入力が終わったら送信ボタンをクリックすると、すべてのスコアがランキングに反映されます。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#editScore">
+                                    しまった！スコアを間違えて入力した！
+                                </button>
+                            </h3>
+                            <div id="editScore" class="accordion-collapse collapse" data-bs-parent="#recordsScores">
+                                <div class="accordion-body">
+                                    <p><strong>レコードの編集方法は？</strong></p>
+                                    <p>入力を間違えた場合や記録を更新した場合は、（投稿するときと同じように）該当のレコードのページを開き、レコードを編集・証明するボタンをクリックすれば編集できます。</p>
+                                    <p>編集したレコードは、すぐにランキングに反映されます！</p>
+                                    <p>「{{ 'game.show.submit_scores'|trans({}, 'VgrCore') }}」をクリックすれば、複数のレコードをまとめて編集することもできます。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#deleteScore">
+                                    スコアを削除するには？
+                                </button>
+                            </h3>
+                            <div id="deleteScore" class="accordion-collapse collapse" data-bs-parent="#recordsScores">
+                                <div class="accordion-body">
+                                    <p>VGRに投稿したスコアを自分で削除することはできません。できるのは編集のみで、それもステータスが「灰色の四角」（証明なし）または「緑の四角」（証明承認済み）の場合に限られます。</p>
+                                    <p><strong>ルールの確認：</strong>スコアを0に書き換えることは禁止されています。</p>
+                                    <p>管理者にスコアの削除を依頼することはできますが、あくまで例外的な場合に限ります。もちろん、証明リクエストの手続き中は依頼できません。投稿は慎重に、責任を持って行ってください。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#recordDisappears">
+                                    あれ、1か月前にスコアを投稿したはずでは？
+                                </button>
+                            </h3>
+                            <div id="recordDisappears" class="accordion-collapse collapse" data-bs-parent="#recordsScores">
+                                <div class="accordion-body">
+                                    <p><strong>レコードが消えたのはなぜ？</strong></p>
+                                    <p>証明リクエストを受けたメンバーが2週間の期限内にレコードを証明しなかった場合、そのスコアは無効とみなされ、無効化されます。</p>
+                                    <p>別のスコアを改めて投稿することはできますが、その際は必ず証明を添える必要があります。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#proposeGame">
+                                    ゲームはたくさんあるのに、自分のゲームがない！
+                                </button>
+                            </h3>
+                            <div id="proposeGame" class="accordion-collapse collapse" data-bs-parent="#recordsScores">
+                                <div class="accordion-body">
+                                    <p><strong>新しいゲームを提案するには？</strong></p>
+                                    <ol>
+                                        <li>まず、希望するゲームがまだサイトに登録されていないことを確認してください。お互いの時間の無駄を防げます。</li>
+                                        <li>登録されていない場合は、フォーラムのレコードカテゴリーにある提案用トピックを開き、ルールを読んで新しいゲームの提案の書き方を確認してください（ほかの人の提案も参考になります）。</li>
+                                        <li>提案が投稿されると、追加担当、デザイナー、翻訳者、編集者が協力して新しいゲームをサイトに追加します。</li>
+                                    </ol>
+                                    <p>ゲームは1日1本のペースで追加され、それ以上になることもあります。追加待ちのゲームの数によって変わります。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Proof System #}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-shield-check me-2"></i>
+                        証明システム
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="proofSystem">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#askProof">
+                                    うーん、1位のスコアは本物とは思えない！
+                                </button>
+                            </h3>
+                            <div id="askProof" class="accordion-collapse collapse" data-bs-parent="#proofSystem">
+                                <div class="accordion-body">
+                                    <p><strong>証明をリクエストするには？</strong></p>
+                                    <p>レコードの証明をリクエストするには、レコードの投稿や編集を行うページを開き、疑わしいレコードの右側にある小さな灰色の四角をクリックします。リクエストの理由を記入して送信してください！</p>
+                                    <p><strong>スパム防止のため、証明のリクエストは1日5件までです。</strong></p>
+                                    <p>小さな四角の色には、次の意味があります。</p>
+                                    <ul>
+                                        <li><strong>灰色：</strong>証明もリクエストも送信されていません。</li>
+                                        <li><strong>青：</strong>自主的に送信された証明を管理者が審査中です。</li>
+                                        <li><strong>オレンジ：</strong>証明リクエストを管理者が審査中です。</li>
+                                        <li><strong>黄色：</strong>リクエストに応じて送信された証明を管理者が審査中です。</li>
+                                        <li><strong>赤：</strong>証明リクエストが管理者に承認され、対象のメンバーに送信されました。メンバーは14日以内にレコードを証明する必要があります。</li>
+                                        <li><strong>緑：</strong>レコードは証明済みです。小さな緑の四角の右にあるアイコンをクリックすると、証明を確認できます。</li>
+                                        <li><strong>黒：</strong>証明リクエストへの14日間の回答期限が過ぎ、レコードが無効化されました。</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#reactivateRecord">
+                                    レコードが無効化された！
+                                </button>
+                            </h3>
+                            <div id="reactivateRecord" class="accordion-collapse collapse" data-bs-parent="#proofSystem">
+                                <div class="accordion-body">
+                                    <p><strong>レコードを再び有効にするには？</strong></p>
+                                    <p>方法は簡単です。有効な証明を送信してください。</p>
+                                    <p>レコードの証明方法がわからない場合は、次の項目をご覧ください。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#proveRecord">
+                                    誰も信じてくれない。このレコードを証明しなければ！
+                                </button>
+                            </h3>
+                            <div id="proveRecord" class="accordion-collapse collapse" data-bs-parent="#proofSystem">
+                                <div class="accordion-body">
+                                    <p><strong>レコードを証明するには？</strong></p>
+                                    <p>すでにレコードを投稿したページには、投稿ボタンに似た、レコードを編集・証明するボタンが表示されます。このボタンか、緑の「+」をクリックしてください。</p>
+                                    <p>表示されたページで、写真による証明（*.jpg形式、最大250KB）または動画による証明（現在はYouTubeのリンクを使用）を選べます。</p>
+                                    <p><strong>写真を*.jpg形式で保存するには：</strong>方法は簡単です。画像を開き、「ファイル」→「名前を付けて保存」をクリックし、保存形式に*.jpgを選びます。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#proveRecordDetailed">
+                                    具体的な証明の手順は？
+                                </button>
+                            </h3>
+                            <div id="proveRecordDetailed" class="accordion-collapse collapse" data-bs-parent="#proofSystem">
+                                <div class="accordion-body">
+                                    <p><strong>レコードを証明する方法は2つあります：</strong></p>
+                                    <p><strong>方法1：</strong>右上のプロフィールアイコンをクリックし、カメラのアイコンから「{{ 'player.profile.tabs.proofs'|trans({}, 'VgrCore') }}」を開きます。ゲームを選び、下線の付いたゲーム名をクリックします。該当するグループを開いて自分のスコアを探し、ファイルをアップロードするボタンをクリックして、ファイルを選択してください。動画で証明する場合は、方法2を使う必要があります。</p>
+                                    <p><strong>方法2：</strong>該当するゲーム、グループ、レコードから、投稿済みのスコアを開きます。下線はリンクを表します。下線の付いたスコアをクリックすると、証明画面が直接開きます。下線の付いたレコード名をクリックすると、そのスコアのランキングが開くので、そこで下線の付いたスコアをクリックすれば証明画面に進めます。灰色の四角にはリンクがありませんが、緑の四角をクリックすると承認済みの証明が表示されます。</p>
+                                    <p>証明画面では、画像（ファイルをアップロード）または動画（YouTubeのURLを貼り付け）で証明できます。動画による証明はYouTubeと直接連携しているため、自分の動画をリンクするにはYouTubeのアカウントも必要です。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#respondProofRequest">
+                                    証明リクエストに応じるには？
+                                </button>
+                            </h3>
+                            <div id="respondProofRequest" class="accordion-collapse collapse" data-bs-parent="#proofSystem">
+                                <div class="accordion-body">
+                                    <p>スコアのステータスが「オレンジの四角」（証明リクエストあり）になっている場合は、証明管理者がリクエストを審査し、承認（「赤の四角」になります）または却下（「灰色の四角」に戻ります）するまでお待ちください。</p>
+                                    <p>証明リクエストの審査中は、スコアを変更できません（削除の依頼もできません）。</p>
+                                    <p>審査が終わり、赤または灰色の四角になったら、証明を送信できます（「レコードを証明するには？」をご覧ください）。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Points and Badges #}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-award me-2"></i>
+                        ポイントとバッジ
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="pointsBadges">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pointSystem">
+                                    ポイントシステムについて
+                                </button>
+                            </h3>
+                            <div id="pointSystem" class="accordion-collapse collapse" data-bs-parent="#pointsBadges">
+                                <div class="accordion-body">
+                                    <p>VGRには、いくつかの種類のポイントがあります。</p>
+                                    <p><strong>レコードポイント：</strong>ゲームのレコードを投稿すると獲得できるポイントです。計算方法は次のとおりです。1位は「100×そのレコードの投稿数」、2位は1位の80%、3位は2位の80%、4位は3位の81%を獲得し、以降も2順位ごとにパーセンテージが上がっていきます。</p>
+                                    <p><strong>ゲームポイント：</strong>スコアを投稿した各ゲームで獲得できるポイントです。ゲームの参加者が多いほど、獲得できるポイントも増えます。参加者が25人になると、最大ポイントに到達できます。</p>
+                                    <p><strong>バッジポイント：</strong>サイトで獲得したバッジによって得られるポイントです。<em>（マスターバッジのポイントは、そのゲームのプレイヤー数によって決まります）</em></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#badges">
+                                    バッジとは？
+                                </button>
+                            </h3>
+                            <div id="badges" class="accordion-collapse collapse" data-bs-parent="#pointsBadges">
+                                <div class="accordion-body">
+                                    <p>バッジは10種類あります。</p>
+                                    <p><strong>スペシャルバッジ：</strong>サイトに大きく貢献し、今後も貢献を続けてくれると判断されたメンバーに、ウェブマスターまたは管理者から贈られます。サイトへの初回ログイン時に獲得できるメンバーバッジも、スペシャルバッジに含まれます。</p>
+                                    <p><strong>マスターバッジ：</strong>ゲームの総合ランキングで1位になると自動的に付与されます。2位に下がると、マスターバッジは失われます。</p>
+                                    <p><strong>シリーズバッジ：</strong>シリーズのランキングで1位になると自動的に付与されます。マスターバッジのシリーズ版です。</p>
+                                    <p><strong>プラットフォームバッジ：</strong>プラットフォームのランキングで1位になると自動的に付与されます。マスターバッジのプラットフォーム版です。</p>
+                                    <p><strong>レコードバッジ：</strong>サイトに投稿したレコードが20、50、100、250、500、750、1000、1500、2500、5000、7500、10000件に達すると付与されます。</p>
+                                    <p><strong>ゲームコンプリートバッジ：</strong>コンプリートしたゲームが1、5、10、25、50、75、100、125、150、175、200本に達すると付与されます。DLCを除くすべてのレコードにスコアを投稿すると、そのゲームはコンプリートとなります。</p>
+                                    <p><strong>証明バッジ：</strong>サイトに送信した証明が20、50、100、250、500、750、1000、1500、2500、5000、7500、10000件に達すると付与されます。</p>
+                                    <p><strong>フォーラムバッジ：</strong>サイトに投稿したメッセージが20、50、100、250、500、750、1000、1500、2500、5000、7500、10000件に達すると付与されます。</p>
+                                    <p><strong>寄付バッジ：</strong>サイトに寄付をすると付与されます。</p>
+                                    <p><strong>ログインバッジ：</strong>サイトへのログイン回数に応じて付与されます。カウントされるのは1日1回までです（5、10、25、50、75、100、150、200、350、500、750、1000回）。</p>
+                                    <p>自分のバッジは、サイト右上の個人メニューからプロフィールを開くと確認できます。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#medals">
+                                    ゴールドメダルとは？プラチナメダルとは？
+                                </button>
+                            </h3>
+                            <div id="medals" class="accordion-collapse collapse" data-bs-parent="#pointsBadges">
+                                <div class="accordion-body">
+                                    <p><strong>ゴールドメダル</strong>は、スコアで1位になると獲得できます。単独でも同率でもかまいません。</p>
+                                    <p><strong>プラチナメダル</strong>は、スコアで単独1位になり、かつ自分より下に少なくとも1人のメンバーがいる場合に獲得できます。そのため、プラチナメダルは真の「最高記録」と言えます。</p>
+                                    <p>プロフィールでは、プラチナメダルはゴールドメダルとしてもカウント（加算）されます。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Teams #}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-people me-2"></i>
+                        チーム
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="teams">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#joinTeam">
+                                    希望のチームに参加するには？
+                                </button>
+                            </h3>
+                            <div id="joinTeam" class="accordion-collapse collapse" data-bs-parent="#teams">
+                                <div class="accordion-body">
+                                    <ol>
+                                        <li>ログインします。すでにチームに所属している場合は参加できません。</li>
+                                        <li><a href="{{ path('vgr_team_index', {status: 'OPENED'}) }}">メンバー募集中のチーム一覧</a>からチームを選びます。</li>
+                                        <li>チームのプロフィールで「{{ 'team.profile.join_button'|trans({}, 'VgrTeam') }}」をクリックします。</li>
+                                        <li>リーダーがリクエストを承認または拒否するまで待ちます。リクエストの確認や取り消しは<a href="{{ path('vgr_team_manage') }}">{{ 'team.manage.member.title'|trans({}, 'VgrTeam') }}</a>で行えます。</li>
+                                    </ol>
+                                    <p>複数のチームにリクエストを送ることができます。いずれかが承認されると、ほかのリクエストは取り消されます。</p>
+                                    <p class="mb-0"><strong>ボタンが表示されない場合：</strong>ログインしていない、チームがメンバーを募集していない、すでにチームに所属している、またはリクエストがすでに承認待ちになっている、のいずれかです。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#recruitPlayer">
+                                    チームリーダーです。プレイヤーを募集するには？
+                                </button>
+                            </h3>
+                            <div id="recruitPlayer" class="accordion-collapse collapse" data-bs-parent="#teams">
+                                <div class="accordion-body">
+                                    <p>リーダーからプレイヤーを招待することはできません。プレイヤー側からリクエストを送る必要があります。</p>
+                                    <ol>
+                                        <li><a href="{{ path('vgr_team_manage') }}">{{ 'team.manage.member.title'|trans({}, 'VgrTeam') }}</a>を開きます。</li>
+                                        <li>チームのステータスを「{{ 'team.profile.header.status_open'|trans({}, 'VgrTeam') }}」に設定して保存します。新しいチームは、初期設定ではメンバーを募集していません。</li>
+                                        <li>「{{ 'team.manage.requests.title'|trans({}, 'VgrTeam') }}」に届いたリクエストを承認または拒否します。</li>
+                                    </ol>
+                                    <p class="mb-0">新しいリクエストが届いても通知されないため、このページを定期的に確認してください。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#teamBadges">
+                                    チームのバッジを並べ替えるには？
+                                </button>
+                            </h3>
+                            <div id="teamBadges" class="accordion-collapse collapse" data-bs-parent="#teams">
+                                <div class="accordion-body">
+                                    <p>チームのマスターバッジを並べ替えられるのは、チームリーダーだけです。</p>
+                                    <ol>
+                                        <li>チームのプロフィールで「{{ 'player.profile.tabs.badges'|trans({}, 'VgrCore') }}」タブを開きます。</li>
+                                        <li>「{{ 'player.profile.badges.manage_link'|trans({}, 'VgrCore') }}」をクリックします。</li>
+                                        <li>バッジをドラッグ＆ドロップして、好きな順番に並べ替えます。</li>
+                                        <li>「{{ 'player.badges.manage.save'|trans({}, 'VgrCore') }}」をクリックします。緑色のメッセージが表示されれば、並び順の保存は完了です。</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Forum and Community #}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-chat-dots me-2"></i>
+                        フォーラムとコミュニティ
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="forumCommunity">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#forumRules">
+                                    フォーラムのルール
+                                </button>
+                            </h3>
+                            <div id="forumRules" class="accordion-collapse collapse" data-bs-parent="#forumCommunity">
+                                <div class="accordion-body">
+                                    <p>ほかのフォーラムと同じく、次のことを守ってください。</p>
+                                    <ul>
+                                        <li>各カテゴリーにルールがある場合は、必ず読んでください。</li>
+                                        <li>伝えたいことをわかりやすく説明してください。過度な略語は使わず、きちんとした文章で書きましょう。</li>
+                                        <li>連続投稿は避けてください。</li>
+                                        <li>新しく投稿し直すのではなく、元の投稿を編集してください。</li>
+                                        <li>ほかの人を尊重し、侮辱的な言葉や不快な言葉を書かないでください。</li>
+                                    </ul>
+                                    <p><strong>注意：</strong>フォーラムに投稿されたメッセージ、画像、動画に、ポルノ、小児性愛、動物性愛、人種差別など、人を不快にさせるおそれのある内容が含まれていた場合、Video Games Records協会は一切の責任を負いません。そのような投稿があった場合、モデレーターが削除し、投稿者に厳しい処分を科します。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#communityGuidelines">
+                                    冷静に、言葉遣いに気をつけて！
+                                </button>
+                            </h3>
+                            <div id="communityGuidelines" class="accordion-collapse collapse" data-bs-parent="#forumCommunity">
+                                <div class="accordion-body">
+                                    <p><strong>注意：</strong>フォーラムをはじめVGRサイト内のあらゆる場所に投稿された、ポルノ、小児性愛、動物性愛など、人を不快にさせるおそれのあるメッセージ、画像、動画について、Video Games Records協会は一切の責任を負いません。</p>
+                                    <p>そのようなメッセージ、画像、動画が投稿された場合、モデレーターが投稿者に厳しい処分を科します。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Account Management #}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-person-gear me-2"></i>
+                        アカウント管理
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="accountManagement">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#changeNickname">
+                                    今のニックネームが自分に合わない
+                                </button>
+                            </h3>
+                            <div id="changeNickname" class="accordion-collapse collapse" data-bs-parent="#accountManagement">
+                                <div class="accordion-body">
+                                    <p><strong>ニックネームは変更できますか？</strong></p>
+                                    <p>はい、変更できますが、正当な理由がある場合に限ります。ニックネームを変更すると、サイトの大量のデータを再計算する必要があるためです。</p>
+                                    <p>変更を希望する場合は、プライベートメッセージでウェブマスターに連絡し、理由を説明してください。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Anti-Cheating and Rules #}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-shield-exclamation me-2"></i>
+                        不正対策とルール
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="antiCheating">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#emulationBan">
+                                    VGRでエミュレーションが今も禁止されているのはなぜ？
+                                </button>
+                            </h3>
+                            <div id="emulationBan" class="accordion-collapse collapse" data-bs-parent="#antiCheating">
+                                <div class="accordion-body">
+                                    <p>認められた例外（Wiiのバーチャルコンソール、Wii U／3DSのニンテンドーeショップ、後方互換機能のある機種、ミニ／クラシック系の復刻機）を除き、VGRではエミュレーションを禁止しています。エミュレーターは種類が多すぎて、管理や確認が困難なためです。</p>
+                                    <p>非公式のエミュレーターでは、グラフィックフィルター、カスタムステージ、チートコード、クイックセーブなど、ゲーム体験やゲームプレイを大きく変えてしまう機能を使えます。</p>
+                                    <p>VGRは、市販されているさまざまなゲームや機種で、同じ条件のもとで比較できる正当なレコードを提供することを常に目指してきました。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cheatingAccusation">
+                                    不正を疑われているのはなぜ？
+                                </button>
+                            </h3>
+                            <div id="cheatingAccusation" class="accordion-collapse collapse" data-bs-parent="#antiCheating">
+                                <div class="accordion-body">
+                                    <p>そのゲーム固有のルール（ゲームのメインページに記載）やVGRのルールを守っていないという疑いのあるレコードが1件でもあれば、不正の可能性を検討するトピックが立てられます。</p>
+                                    <p>不正に関するトピックに「?」が付いているのは、不正の可能性があるプレイヤーを提示し、議論するための場だからです。疑いをかけられたメンバーには、プライベートメッセージが送られることがあります。</p>
+                                    <p>疑いをかけられたメンバーは、15日以内にできる限り詳しい根拠を示して回答し、指摘した側からの質問にも敬意を持って答えなければなりません。</p>
+                                    <p>誤解や、早合点・偏ったコメントを避けるため、必要に応じて、指摘した側に発言の意図を遠慮なく確認してください。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Contact Section #}
+            <div class="card">
+                <div class="card-body">
+                    <div class="text-center">
+                        <h3 class="h5 mb-2">答えが見つかりませんか？</h3>
+                        <p class="text-muted mb-4">
+                            サポートチームがお手伝いします
+                        </p>
+                        <div class="d-flex flex-column flex-sm-row align-items-center justify-content-center gap-3">
+                            <a href="mailto:support@videogamesrecords.net" class="text-decoration-none fw-medium">
+                                <i class="bi bi-envelope me-1"></i> support@videogamesrecords.net
+                            </a>
+                            <span class="d-none d-sm-inline text-muted">•</span>
+                            <a href="#" class="text-decoration-none fw-medium">
+                                <i class="bi bi-chat-dots me-1"></i> お問い合わせ
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

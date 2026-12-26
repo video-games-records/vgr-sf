@@ -1,0 +1,534 @@
+{% extends '@SharedKernel/base.html.twig' %}
+
+{% block title %}常见问题 - VGR{% endblock %}
+
+{% block meta_description %}快速找到有关 Video Games Records 常见问题的解答{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    {# Header #}
+    <div class="text-center mb-5">
+        <div class="d-flex justify-content-center mb-3">
+            <div class="bg-primary bg-opacity-10 rounded-circle p-3">
+                <i class="bi bi-question-circle h1 text-primary mb-0"></i>
+            </div>
+        </div>
+        <h1 class="display-4 fw-bold mb-3">常见问题</h1>
+        <p class="lead text-muted">
+            快速找到常见问题的解答
+        </p>
+    </div>
+
+    {# FAQ Sections #}
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            {# About VGR #}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-info-circle me-2"></i>
+                        关于 VGR
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="aboutVGR">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#whatIsVGR">
+                                    VGR 是什么？
+                                </button>
+                            </h3>
+                            <div id="whatIsVGR" class="accordion-collapse collapse" data-bs-parent="#aboutVGR">
+                                <div class="accordion-body">
+                                    <p>VGR（即 Video Games Records）是一个供您发布电子游戏记录的网站，电脑、游戏主机和智能手机上的游戏均可。</p>
+                                    <p>每位玩家发布自己的记录。网站会根据各人名次所获得的积分/记录数以及第一名的次数（金牌）进行排名，决出最强玩家。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Records and Scores #}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-trophy me-2"></i>
+                        记录与分数
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="recordsScores">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#submitScores">
+                                    我想提交分数！
+                                </button>
+                            </h3>
+                            <div id="submitScores" class="accordion-collapse collapse" data-bs-parent="#recordsScores">
+                                <div class="accordion-body">
+                                    <p><strong>如何发布记录？</strong></p>
+                                    <ol>
+                                        <li>点击主菜单中的“{{ 'player.profile.tabs.games'|trans({}, 'VgrCore') }}”，网站会显示所有可选游戏的列表。</li>
+                                        <li>选择您要发布记录的游戏。（如果列表中没有您的游戏，请参阅“如何提议添加新游戏？”。）</li>
+                                        <li>您也可以使用网站的搜索功能查找游戏。</li>
+                                        <li>接下来打开的是该游戏的记录页面。点击一个记录分组（例如：最佳时间），再点击您要添加记录的关卡。</li>
+                                        <li>您会看到一个列有众多昵称及其分数、时间等数据的页面。点击“{{ 'game.show.submit_scores'|trans({}, 'VgrCore') }}”按钮，然后按正确的格式填写记录（如果要求填写分数，请不要输入 1:15.86）。</li>
+                                        <li>确认后，您的记录就会立即进入排名！</li>
+                                    </ol>
+                                    <p><strong>同时提交多项记录：</strong>只需点击记录分组，再点击“{{ 'game.show.submit_scores'|trans({}, 'VgrCore') }}”按钮，然后像提交单项记录那样填写分数。只需填写您有成绩的栏目，其余留空即可。填写完毕后点击发送按钮，您的分数就会进入排名。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#editScore">
+                                    糟糕！我的分数填错了！
+                                </button>
+                            </h3>
+                            <div id="editScore" class="accordion-collapse collapse" data-bs-parent="#recordsScores">
+                                <div class="accordion-body">
+                                    <p><strong>如何修改记录？</strong></p>
+                                    <p>如果您填写有误，或者刷新了自己的记录，可以前往该记录的页面（与发布记录时相同），然后点击修改或证明记录的按钮。</p>
+                                    <p>您的记录会立即更新并重新排名！</p>
+                                    <p>您也可以点击“{{ 'game.show.submit_scores'|trans({}, 'VgrCore') }}”，同时修改多项记录。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#deleteScore">
+                                    如何删除分数？
+                                </button>
+                            </h3>
+                            <div id="deleteScore" class="accordion-collapse collapse" data-bs-parent="#recordsScores">
+                                <div class="accordion-body">
+                                    <p>您无法自行删除已在 VGR 上发布的分数，只能进行修改，而且仅限状态为“灰色方块”（无证明）或“绿色方块”（证明已通过）的分数。</p>
+                                    <p><strong>规则提醒：</strong>禁止将分数改为 0。</p>
+                                    <p>您可以请管理员删除您的分数，但这应当是极少数情况，而且在证明请求处理期间当然不可以。因此，请务必谨慎负责。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#recordDisappears">
+                                    咦，我一个月前不是提交过一个分数吗？
+                                </button>
+                            </h3>
+                            <div id="recordDisappears" class="accordion-collapse collapse" data-bs-parent="#recordsScores">
+                                <div class="accordion-body">
+                                    <p><strong>为什么我的记录消失了？</strong></p>
+                                    <p>收到证明请求后，如果会员未能在规定的两周内证明自己的记录，该分数将被视为无效并被停用。</p>
+                                    <p>不过，您仍然可以重新提交分数，但此时必须附上证明。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#proposeGame">
+                                    游戏这么多，偏偏没有我的！
+                                </button>
+                            </h3>
+                            <div id="proposeGame" class="accordion-collapse collapse" data-bs-parent="#recordsScores">
+                                <div class="accordion-body">
+                                    <p><strong>如何提议添加新游戏？</strong></p>
+                                    <ol>
+                                        <li>首先，请确认您想添加的游戏尚未收录在网站上，以免浪费大家的时间。</li>
+                                        <li>如果网站上确实没有，请前往论坛记录分组中的建议主题，阅读规则，了解新游戏介绍的格式要求（不妨参考其他人的介绍）。</li>
+                                        <li>您提出申请后，游戏添加员、设计师、翻译和编辑会协力将新游戏添加到网站上。</li>
+                                    </ol>
+                                    <p>游戏的添加速度为每天一款，有时更多，具体取决于等待添加的游戏数量。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Proof System #}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-shield-check me-2"></i>
+                        证明系统
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="proofSystem">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#askProof">
+                                    嗯……我觉得第一名的分数不太对劲！
+                                </button>
+                            </h3>
+                            <div id="askProof" class="accordion-collapse collapse" data-bs-parent="#proofSystem">
+                                <div class="accordion-body">
+                                    <p><strong>如何请求证明？</strong></p>
+                                    <p>如需对某项记录请求证明，请前往可修改或发布记录的同一页面，点击可疑记录右侧的灰色小方块，然后说明理由并提交请求！</p>
+                                    <p><strong>为避免滥用，每天最多只能提出 5 次证明请求。</strong></p>
+                                    <p>小方块可能显示为以下颜色：</p>
+                                    <ul>
+                                        <li><strong>灰色：</strong>尚未提交证明，也没有证明请求。</li>
+                                        <li><strong>蓝色：</strong>玩家主动提交的证明正在由管理员审核。</li>
+                                        <li><strong>橙色：</strong>证明请求正在由管理员审核。</li>
+                                        <li><strong>黄色：</strong>应请求提交的证明正在由管理员审核。</li>
+                                        <li><strong>红色：</strong>证明请求已获管理员批准并发送给相关会员，该会员有 14 天时间证明自己的记录。</li>
+                                        <li><strong>绿色：</strong>记录已获证明；点击绿色小方块右侧的图标即可查看证明。</li>
+                                        <li><strong>黑色：</strong>回应证明请求的 14 天期限已过，记录已被停用。</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#reactivateRecord">
+                                    我的记录被停用了！
+                                </button>
+                            </h3>
+                            <div id="reactivateRecord" class="accordion-collapse collapse" data-bs-parent="#proofSystem">
+                                <div class="accordion-body">
+                                    <p><strong>如何重新激活记录？</strong></p>
+                                    <p>重新激活记录很简单，只需提交有效的证明即可。</p>
+                                    <p>如果您不知道如何证明记录，请阅读下一节。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#proveRecord">
+                                    没人会相信我，我必须证明这项记录！
+                                </button>
+                            </h3>
+                            <div id="proveRecord" class="accordion-collapse collapse" data-bs-parent="#proofSystem">
+                                <div class="accordion-body">
+                                    <p><strong>如何证明我的记录？</strong></p>
+                                    <p>在您已发布过记录的页面上，会显示一个用于修改/证明记录的按钮，与发布记录的按钮类似；您也可以点击绿色的“+”。</p>
+                                    <p>在打开的页面中，您可以选择图片证明（*.jpg 格式，最大 250 KB）或视频证明（视频现使用 YouTube 链接）。</p>
+                                    <p><strong>将图片保存为 *.jpg：</strong>方法很简单：打开图片，点击“文件”→“另存为”，然后选择 *.jpg 格式保存。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#proveRecordDetailed">
+                                    具体怎样证明我的记录？
+                                </button>
+                            </h3>
+                            <div id="proveRecordDetailed" class="accordion-collapse collapse" data-bs-parent="#proofSystem">
+                                <div class="accordion-body">
+                                    <p><strong>证明记录有两种方法：</strong></p>
+                                    <p><strong>方法一：</strong>点击右上角的个人头像，再点击相机图标，进入“{{ 'player.profile.tabs.proofs'|trans({}, 'VgrCore') }}”。选择您的游戏，点击带下划线的游戏名称，打开相应的分组并找到您的分数，然后点击上传文件的按钮，选择您的文件。如果您想用视频证明，请使用第二种方法。</p>
+                                    <p><strong>方法二：</strong>前往已发布的分数（即相应的游戏、分组和记录）。点击带下划线的分数（下划线表示链接），可直接进入证明窗口。点击带下划线的记录名称，则会进入该记录的排行榜，再点击带下划线的分数即可进入证明窗口。灰色方块没有链接，而点击绿色方块可以查看已通过的证明。</p>
+                                    <p>在证明窗口中，您可以用图片证明（上传文件），也可以用视频证明（粘贴 YouTube 视频链接）。视频证明直接链接到 YouTube，因此如需使用自己的视频，您还需要在 YouTube 上注册账户。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#respondProofRequest">
+                                    如何回应证明请求？
+                                </button>
+                            </h3>
+                            <div id="respondProofRequest" class="accordion-collapse collapse" data-bs-parent="#proofSystem">
+                                <div class="accordion-body">
+                                    <p>如果您有一个或多个分数处于“橙色方块”状态（已被请求证明），请等待证明管理员审核该请求：批准后变为“红色方块”，拒绝后则恢复为“灰色方块”。</p>
+                                    <p>在证明请求处理期间，您无法修改该分数，也不能要求删除。</p>
+                                    <p>请求审核完毕后（红色或灰色方块），您就可以提交证明（参见“如何证明我的记录？”）。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Points and Badges #}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-award me-2"></i>
+                        积分与徽章
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="pointsBadges">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pointSystem">
+                                    积分系统说明
+                                </button>
+                            </h3>
+                            <div id="pointSystem" class="accordion-collapse collapse" data-bs-parent="#pointsBadges">
+                                <div class="accordion-body">
+                                    <p>VGR 上有多种积分：</p>
+                                    <p><strong>记录积分：</strong>在游戏中取得记录即可获得的积分。算法如下：第 1 名获得 100 × 该记录的提交人数，第 2 名获得第 1 名的 80%，第 3 名获得第 2 名的 80%，第 4 名获得第 3 名的 81%，依此类推，每两个名次百分比递增一次。</p>
+                                    <p><strong>游戏积分：</strong>您在每款提交过成绩的游戏中都能获得积分。游戏的参与人数越多，获得的积分就越多。参与人数达到 25 人时，即可获得最高积分。</p>
+                                    <p><strong>徽章积分：</strong>您在网站上获得的徽章会带来积分。<em>（大师徽章的积分取决于该游戏的玩家人数）</em></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#badges">
+                                    徽章是什么？
+                                </button>
+                            </h3>
+                            <div id="badges" class="accordion-collapse collapse" data-bs-parent="#pointsBadges">
+                                <div class="accordion-body">
+                                    <p>徽章共有 10 种：</p>
+                                    <p><strong>特殊徽章：</strong>由站长或管理员授予那些为网站提供了切实帮助、并有望继续作出贡献的会员。首次登录网站时获得的会员徽章也属于特殊徽章。</p>
+                                    <p><strong>大师徽章：</strong>当您在某款游戏的总排名中位居第一时自动授予。一旦在总排名中跌至第二，就会失去该徽章。</p>
+                                    <p><strong>系列徽章：</strong>当您在某个系列的排名中位居第一时自动授予，与大师徽章类似，但针对的是游戏系列。</p>
+                                    <p><strong>平台徽章：</strong>当您在某个平台的排名中位居第一时自动授予，与大师徽章类似，但针对的是游戏平台。</p>
+                                    <p><strong>记录徽章：</strong>在网站上发布 20、50、100、250、500、750、1000、1500、2500、5000、7500 或 10000 项记录时授予。</p>
+                                    <p><strong>游戏完成徽章：</strong>完成 1、5、10、25、50、75、100、125、150、175 或 200 款游戏时授予。在某款游戏的所有记录（不含 DLC）中都提交了分数，即视为完成该游戏。</p>
+                                    <p><strong>证明徽章：</strong>在网站上提交 20、50、100、250、500、750、1000、1500、2500、5000、7500 或 10000 份证明时授予。</p>
+                                    <p><strong>论坛徽章：</strong>在网站上发布 20、50、100、250、500、750、1000、1500、2500、5000、7500 或 10000 条消息时授予。</p>
+                                    <p><strong>捐赠徽章：</strong>向网站捐款时授予。</p>
+                                    <p><strong>登录徽章：</strong>根据您登录网站的次数授予，每天只计一次（5、10、25、50、75、100、150、200、350、500、750、1000）。</p>
+                                    <p>在网站右上角的个人区域中点击个人资料链接，即可查看您的徽章。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#medals">
+                                    金牌代表什么？白金奖牌呢？
+                                </button>
+                            </h3>
+                            <div id="medals" class="accordion-collapse collapse" data-bs-parent="#pointsBadges">
+                                <div class="accordion-body">
+                                    <p>当您在某项分数中排名第 1 时，无论是独占还是并列，都会获得<strong>金牌</strong>。</p>
+                                    <p>当您在某项分数中独占第 1 名（没有并列），并且至少领先一名其他会员时，会获得<strong>白金奖牌</strong>。因此，白金奖牌可以视为真正的“记录”。</p>
+                                    <p>在您的个人资料中，每枚白金奖牌也会同时计为一枚金牌。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Teams #}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-people me-2"></i>
+                        战队
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="teams">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#joinTeam">
+                                    如何加入心仪的战队？
+                                </button>
+                            </h3>
+                            <div id="joinTeam" class="accordion-collapse collapse" data-bs-parent="#teams">
+                                <div class="accordion-body">
+                                    <ol>
+                                        <li>登录网站。您必须尚未加入任何战队。</li>
+                                        <li>从<a href="{{ path('vgr_team_index', {status: 'OPENED'}) }}">开放招募的战队列表</a>中选择一支战队。</li>
+                                        <li>在该战队的资料页上点击“{{ 'team.profile.join_button'|trans({}, 'VgrTeam') }}”。</li>
+                                        <li>等待队长接受或拒绝您的请求。您可以在“<a href="{{ path('vgr_team_manage') }}">{{ 'team.manage.member.title'|trans({}, 'VgrTeam') }}</a>”中查看进度或取消请求。</li>
+                                    </ol>
+                                    <p>您可以向多支战队提出请求：一旦其中一项被接受，其余请求就会自动取消。</p>
+                                    <p class="mb-0"><strong>看不到按钮？</strong>可能是您尚未登录、该战队未开放招募、您已加入其他战队，或您的请求正在等待处理。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#recruitPlayer">
+                                    我是战队队长，如何招募玩家？
+                                </button>
+                            </h3>
+                            <div id="recruitPlayer" class="accordion-collapse collapse" data-bs-parent="#teams">
+                                <div class="accordion-body">
+                                    <p>队长无法邀请玩家，必须由玩家主动提出请求。</p>
+                                    <ol>
+                                        <li>前往“<a href="{{ path('vgr_team_manage') }}">{{ 'team.manage.member.title'|trans({}, 'VgrTeam') }}</a>”。</li>
+                                        <li>将战队状态设为“{{ 'team.profile.header.status_open'|trans({}, 'VgrTeam') }}”，然后保存。新建的战队默认不开放招募。</li>
+                                        <li>在“{{ 'team.manage.requests.title'|trans({}, 'VgrTeam') }}”下接受或拒绝收到的请求。</li>
+                                    </ol>
+                                    <p class="mb-0">请定期查看该页面：收到新请求时，系统不会通知您。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#teamBadges">
+                                    如何调整战队徽章的顺序？
+                                </button>
+                            </h3>
+                            <div id="teamBadges" class="accordion-collapse collapse" data-bs-parent="#teams">
+                                <div class="accordion-body">
+                                    <p>只有战队队长才能调整战队大师徽章的顺序。</p>
+                                    <ol>
+                                        <li>前往您的战队资料页，打开徽章标签页。</li>
+                                        <li>点击“{{ 'player.profile.badges.manage_link'|trans({}, 'VgrCore') }}”。</li>
+                                        <li>将徽章拖放到您想要的位置。</li>
+                                        <li>点击“{{ 'player.badges.manage.save'|trans({}, 'VgrCore') }}”：出现绿色提示即表示顺序已保存。</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Forum and Community #}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-chat-dots me-2"></i>
+                        论坛与社区
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="forumCommunity">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#forumRules">
+                                    论坛规则
+                                </button>
+                            </h3>
+                            <div id="forumRules" class="accordion-collapse collapse" data-bs-parent="#forumCommunity">
+                                <div class="accordion-body">
+                                    <p>与所有论坛一样，您需要：</p>
+                                    <ul>
+                                        <li>阅读各版块的规则（如有）。</li>
+                                        <li>清楚说明您的需求。请使用规范的语言，不要使用“短信体”。</li>
+                                        <li>避免在论坛中连续发布两条、三条或更多帖子。</li>
+                                        <li>需要补充时，请编辑原帖，而不是另发新帖。</li>
+                                        <li>尊重他人，不要使用侮辱性或令人反感的言辞。</li>
+                                    </ul>
+                                    <p><strong>注意：</strong>对于论坛上发布的涉及色情、恋童、兽交、种族歧视或其他可能冒犯他人的消息、图片或视频，Video Games Records 协会概不承担责任。如出现此类消息、图片或视频，版主将负责删除，并对发布者予以严厉处罚。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#communityGuidelines">
+                                    保持冷静，文明发言！
+                                </button>
+                            </h3>
+                            <div id="communityGuidelines" class="accordion-collapse collapse" data-bs-parent="#forumCommunity">
+                                <div class="accordion-body">
+                                    <p><strong>注意：</strong>对于在论坛或 VGR 网站任何其他区域发布的涉及色情、恋童、兽交或其他可能冒犯他人的消息、图片或视频，Video Games Records 协会概不承担责任。</p>
+                                    <p>如出现此类消息、图片或视频，版主将对发布者予以严厉处罚。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Account Management #}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-person-gear me-2"></i>
+                        账户管理
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="accountManagement">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#changeNickname">
+                                    我的昵称不适合我了
+                                </button>
+                            </h3>
+                            <div id="changeNickname" class="accordion-collapse collapse" data-bs-parent="#accountManagement">
+                                <div class="accordion-body">
+                                    <p><strong>可以更改昵称吗？</strong></p>
+                                    <p>当然可以，但必须有正当理由，因为更改昵称需要对网站的大量数据重新进行计算。</p>
+                                    <p>因此，如需更改昵称，请通过私信联系站长，并说明更改的理由。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Anti-Cheating and Rules #}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-shield-exclamation me-2"></i>
+                        反作弊与规则
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="antiCheating">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#emulationBan">
+                                    为什么 VGR 仍然禁止使用模拟器？
+                                </button>
+                            </h3>
+                            <div id="emulationBan" class="accordion-collapse collapse" data-bs-parent="#antiCheating">
+                                <div class="accordion-body">
+                                    <p>除允许的例外情况（Wii Virtual Console、WiiU/3DS 的 Nintendo eShop、向下兼容的系统、迷你/经典主机）外，VGR 仍然禁止使用模拟器，因为现有模拟器种类繁多，难以管理和控制。</p>
+                                    <p>非官方模拟器可以设置图形滤镜、自定义关卡、作弊码、快速存档等功能，这些都会极大地改变游戏体验和玩法。</p>
+                                    <p>VGR 始终致力于在市面上发售的各种游戏和主机上，提供在相同条件下可以相互比较的正当记录。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cheatingAccusation">
+                                    为什么有人指控我作弊？
+                                </button>
+                            </h3>
+                            <div id="cheatingAccusation" class="accordion-collapse collapse" data-bs-parent="#antiCheating">
+                                <div class="accordion-body">
+                                    <p>只要有至少一项记录令人怀疑或推定您既未遵守该游戏的特定规则（见游戏主页），也未遵守 VGR 规则，就会开设一个疑似作弊的讨论主题。</p>
+                                    <p>作弊主题带有“?”，表示其目的是列出并讨论可能的作弊者。被指控的会员可能会收到私信通知。</p>
+                                    <p>被指控的会员必须在 15 天内作出回应，尽可能详细地说明理由，并以尊重的态度回答指控者提出的问题。</p>
+                                    <p>如有必要，请随时要求指控者说明其观点，以避免误解或过于草率、片面的评论。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Contact Section #}
+            <div class="card">
+                <div class="card-body">
+                    <div class="text-center">
+                        <h3 class="h5 mb-2">没有找到答案？</h3>
+                        <p class="text-muted mb-4">
+                            我们的支持团队随时为您提供帮助
+                        </p>
+                        <div class="d-flex flex-column flex-sm-row align-items-center justify-content-center gap-3">
+                            <a href="mailto:support@videogamesrecords.net" class="text-decoration-none fw-medium">
+                                <i class="bi bi-envelope me-1"></i> support@videogamesrecords.net
+                            </a>
+                            <span class="d-none d-sm-inline text-muted">•</span>
+                            <a href="#" class="text-decoration-none fw-medium">
+                                <i class="bi bi-chat-dots me-1"></i> 联系我们
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

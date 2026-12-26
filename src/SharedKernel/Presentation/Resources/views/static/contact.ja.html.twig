@@ -1,0 +1,298 @@
+{% extends '@SharedKernel/base.html.twig' %}
+
+{% block title %}お問い合わせ - VGR{% endblock %}
+
+{% block meta_description %}お問い合わせやサポートの窓口を複数ご用意しています。運営チームがお手伝いします。{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    {# Header #}
+    <div class="text-center mb-5">
+        <div class="d-flex justify-content-center mb-3">
+            <div class="bg-primary bg-opacity-10 rounded-circle p-3">
+                <i class="bi bi-envelope-fill h1 text-primary mb-0"></i>
+            </div>
+        </div>
+        <h1 class="display-4 fw-bold mb-3">お問い合わせ</h1>
+        <p class="lead text-muted mx-auto" style="max-width: 800px;">
+            お問い合わせやサポートの窓口を複数ご用意しています。ご質問やお困りのことがあれば、運営チームがお手伝いします。
+        </p>
+    </div>
+
+    {# Main Contact Methods #}
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="row g-4 mb-5">
+                {# Email General #}
+                <div class="col-md-6">
+                    <div class="card h-100 border-2 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-4">
+                                <div class="bg-primary bg-opacity-10 rounded-3 p-3 me-3">
+                                    <i class="bi bi-envelope-fill h3 text-primary mb-0"></i>
+                                </div>
+                                <div>
+                                    <h3 class="h5 mb-1">総合お問い合わせメール</h3>
+                                    <p class="text-muted small mb-0">あらゆるご質問はこちらへ</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-light rounded-3 p-3 mb-4">
+                                <div class="d-flex gap-2 mb-2">
+                                    <span class="badge bg-secondary">連絡先</span>
+                                    <span class="badge bg-success bg-opacity-10 text-success border border-success">● 受付中</span>
+                                </div>
+                                <p class="font-monospace small bg-white p-3 rounded border border-2 border-dashed mb-0">
+                                    contact@videogamesrecords.net
+                                </p>
+                            </div>
+
+                            <p class="small text-muted mb-3">一般的なご質問、ご提案、ご意見</p>
+                            <div class="d-flex align-items-center gap-2 text-muted small mb-4">
+                                <i class="bi bi-clock"></i>
+                                <span>平均24～48時間</span>
+                            </div>
+
+                            <a href="mailto:contact@videogamesrecords.net" class="btn btn-primary">
+                                <i class="bi bi-envelope me-2"></i>メールを送る
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                {# Discord Server #}
+                <div class="col-md-6">
+                    <div class="card h-100 border-2 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-4">
+                                <div class="bg-primary bg-opacity-10 rounded-3 p-3 me-3" style="background-color: rgba(128, 0, 128, 0.1) !important;">
+                                    <i class="bi bi-chat-dots-fill h3 mb-0" style="color: purple;"></i>
+                                </div>
+                                <div>
+                                    <h3 class="h5 mb-1">Discordサーバー</h3>
+                                    <p class="text-muted small mb-0">コミュニティと迅速なサポート</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-light rounded-3 p-3 mb-4">
+                                <div class="d-flex gap-2 mb-2">
+                                    <span class="badge bg-secondary">連絡先</span>
+                                    <span class="badge bg-success bg-opacity-10 text-success border border-success">● 受付中</span>
+                                </div>
+                                <p class="font-monospace small bg-white p-3 rounded border border-2 border-dashed mb-0">
+                                    discord.gg/xh5QqaMzqm
+                                </p>
+                            </div>
+
+                            <p class="small text-muted mb-3">リアルタイムチャット、コミュニティによるサポート</p>
+                            <div class="d-flex align-items-center gap-2 text-muted small mb-4">
+                                <i class="bi bi-clock"></i>
+                                <span>即時（対応可能な場合）</span>
+                            </div>
+
+                            <a href="https://discord.gg/xh5QqaMzqm" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                                <i class="bi bi-chat-dots me-2"></i>Discordに参加
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Specialized Contacts #}
+            <div class="card mb-5 border-2">
+                <div class="card-header bg-primary bg-opacity-10">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-person me-2"></i>
+                        専門窓口
+                    </h2>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-4">
+                        {# Technical Support #}
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="border border-2 rounded-3 p-4 h-100 text-center">
+                                <div class="bg-primary bg-opacity-10 rounded-3 p-3 d-inline-block mb-3">
+                                    <i class="bi bi-bug-fill h4 text-primary mb-0"></i>
+                                </div>
+                                <h4 class="h6 fw-bold mb-2">テクニカルサポート</h4>
+                                <p class="small text-muted mb-3">バグ、技術的な問題、不具合</p>
+                                <a href="mailto:support@videogamesrecords.net" class="small text-primary text-decoration-none font-monospace">
+                                    support@videogamesrecords.net
+                                </a>
+                            </div>
+                        </div>
+
+                        {# Data Protection #}
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="border border-2 rounded-3 p-4 h-100 text-center">
+                                <div class="bg-primary bg-opacity-10 rounded-3 p-3 d-inline-block mb-3">
+                                    <i class="bi bi-shield-fill-check h4 text-primary mb-0"></i>
+                                </div>
+                                <h4 class="h6 fw-bold mb-2">データ保護</h4>
+                                <p class="small text-muted mb-3">GDPR、プライバシー、データの削除</p>
+                                <a href="mailto:dpo@videogamesrecords.net" class="small text-primary text-decoration-none font-monospace">
+                                    dpo@videogamesrecords.net
+                                </a>
+                            </div>
+                        </div>
+
+                        {# Suggestions & Ideas #}
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="border border-2 rounded-3 p-4 h-100 text-center">
+                                <div class="bg-primary bg-opacity-10 rounded-3 p-3 d-inline-block mb-3">
+                                    <i class="bi bi-lightbulb-fill h4 text-primary mb-0"></i>
+                                </div>
+                                <h4 class="h6 fw-bold mb-2">ご提案・アイデア</h4>
+                                <p class="small text-muted mb-3">新機能、改善案</p>
+                                <a href="mailto:ideas@videogamesrecords.net" class="small text-primary text-decoration-none font-monospace">
+                                    ideas@videogamesrecords.net
+                                </a>
+                            </div>
+                        </div>
+
+                        {# Partnerships #}
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="border border-2 rounded-3 p-4 h-100 text-center">
+                                <div class="bg-primary bg-opacity-10 rounded-3 p-3 d-inline-block mb-3">
+                                    <i class="bi bi-briefcase-fill h4 text-primary mb-0"></i>
+                                </div>
+                                <h4 class="h6 fw-bold mb-2">パートナーシップ</h4>
+                                <p class="small text-muted mb-3">コラボレーション、提携、ビジネスのご相談</p>
+                                <a href="mailto:business@videogamesrecords.net" class="small text-primary text-decoration-none font-monospace">
+                                    business@videogamesrecords.net
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Additional Info #}
+            <div class="row g-4 mb-5">
+                {# Support Hours #}
+                <div class="col-lg-4">
+                    <div class="card border-2 h-100">
+                        <div class="card-header">
+                            <h3 class="h6 mb-0">
+                                <i class="bi bi-clock me-2"></i>
+                                サポート時間
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="border-bottom py-3">
+                                <div class="d-flex justify-content-between">
+                                    <span class="fw-medium small">月曜日～金曜日</span>
+                                    <span class="text-muted small">9:00～18:00</span>
+                                </div>
+                            </div>
+                            <div class="border-bottom py-3">
+                                <div class="d-flex justify-content-between">
+                                    <span class="fw-medium small">週末</span>
+                                    <span class="text-muted small">限定的なサポート</span>
+                                </div>
+                            </div>
+                            <div class="py-3">
+                                <div class="d-flex justify-content-between">
+                                    <span class="fw-medium small">Discord</span>
+                                    <span class="text-muted small">24時間年中無休（コミュニティ）</span>
+                                </div>
+                            </div>
+                            <div class="alert alert-warning mt-3 mb-0">
+                                <p class="small mb-0">
+                                    <strong>注意：</strong>週末や祝日は返信にお時間をいただく場合があります。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {# Response Times #}
+                <div class="col-lg-4">
+                    <div class="card border-2 h-100">
+                        <div class="card-header">
+                            <h3 class="h6 mb-0">
+                                <i class="bi bi-chat-dots me-2"></i>
+                                返信までの目安
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="bg-success bg-opacity-10 border border-success rounded-3 p-3 mb-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="bg-success rounded-circle" style="width: 12px; height: 12px;"></div>
+                                        <span class="fw-medium small">Discord</span>
+                                    </div>
+                                    <span class="text-muted small">リアルタイム</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-primary bg-opacity-10 border border-primary rounded-3 p-3 mb-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="bg-primary rounded-circle" style="width: 12px; height: 12px;"></div>
+                                        <span class="fw-medium small">総合お問い合わせメール</span>
+                                    </div>
+                                    <span class="text-muted small">24～48時間</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-warning bg-opacity-10 border border-warning rounded-3 p-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="bg-warning rounded-circle" style="width: 12px; height: 12px;"></div>
+                                        <span class="fw-medium small">テクニカルサポート</span>
+                                    </div>
+                                    <span class="text-muted small">2～5日</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {# Quick Help #}
+                <div class="col-lg-4">
+                    <div class="card border-2 h-100">
+                        <div class="card-header">
+                            <h3 class="h6 mb-0">
+                                <i class="bi bi-lightbulb me-2"></i>
+                                クイックヘルプ
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="bg-primary bg-opacity-10 rounded-3 p-3">
+                                <h4 class="fw-bold small mb-2">お問い合わせの前に</h4>
+                                <ul class="small text-muted mb-0 ps-3">
+                                    <li>FAQを確認する</li>
+                                    <li>フォーラムの既存トピックを検索する</li>
+                                    <li>すぐに回答が欲しいときはDiscordで聞いてみる</li>
+                                    <li>メッセージに詳しい情報を記載する</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Footer #}
+            <div class="card border-2">
+                <div class="card-body text-center py-5">
+                    <div class="bg-primary bg-opacity-10 rounded-circle p-4 d-inline-block mb-4">
+                        <i class="bi bi-chat-dots-fill display-4 text-primary"></i>
+                    </div>
+                    <h3 class="h5 fw-bold mb-3">いつでもお手伝いします</h3>
+                    <p class="text-muted mb-4 mx-auto" style="max-width: 600px;">
+                        ご質問、ご提案、お困りのことがあれば、お気軽にお問い合わせください。
+                        専任チームが、皆さんに最高の体験をしていただけるようサポートします！
+                    </p>
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        <span class="badge bg-secondary">英語対応</span>
+                        <span class="badge bg-secondary">活発なコミュニティ</span>
+                        <span class="badge bg-secondary">迅速な返信</span>
+                        <span class="badge bg-secondary">プロフェッショナルな対応</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

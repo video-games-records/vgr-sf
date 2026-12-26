@@ -1,0 +1,414 @@
+{% extends '@SharedKernel/base.html.twig' %}
+
+{% block title %}关于我们 - VGR{% endblock %}
+
+{% block meta_description %}了解 Video Games Records 的故事、使命与团队{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    {# Header #}
+    <div class="text-center mb-5">
+        <div class="d-flex justify-content-center mb-3">
+            <div class="bg-primary bg-opacity-10 rounded-circle p-3">
+                <i class="bi bi-heart-fill h1 text-primary mb-0"></i>
+            </div>
+        </div>
+        <h1 class="display-4 fw-bold mb-3">关于我们</h1>
+        <p class="lead text-muted mx-auto" style="max-width: 600px;">
+            了解本平台背后的故事、使命与团队：在这里，热爱游戏、追求极致的玩家齐聚一堂。
+        </p>
+    </div>
+
+    {# Mission, Story, Values #}
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-10">
+            <div class="row g-4 mb-5">
+                {# Mission #}
+                <div class="col-md-4">
+                    <div class="card h-100 border-2">
+                        <div class="card-header bg-primary bg-opacity-10">
+                            <h2 class="h5 mb-0">
+                                <i class="bi bi-bullseye me-2"></i>
+                                我们的使命
+                            </h2>
+                        </div>
+                        <div class="card-body">
+                            <p>汇聚追求极致的游戏爱好者，打造全球电子游戏记录的权威平台。</p>
+                            <p>我们为每一位玩家提供一个平台，让大家留住自己的成就、分享攻略心得，并为那些突破极限的精彩表现喝彩。</p>
+                        </div>
+                    </div>
+                </div>
+
+                {# Story #}
+                <div class="col-md-4">
+                    <div class="card h-100 border-2">
+                        <div class="card-header bg-danger bg-opacity-10">
+                            <h2 class="h5 mb-0">
+                                <i class="bi bi-heart-fill me-2"></i>
+                                我们的故事
+                            </h2>
+                        </div>
+                        <div class="card-body">
+                            <p>Video Games Records 由 magicbart 于 2003 年创立，初衷很简单：不甘心看到那么多非凡的成就被人遗忘。</p>
+                            <p>最初只是一个个人项目，但凭借不断壮大的社区的热情，它很快就成了大家共同的冒险。</p>
+                        </div>
+                    </div>
+                </div>
+
+                {# Values #}
+                <div class="col-md-4">
+                    <div class="card h-100 border-2">
+                        <div class="card-header bg-success bg-opacity-10">
+                            <h2 class="h5 mb-0">
+                                <i class="bi bi-shield-check me-2"></i>
+                                我们的价值观
+                            </h2>
+                        </div>
+                        <div class="card-body">
+                            <p>我们的每一个决定都以核心价值观为准绳：</p>
+                            <ul class="mb-0">
+                                <li><strong>真实：</strong>每一项记录都经过严格核实</li>
+                                <li><strong>包容：</strong>每一位玩家都值得被认可</li>
+                                <li><strong>热情：</strong>对电子游戏的热爱指引着我们</li>
+                                <li><strong>社区：</strong>我们携手书写游戏历史</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Statistics #}
+            <div class="card mb-5 border-2">
+                <div class="card-header text-center">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-graph-up-arrow me-2"></i>
+                        我们的影响力
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4 text-center">
+                        <div class="col-6 col-md-3">
+                            <div class="p-3">
+                                <i class="bi bi-people-fill display-4 text-primary mb-2"></i>
+                                <div class="fs-2 fw-bold text-primary">5K+</div>
+                                <div class="text-muted small fw-medium">玩家</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="p-3">
+                                <i class="bi bi-trophy-fill display-4 text-primary mb-2"></i>
+                                <div class="fs-2 fw-bold text-primary">1.5M+</div>
+                                <div class="text-muted small fw-medium">记录</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="p-3">
+                                <i class="bi bi-controller display-4 text-primary mb-2"></i>
+                                <div class="fs-2 fw-bold text-primary">6K+</div>
+                                <div class="text-muted small fw-medium">游戏</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="p-3">
+                                <i class="bi bi-image-fill display-4 text-primary mb-2"></i>
+                                <div class="fs-2 fw-bold text-primary">500K+</div>
+                                <div class="text-muted small fw-medium">已证明的记录</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Team #}
+            <div class="card mb-5 border-2">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-people me-2"></i>
+                        我们的团队
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        {# magicbart #}
+                        <div class="col-sm-6 col-md-4 col-lg-3">
+                            <div class="text-center p-3 border rounded h-100">
+                                <img src="https://backoffice.video-games-records.com/users/1/avatar" alt="magicbart" class="rounded-circle mb-3" width="80" height="80">
+                                <h3 class="h6 fw-bold mb-1">magicbart</h3>
+                                <p class="text-primary small mb-2">创始人兼开发者</p>
+                                <p class="text-muted small mb-2">热衷于网站开发与用户体验设计</p>
+                                <div class="d-flex flex-wrap gap-1 justify-content-center">
+                                    <span class="badge bg-secondary">Vue.js</span>
+                                    <span class="badge bg-secondary">Symfony</span>
+                                    <span class="badge bg-secondary">UI/UX</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {# foxof #}
+                        <div class="col-sm-6 col-md-4 col-lg-3">
+                            <div class="text-center p-3 border rounded h-100">
+                                <img src="https://backoffice.video-games-records.com/users/1132/avatar" alt="foxof" class="rounded-circle mb-3" width="80" height="80">
+                                <h3 class="h6 fw-bold mb-1">foxof</h3>
+                                <p class="text-primary small mb-2">游戏添加员</p>
+                                <div class="d-flex flex-wrap gap-1 justify-content-center mt-3">
+                                    <span class="badge bg-secondary">内容管理</span>
+                                    <span class="badge bg-secondary">市场推广</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {# daftpunk #}
+                        <div class="col-sm-6 col-md-4 col-lg-3">
+                            <div class="text-center p-3 border rounded h-100">
+                                <img src="https://backoffice.video-games-records.com/users/3377/avatar" alt="daftpunk" class="rounded-circle mb-3" width="80" height="80">
+                                <h3 class="h6 fw-bold mb-1">daftpunk</h3>
+                                <p class="text-primary small mb-2">证明负责人</p>
+                                <div class="d-flex flex-wrap gap-1 justify-content-center mt-3">
+                                    <span class="badge bg-secondary">内容管理</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {# zephyraz #}
+                        <div class="col-sm-6 col-md-4 col-lg-3">
+                            <div class="text-center p-3 border rounded h-100">
+                                <img src="https://backoffice.video-games-records.com/users/3412/avatar" alt="zephyraz" class="rounded-circle mb-3" width="80" height="80">
+                                <h3 class="h6 fw-bold mb-1">zephyraz</h3>
+                                <p class="text-primary small mb-2">首席证明管理员</p>
+                                <div class="d-flex flex-wrap gap-1 justify-content-center mt-3">
+                                    <span class="badge bg-secondary">沟通</span>
+                                    <span class="badge bg-secondary">内容管理</span>
+                                    <span class="badge bg-secondary">市场推广</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {# Djon #}
+                        <div class="col-sm-6 col-md-4 col-lg-3">
+                            <div class="text-center p-3 border rounded h-100">
+                                <img src="https://backoffice.video-games-records.com/users/3589/avatar" alt="Djon" class="rounded-circle mb-3" width="80" height="80">
+                                <h3 class="h6 fw-bold mb-1">Djon</h3>
+                                <p class="text-primary small mb-2">证明管理员</p>
+                                <div class="d-flex flex-wrap gap-1 justify-content-center mt-3">
+                                    <span class="badge bg-secondary">内容管理</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {# Dark Eon Master #}
+                        <div class="col-sm-6 col-md-4 col-lg-3">
+                            <div class="text-center p-3 border rounded h-100">
+                                <img src="https://backoffice.video-games-records.com/users/3778/avatar" alt="Dark Eon Master" class="rounded-circle mb-3" width="80" height="80">
+                                <h3 class="h6 fw-bold mb-1">Dark Eon Master</h3>
+                                <p class="text-primary small mb-2">证明管理员</p>
+                                <div class="d-flex flex-wrap gap-1 justify-content-center mt-3">
+                                    <span class="badge bg-secondary">内容管理</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {# Yuri #}
+                        <div class="col-sm-6 col-md-4 col-lg-3">
+                            <div class="text-center p-3 border rounded h-100">
+                                <img src="https://backoffice.video-games-records.com/users/6094/avatar" alt="Yuri" class="rounded-circle mb-3" width="80" height="80">
+                                <h3 class="h6 fw-bold mb-1">Yuri</h3>
+                                <p class="text-primary small mb-2">管理员</p>
+                                <div class="d-flex flex-wrap gap-1 justify-content-center mt-3">
+                                    <span class="badge bg-secondary">内容管理</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {# BlackCydonia #}
+                        <div class="col-sm-6 col-md-4 col-lg-3">
+                            <div class="text-center p-3 border rounded h-100">
+                                <img src="https://backoffice.video-games-records.com/users/6325/avatar" alt="BlackCydonia" class="rounded-circle mb-3" width="80" height="80">
+                                <h3 class="h6 fw-bold mb-1">BlackCydonia</h3>
+                                <p class="text-primary small mb-2">证明管理员</p>
+                                <div class="d-flex flex-wrap gap-1 justify-content-center mt-3">
+                                    <span class="badge bg-secondary">内容管理</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {# TheRubyMoon #}
+                        <div class="col-sm-6 col-md-4 col-lg-3">
+                            <div class="text-center p-3 border rounded h-100">
+                                <img src="https://backoffice.video-games-records.com/users/7364/avatar" alt="TheRubyMoon" class="rounded-circle mb-3" width="80" height="80">
+                                <h3 class="h6 fw-bold mb-1">TheRubyMoon</h3>
+                                <p class="text-primary small mb-2">证明管理员</p>
+                                <div class="d-flex flex-wrap gap-1 justify-content-center mt-3">
+                                    <span class="badge bg-secondary">内容管理</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {# ThePandaEmperor #}
+                        <div class="col-sm-6 col-md-4 col-lg-3">
+                            <div class="text-center p-3 border rounded h-100">
+                                <img src="https://backoffice.video-games-records.com/users/8152/avatar" alt="ThePandaEmperor" class="rounded-circle mb-3" width="80" height="80">
+                                <h3 class="h6 fw-bold mb-1">ThePandaEmperor</h3>
+                                <p class="text-primary small mb-2">证明管理员</p>
+                                <div class="d-flex flex-wrap gap-1 justify-content-center mt-3">
+                                    <span class="badge bg-secondary">内容管理</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {# Tseko #}
+                        <div class="col-sm-6 col-md-4 col-lg-3">
+                            <div class="text-center p-3 border rounded h-100">
+                                <img src="https://backoffice.video-games-records.com/users/8288/avatar" alt="Tseko" class="rounded-circle mb-3" width="80" height="80">
+                                <h3 class="h6 fw-bold mb-1">Tseko</h3>
+                                <p class="text-primary small mb-2">证明管理员</p>
+                                <div class="d-flex flex-wrap gap-1 justify-content-center mt-3">
+                                    <span class="badge bg-secondary">内容管理</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {# TJ7 #}
+                        <div class="col-sm-6 col-md-4 col-lg-3">
+                            <div class="text-center p-3 border rounded h-100">
+                                <img src="https://backoffice.video-games-records.com/users/10848/avatar" alt="TJ7" class="rounded-circle mb-3" width="80" height="80">
+                                <h3 class="h6 fw-bold mb-1">TJ7</h3>
+                                <p class="text-primary small mb-2">管理员</p>
+                                <div class="d-flex flex-wrap gap-1 justify-content-center mt-3">
+                                    <span class="badge bg-secondary">内容管理</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Acknowledgments #}
+            <div class="card mb-5 border-2">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-heart me-2"></i>
+                        致谢
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted text-center mb-4">
+                        感谢所有曾为本平台的发展作出贡献的人。
+                    </p>
+                    <div class="row g-3">
+                        {% for contributor in [
+                            {'username': '33Tails', 'role': '版主'},
+                            {'username': 'Arcade', 'role': '版主'},
+                            {'username': 'Arvain', 'role': '版主'},
+                            {'username': 'Asep', 'role': '版主'},
+                            {'username': 'Basile', 'role': '版主'},
+                            {'username': 'BlackShark', 'role': '版主'},
+                            {'username': 'Delgan', 'role': '版主'},
+                            {'username': 'Denetorn', 'role': '版主'},
+                            {'username': 'earlcash05', 'role': '版主'},
+                            {'username': 'kloh', 'role': '设计师'},
+                            {'username': 'laoulou', 'role': '版主'},
+                            {'username': 'Lucario', 'role': '版主'},
+                            {'username': 'MBAcymru', 'role': '版主'},
+                            {'username': 'Mike-soad', 'role': '版主'},
+                            {'username': 'MTC', 'role': '版主'},
+                            {'username': 'narutokyuby', 'role': '版主'},
+                            {'username': 'niconoe', 'role': '开发者'},
+                            {'username': 'NintendoPlayers', 'role': '版主'},
+                            {'username': 'OkamiAma77', 'role': '管理员'},
+                            {'username': 'Smoka', 'role': '版主'},
+                            {'username': 'speedruntrainer', 'role': '版主'},
+                            {'username': 'super_toon_link', 'role': '版主'},
+                            {'username': 'thelegendarypsr', 'role': '版主'},
+                            {'username': 'thewebinator', 'role': '版主'},
+                            {'username': 'tomgeek', 'role': '版主'},
+                            {'username': 'Ultim\'D', 'role': '版主'},
+                            {'username': 'viviengaetan', 'role': '开发者'},
+                            {'username': 'xdman', 'role': '版主'}
+                        ] %}
+                            <div class="col-6 col-md-4 col-lg-2">
+                                <div class="text-center p-3 border rounded small">
+                                    <div class="fw-medium mb-1">{{ contributor.username }}</div>
+                                    <div class="text-muted" style="font-size: 0.75rem;">{{ contributor.role }}</div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            {# Features #}
+            <div class="card mb-5 border-2">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-award me-2"></i>
+                        我们的独特之处
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="text-center p-4 border rounded h-100">
+                                <div class="bg-light rounded p-3 mb-3 d-inline-block">
+                                    <i class="bi bi-code-square fs-3 text-purple"></i>
+                                </div>
+                                <h3 class="h6 fw-bold mb-2">开源</h3>
+                                <p class="text-muted small mb-0">开放源代码，欢迎社区贡献</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="text-center p-4 border rounded h-100">
+                                <div class="bg-light rounded p-3 mb-3 d-inline-block">
+                                    <i class="bi bi-globe fs-3 text-primary"></i>
+                                </div>
+                                <h3 class="h6 fw-bold mb-2">多语言</h3>
+                                <p class="text-muted small mb-0">界面提供多种语言</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="text-center p-4 border rounded h-100">
+                                <div class="bg-light rounded p-3 mb-3 d-inline-block">
+                                    <i class="bi bi-shield-check fs-3 text-success"></i>
+                                </div>
+                                <h3 class="h6 fw-bold mb-2">安全</h3>
+                                <p class="text-muted small mb-0">数据保护与可靠的身份验证</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="text-center p-4 border rounded h-100">
+                                <div class="bg-light rounded p-3 mb-3 d-inline-block">
+                                    <i class="bi bi-graph-up-arrow fs-3 text-warning"></i>
+                                </div>
+                                <h3 class="h6 fw-bold mb-2">持续发展</h3>
+                                <p class="text-muted small mb-0">根据您的反馈推出新功能</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Call to Action #}
+            <div class="card border-2">
+                <div class="card-body text-center py-5">
+                    <div class="bg-primary bg-opacity-10 rounded-circle p-3 d-inline-block mb-4">
+                        <i class="bi bi-people-fill display-4 text-primary"></i>
+                    </div>
+                    <h3 class="h4 fw-bold mb-3">加入我们的社区</h3>
+                    <p class="text-muted mb-4 mx-auto" style="max-width: 600px;">
+                        无论您是开发者、玩家、内容创作者，还是单纯热爱科技，
+                        我们的社区都有您的一席之地。欢迎分享知识、
+                        学习新事物，结识志同道合的朋友。
+                    </p>
+                    <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
+                        <a href="{{ path('app_register') }}" class="btn btn-primary btn-lg px-4">
+                            创建账户
+                        </a>
+                        <a href="mailto:support@videogamesrecords.net" class="btn btn-outline-secondary btn-lg px-4">
+                            联系我们
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

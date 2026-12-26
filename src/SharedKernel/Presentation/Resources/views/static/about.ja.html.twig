@@ -1,0 +1,414 @@
+{% extends '@SharedKernel/base.html.twig' %}
+
+{% block title %}サイトについて - VGR{% endblock %}
+
+{% block meta_description %}Video Games Recordsの歩み、使命、そして運営チームをご紹介します{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    {# Header #}
+    <div class="text-center mb-5">
+        <div class="d-flex justify-content-center mb-3">
+            <div class="bg-primary bg-opacity-10 rounded-circle p-3">
+                <i class="bi bi-heart-fill h1 text-primary mb-0"></i>
+            </div>
+        </div>
+        <h1 class="display-4 fw-bold mb-3">サイトについて</h1>
+        <p class="lead text-muted mx-auto" style="max-width: 600px;">
+            ゲームの腕を極める情熱的なコミュニティが集うこのプラットフォームの歩み、使命、そして運営チームをご紹介します。
+        </p>
+    </div>
+
+    {# Mission, Story, Values #}
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-10">
+            <div class="row g-4 mb-5">
+                {# Mission #}
+                <div class="col-md-4">
+                    <div class="card h-100 border-2">
+                        <div class="card-header bg-primary bg-opacity-10">
+                            <h2 class="h5 mb-0">
+                                <i class="bi bi-bullseye me-2"></i>
+                                私たちの使命
+                            </h2>
+                        </div>
+                        <div class="card-body">
+                            <p>最高のプレイを追い求める情熱的なコミュニティとともに、ビデオゲームの記録における世界的な拠り所を築くこと。</p>
+                            <p>すべてのプレイヤーが自らの偉業を後世に残し、攻略法を共有し、限界を押し広げる驚異的なパフォーマンスを称え合える場を提供しています。</p>
+                        </div>
+                    </div>
+                </div>
+
+                {# Story #}
+                <div class="col-md-4">
+                    <div class="card h-100 border-2">
+                        <div class="card-header bg-danger bg-opacity-10">
+                            <h2 class="h5 mb-0">
+                                <i class="bi bi-heart-fill me-2"></i>
+                                私たちの歩み
+                            </h2>
+                        </div>
+                        <div class="card-body">
+                            <p>Video Games Recordsは2003年にmagicbartによって設立されました。数々の素晴らしい偉業が忘れ去られていくことへの悔しさが、その出発点でした。</p>
+                            <p>個人プロジェクトとして始まったこのサイトは、成長を続けるコミュニティの熱意に支えられ、すぐにみんなで作り上げる冒険へと変わりました。</p>
+                        </div>
+                    </div>
+                </div>
+
+                {# Values #}
+                <div class="col-md-4">
+                    <div class="card h-100 border-2">
+                        <div class="card-header bg-success bg-opacity-10">
+                            <h2 class="h5 mb-0">
+                                <i class="bi bi-shield-check me-2"></i>
+                                私たちの価値観
+                            </h2>
+                        </div>
+                        <div class="card-body">
+                            <p>私たちのあらゆる判断は、次の価値観に基づいています。</p>
+                            <ul class="mb-0">
+                                <li><strong>信頼性：</strong>すべてのレコードを厳正に確認します</li>
+                                <li><strong>開かれた場：</strong>すべてのプレイヤーが評価されるべきです</li>
+                                <li><strong>情熱：</strong>ゲームへの愛が私たちの原動力です</li>
+                                <li><strong>コミュニティ：</strong>ともにゲームの歴史を築きます</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Statistics #}
+            <div class="card mb-5 border-2">
+                <div class="card-header text-center">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-graph-up-arrow me-2"></i>
+                        数字で見るVGR
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4 text-center">
+                        <div class="col-6 col-md-3">
+                            <div class="p-3">
+                                <i class="bi bi-people-fill display-4 text-primary mb-2"></i>
+                                <div class="fs-2 fw-bold text-primary">5K+</div>
+                                <div class="text-muted small fw-medium">プレイヤー</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="p-3">
+                                <i class="bi bi-trophy-fill display-4 text-primary mb-2"></i>
+                                <div class="fs-2 fw-bold text-primary">1.5M+</div>
+                                <div class="text-muted small fw-medium">レコード</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="p-3">
+                                <i class="bi bi-controller display-4 text-primary mb-2"></i>
+                                <div class="fs-2 fw-bold text-primary">6K+</div>
+                                <div class="text-muted small fw-medium">ゲーム</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="p-3">
+                                <i class="bi bi-image-fill display-4 text-primary mb-2"></i>
+                                <div class="fs-2 fw-bold text-primary">500K+</div>
+                                <div class="text-muted small fw-medium">証明済みレコード</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Team #}
+            <div class="card mb-5 border-2">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-people me-2"></i>
+                        運営チーム
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        {# magicbart #}
+                        <div class="col-sm-6 col-md-4 col-lg-3">
+                            <div class="text-center p-3 border rounded h-100">
+                                <img src="https://backoffice.video-games-records.com/users/1/avatar" alt="magicbart" class="rounded-circle mb-3" width="80" height="80">
+                                <h3 class="h6 fw-bold mb-1">magicbart</h3>
+                                <p class="text-primary small mb-2">創設者・開発者</p>
+                                <p class="text-muted small mb-2">Web開発とUXデザインに情熱を注いでいます</p>
+                                <div class="d-flex flex-wrap gap-1 justify-content-center">
+                                    <span class="badge bg-secondary">Vue.js</span>
+                                    <span class="badge bg-secondary">Symfony</span>
+                                    <span class="badge bg-secondary">UI/UX</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {# foxof #}
+                        <div class="col-sm-6 col-md-4 col-lg-3">
+                            <div class="text-center p-3 border rounded h-100">
+                                <img src="https://backoffice.video-games-records.com/users/1132/avatar" alt="foxof" class="rounded-circle mb-3" width="80" height="80">
+                                <h3 class="h6 fw-bold mb-1">foxof</h3>
+                                <p class="text-primary small mb-2">ゲーム追加担当</p>
+                                <div class="d-flex flex-wrap gap-1 justify-content-center mt-3">
+                                    <span class="badge bg-secondary">モデレーション</span>
+                                    <span class="badge bg-secondary">マーケティング</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {# daftpunk #}
+                        <div class="col-sm-6 col-md-4 col-lg-3">
+                            <div class="text-center p-3 border rounded h-100">
+                                <img src="https://backoffice.video-games-records.com/users/3377/avatar" alt="daftpunk" class="rounded-circle mb-3" width="80" height="80">
+                                <h3 class="h6 fw-bold mb-1">daftpunk</h3>
+                                <p class="text-primary small mb-2">証明マネージャー</p>
+                                <div class="d-flex flex-wrap gap-1 justify-content-center mt-3">
+                                    <span class="badge bg-secondary">モデレーション</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {# zephyraz #}
+                        <div class="col-sm-6 col-md-4 col-lg-3">
+                            <div class="text-center p-3 border rounded h-100">
+                                <img src="https://backoffice.video-games-records.com/users/3412/avatar" alt="zephyraz" class="rounded-circle mb-3" width="80" height="80">
+                                <h3 class="h6 fw-bold mb-1">zephyraz</h3>
+                                <p class="text-primary small mb-2">証明管理責任者</p>
+                                <div class="d-flex flex-wrap gap-1 justify-content-center mt-3">
+                                    <span class="badge bg-secondary">コミュニケーション</span>
+                                    <span class="badge bg-secondary">モデレーション</span>
+                                    <span class="badge bg-secondary">マーケティング</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {# Djon #}
+                        <div class="col-sm-6 col-md-4 col-lg-3">
+                            <div class="text-center p-3 border rounded h-100">
+                                <img src="https://backoffice.video-games-records.com/users/3589/avatar" alt="Djon" class="rounded-circle mb-3" width="80" height="80">
+                                <h3 class="h6 fw-bold mb-1">Djon</h3>
+                                <p class="text-primary small mb-2">証明管理者</p>
+                                <div class="d-flex flex-wrap gap-1 justify-content-center mt-3">
+                                    <span class="badge bg-secondary">モデレーション</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {# Dark Eon Master #}
+                        <div class="col-sm-6 col-md-4 col-lg-3">
+                            <div class="text-center p-3 border rounded h-100">
+                                <img src="https://backoffice.video-games-records.com/users/3778/avatar" alt="Dark Eon Master" class="rounded-circle mb-3" width="80" height="80">
+                                <h3 class="h6 fw-bold mb-1">Dark Eon Master</h3>
+                                <p class="text-primary small mb-2">証明管理者</p>
+                                <div class="d-flex flex-wrap gap-1 justify-content-center mt-3">
+                                    <span class="badge bg-secondary">モデレーション</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {# Yuri #}
+                        <div class="col-sm-6 col-md-4 col-lg-3">
+                            <div class="text-center p-3 border rounded h-100">
+                                <img src="https://backoffice.video-games-records.com/users/6094/avatar" alt="Yuri" class="rounded-circle mb-3" width="80" height="80">
+                                <h3 class="h6 fw-bold mb-1">Yuri</h3>
+                                <p class="text-primary small mb-2">管理者</p>
+                                <div class="d-flex flex-wrap gap-1 justify-content-center mt-3">
+                                    <span class="badge bg-secondary">モデレーション</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {# BlackCydonia #}
+                        <div class="col-sm-6 col-md-4 col-lg-3">
+                            <div class="text-center p-3 border rounded h-100">
+                                <img src="https://backoffice.video-games-records.com/users/6325/avatar" alt="BlackCydonia" class="rounded-circle mb-3" width="80" height="80">
+                                <h3 class="h6 fw-bold mb-1">BlackCydonia</h3>
+                                <p class="text-primary small mb-2">証明管理者</p>
+                                <div class="d-flex flex-wrap gap-1 justify-content-center mt-3">
+                                    <span class="badge bg-secondary">モデレーション</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {# TheRubyMoon #}
+                        <div class="col-sm-6 col-md-4 col-lg-3">
+                            <div class="text-center p-3 border rounded h-100">
+                                <img src="https://backoffice.video-games-records.com/users/7364/avatar" alt="TheRubyMoon" class="rounded-circle mb-3" width="80" height="80">
+                                <h3 class="h6 fw-bold mb-1">TheRubyMoon</h3>
+                                <p class="text-primary small mb-2">証明管理者</p>
+                                <div class="d-flex flex-wrap gap-1 justify-content-center mt-3">
+                                    <span class="badge bg-secondary">モデレーション</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {# ThePandaEmperor #}
+                        <div class="col-sm-6 col-md-4 col-lg-3">
+                            <div class="text-center p-3 border rounded h-100">
+                                <img src="https://backoffice.video-games-records.com/users/8152/avatar" alt="ThePandaEmperor" class="rounded-circle mb-3" width="80" height="80">
+                                <h3 class="h6 fw-bold mb-1">ThePandaEmperor</h3>
+                                <p class="text-primary small mb-2">証明管理者</p>
+                                <div class="d-flex flex-wrap gap-1 justify-content-center mt-3">
+                                    <span class="badge bg-secondary">モデレーション</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {# Tseko #}
+                        <div class="col-sm-6 col-md-4 col-lg-3">
+                            <div class="text-center p-3 border rounded h-100">
+                                <img src="https://backoffice.video-games-records.com/users/8288/avatar" alt="Tseko" class="rounded-circle mb-3" width="80" height="80">
+                                <h3 class="h6 fw-bold mb-1">Tseko</h3>
+                                <p class="text-primary small mb-2">証明管理者</p>
+                                <div class="d-flex flex-wrap gap-1 justify-content-center mt-3">
+                                    <span class="badge bg-secondary">モデレーション</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {# TJ7 #}
+                        <div class="col-sm-6 col-md-4 col-lg-3">
+                            <div class="text-center p-3 border rounded h-100">
+                                <img src="https://backoffice.video-games-records.com/users/10848/avatar" alt="TJ7" class="rounded-circle mb-3" width="80" height="80">
+                                <h3 class="h6 fw-bold mb-1">TJ7</h3>
+                                <p class="text-primary small mb-2">管理者</p>
+                                <div class="d-flex flex-wrap gap-1 justify-content-center mt-3">
+                                    <span class="badge bg-secondary">モデレーション</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Acknowledgments #}
+            <div class="card mb-5 border-2">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-heart me-2"></i>
+                        謝辞
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted text-center mb-4">
+                        これまでこのプラットフォームの発展に貢献してくださったすべての方々に感謝いたします。
+                    </p>
+                    <div class="row g-3">
+                        {% for contributor in [
+                            {'username': '33Tails', 'role': 'モデレーター'},
+                            {'username': 'Arcade', 'role': 'モデレーター'},
+                            {'username': 'Arvain', 'role': 'モデレーター'},
+                            {'username': 'Asep', 'role': 'モデレーター'},
+                            {'username': 'Basile', 'role': 'モデレーター'},
+                            {'username': 'BlackShark', 'role': 'モデレーター'},
+                            {'username': 'Delgan', 'role': 'モデレーター'},
+                            {'username': 'Denetorn', 'role': 'モデレーター'},
+                            {'username': 'earlcash05', 'role': 'モデレーター'},
+                            {'username': 'kloh', 'role': 'デザイナー'},
+                            {'username': 'laoulou', 'role': 'モデレーター'},
+                            {'username': 'Lucario', 'role': 'モデレーター'},
+                            {'username': 'MBAcymru', 'role': 'モデレーター'},
+                            {'username': 'Mike-soad', 'role': 'モデレーター'},
+                            {'username': 'MTC', 'role': 'モデレーター'},
+                            {'username': 'narutokyuby', 'role': 'モデレーター'},
+                            {'username': 'niconoe', 'role': '開発者'},
+                            {'username': 'NintendoPlayers', 'role': 'モデレーター'},
+                            {'username': 'OkamiAma77', 'role': '管理者'},
+                            {'username': 'Smoka', 'role': 'モデレーター'},
+                            {'username': 'speedruntrainer', 'role': 'モデレーター'},
+                            {'username': 'super_toon_link', 'role': 'モデレーター'},
+                            {'username': 'thelegendarypsr', 'role': 'モデレーター'},
+                            {'username': 'thewebinator', 'role': 'モデレーター'},
+                            {'username': 'tomgeek', 'role': 'モデレーター'},
+                            {'username': 'Ultim\'D', 'role': 'モデレーター'},
+                            {'username': 'viviengaetan', 'role': '開発者'},
+                            {'username': 'xdman', 'role': 'モデレーター'}
+                        ] %}
+                            <div class="col-6 col-md-4 col-lg-2">
+                                <div class="text-center p-3 border rounded small">
+                                    <div class="fw-medium mb-1">{{ contributor.username }}</div>
+                                    <div class="text-muted" style="font-size: 0.75rem;">{{ contributor.role }}</div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            {# Features #}
+            <div class="card mb-5 border-2">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-award me-2"></i>
+                        VGRの特長
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="text-center p-4 border rounded h-100">
+                                <div class="bg-light rounded p-3 mb-3 d-inline-block">
+                                    <i class="bi bi-code-square fs-3 text-purple"></i>
+                                </div>
+                                <h3 class="h6 fw-bold mb-2">オープンソース</h3>
+                                <p class="text-muted small mb-0">公開されたソースコードとコミュニティによる貢献</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="text-center p-4 border rounded h-100">
+                                <div class="bg-light rounded p-3 mb-3 d-inline-block">
+                                    <i class="bi bi-globe fs-3 text-primary"></i>
+                                </div>
+                                <h3 class="h6 fw-bold mb-2">多言語対応</h3>
+                                <p class="text-muted small mb-0">複数の言語に対応したインターフェース</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="text-center p-4 border rounded h-100">
+                                <div class="bg-light rounded p-3 mb-3 d-inline-block">
+                                    <i class="bi bi-shield-check fs-3 text-success"></i>
+                                </div>
+                                <h3 class="h6 fw-bold mb-2">安全</h3>
+                                <p class="text-muted small mb-0">データ保護と堅牢な認証</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="text-center p-4 border rounded h-100">
+                                <div class="bg-light rounded p-3 mb-3 d-inline-block">
+                                    <i class="bi bi-graph-up-arrow fs-3 text-warning"></i>
+                                </div>
+                                <h3 class="h6 fw-bold mb-2">進化し続ける</h3>
+                                <p class="text-muted small mb-0">皆さんの声をもとに新機能を追加</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Call to Action #}
+            <div class="card border-2">
+                <div class="card-body text-center py-5">
+                    <div class="bg-primary bg-opacity-10 rounded-circle p-3 d-inline-block mb-4">
+                        <i class="bi bi-people-fill display-4 text-primary"></i>
+                    </div>
+                    <h3 class="h4 fw-bold mb-3">コミュニティに参加しよう</h3>
+                    <p class="text-muted mb-4 mx-auto" style="max-width: 600px;">
+                        開発者、ゲーマー、コンテンツクリエイター、あるいは単にテクノロジーが好きな方も、
+                        このコミュニティにはあなたの居場所があります。知識を共有し、
+                        新しいことを学び、同じ情熱を持つ仲間とつながりましょう。
+                    </p>
+                    <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
+                        <a href="{{ path('app_register') }}" class="btn btn-primary btn-lg px-4">
+                            アカウント作成
+                        </a>
+                        <a href="mailto:support@videogamesrecords.net" class="btn btn-outline-secondary btn-lg px-4">
+                            お問い合わせ
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
