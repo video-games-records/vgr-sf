@@ -19,6 +19,11 @@
                     <a href="{{ path('vgr_ranking_z') }}" class="btn btn-default">
                         <i class="fa fa-balance-scale"></i> Ranking Z
                     </a>
+                    {% if is_granted('ROLE_SUPER_ADMIN') %}
+                        <a href="{{ path('zenstruck_messenger_monitor_dashboard') }}" class="btn btn-default">
+                            <i class="fa fa-envelope"></i> Messenger Monitor
+                        </a>
+                    {% endif %}
                 </div>
             </div>
         </div>
