@@ -71,7 +71,7 @@ class ArticleControllerTest extends WebTestCase
     }
 
     #[DataProvider('localizedDetails')]
-    public function testShowArticleIsLocalized(string $locale, string $date, string $views, string $back): void
+    public function testShowArticleIsLocalized(string $locale, string $date, string $views, string $comments, string $back): void
     {
         $article = ArticleFactory::new()->published()->with([
             'publishedAt' => new \DateTime('2026-12-22 12:00:00'),
@@ -83,18 +83,19 @@ class ArticleControllerTest extends WebTestCase
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextSame('article time', $date);
         $this->assertSelectorTextContains('article header', $views);
+        $this->assertSelectorTextSame('article header a[href="#comments"]', $comments);
         $this->assertSelectorTextContains('article a.btn', $back);
     }
 
     /**
-     * @return iterable<string, array{string, string, string, string}>
+     * @return iterable<string, array{string, string, string, string, string}>
      */
     public static function localizedDetails(): iterable
     {
-        yield 'en' => ['en', 'December 22, 2026', '41 views', 'Back to articles'];
-        yield 'fr' => ['fr', '22 décembre 2026', '41 vues', 'Retour aux articles'];
-        yield 'pt_BR' => ['pt_BR', '22 de dezembro de 2026', '41 visualizações', 'Voltar aos artigos'];
-        yield 'ja' => ['ja', '2026年12月22日', '41 回閲覧', '記事一覧に戻る'];
+        yield 'en' => ['en', 'December 22, 2026', '41 views', '0 comments', 'Back to articles'];
+        yield 'fr' => ['fr', '22 décembre 2026', '41 vues', '0 commentaires', 'Retour aux articles'];
+        yield 'pt_BR' => ['pt_BR', '22 de dezembro de 2026', '41 visualizações', '0 comentários', 'Voltar aos artigos'];
+        yield 'ja' => ['ja', '2026年12月22日', '41 回閲覧', '0 件のコメント', '記事一覧に戻る'];
     }
 
     // ------------------------------------------------------------------
@@ -124,7 +125,7 @@ class ArticleControllerTest extends WebTestCase
         $this->client->request('GET', $url);
         $this->assertResponseStatusCodeSame(404);
 
-        $this->client->request('POST', $url . '/comment', ['comment_type' => ['content' => 'Hello']]);
+        $this->client->request('POST', $url . '/comment', ['comment' => ['content' => 'Hello']]);
         $this->assertResponseStatusCodeSame(404);
     }
 
@@ -182,13 +183,16 @@ class ArticleControllerTest extends WebTestCase
 
         $this->client->loginUser($user, 'user');
 
-        $this->client->request(
-            'POST',
-            '/en/article/' . $article->getId() . '-' . $article->getSlug() . '/comment',
-            ['comment_type' => ['content' => 'This is my comment']],
+        $crawler = $this->client->request('GET', '/en/article/' . $article->getId() . '-' . $article->getSlug());
+        $this->client->submit(
+            $crawler->filter('button[name="comment_submit"]')->form(['comment[content]' => 'This is my comment'])
         );
 
+        // A rejected form redirects too: only the new comment proves the success.
         $this->assertResponseRedirects();
+        $this->client->followRedirect();
+        $this->assertSelectorTextContains('[id^="comment-"]', 'This is my comment');
+        $this->assertSelectorTextSame('article header a[href="#comments"]', '1 comment');
     }
 
     // ------------------------------------------------------------------

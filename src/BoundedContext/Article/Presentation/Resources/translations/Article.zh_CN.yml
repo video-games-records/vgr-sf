@@ -7,7 +7,7 @@ article:
   back: 返回文章列表
 
 comment:
-  count: "{0}条评论|{1}条评论|]1,Inf[条评论"
+  count: "{0}%count% 条评论|{1}%count% 条评论|]1,Inf[%count% 条评论"
   section_title: "{0}评论 (%count%)|{1}评论 (%count%)|]1,Inf[评论 (%count%)"
   form:
     content: 您的评论

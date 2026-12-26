@@ -7,7 +7,7 @@ article:
   back: Retour aux articles
 
 comment:
-  count: "{0}commentaires|{1}commentaire|]1,Inf[commentaires"
+  count: "{0}%count% commentaires|{1}%count% commentaire|]1,Inf[%count% commentaires"
   section_title: "{0}Commentaires (%count%)|{1}Commentaire (%count%)|]1,Inf[Commentaires (%count%)"
   form:
     content: Votre commentaire

@@ -7,7 +7,7 @@ article:
   back: 記事一覧に戻る
 
 comment:
-  count: "{0}コメント|{1}コメント|]1,Inf[コメント"
+  count: "{0}%count% 件のコメント|{1}%count% 件のコメント|]1,Inf[%count% 件のコメント"
   section_title: "{0}コメント (%count%)|{1}コメント (%count%)|]1,Inf[コメント (%count%)"
   form:
     content: コメントを入力

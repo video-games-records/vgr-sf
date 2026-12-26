@@ -7,7 +7,7 @@ article:
   back: Back to articles
 
 comment:
-  count: "{0}comments|{1}comment|]1,Inf[comments"
+  count: "{0}%count% comments|{1}%count% comment|]1,Inf[%count% comments"
   section_title: "{0}Comments (%count%)|{1}Comment (%count%)|]1,Inf[Comments (%count%)"
   form:
     content: Your comment
