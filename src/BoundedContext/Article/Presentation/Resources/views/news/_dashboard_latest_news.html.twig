@@ -7,7 +7,10 @@
         {% for article in articles %}
         <a href="{{ path('article_show', {id: article.id, slug: article.slug}) }}" class="text-decoration-none">
             <div class="small fw-semibold">{{ article.title(app.locale) }}</div>
-            <div class="text-muted dashboard-game-thumb__date">{{ article.publishedAt|user_date('d/m/Y') }}</div>
+            <div class="text-muted dashboard-game-thumb__date">
+                {{ article.publishedAt|user_date('d/m/Y') }}
+                <span class="ms-2">{{ include('@Article/news/_comment_count.html.twig', {article: article}, with_context = false) }}</span>
+            </div>
         </a>
         {% if not loop.last %}<hr class="my-1">{% endif %}
         {% endfor %}

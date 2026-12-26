@@ -1,0 +1,2 @@
+{% set label = 'comment.count'|trans({'%count%': article.nbComment}, 'Article') %}
+<span class="text-nowrap" title="{{ article.nbComment }} {{ label }}"><i class="bi bi-chat-dots" aria-hidden="true"></i> {{ article.nbComment }}<span class="visually-hidden"> {{ label }}</span></span>
