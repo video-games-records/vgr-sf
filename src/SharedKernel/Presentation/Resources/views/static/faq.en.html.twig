@@ -334,7 +334,33 @@
                             </h3>
                             <div id="joinTeam" class="accordion-collapse collapse" data-bs-parent="#teams">
                                 <div class="accordion-body">
-                                    <p>You need to request to join a team through the team's profile page. The team leader will then accept or refuse your request.</p>
+                                    <ol>
+                                        <li>Log in. You must not already be in a team.</li>
+                                        <li>Pick an open team from the <a href="{{ path('vgr_team_index', {status: 'OPENED'}) }}">list of open teams</a>.</li>
+                                        <li>On the team's profile, click "Join Team".</li>
+                                        <li>Wait for the leader to accept or refuse your request. You can follow or cancel it in <a href="{{ path('vgr_team_manage') }}">My Team</a>.</li>
+                                    </ol>
+                                    <p>You can send requests to several teams: as soon as one is accepted, the others are canceled.</p>
+                                    <p class="mb-0"><strong>Can't see the button?</strong> Either you are not logged in, the team is closed, you already have a team, or your request is already pending.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#recruitPlayer">
+                                    I am a team leader: how do I recruit a player?
+                                </button>
+                            </h3>
+                            <div id="recruitPlayer" class="accordion-collapse collapse" data-bs-parent="#teams">
+                                <div class="accordion-body">
+                                    <p>A leader cannot invite a player: the player has to send the request.</p>
+                                    <ol>
+                                        <li>Go to <a href="{{ path('vgr_team_manage') }}">My Team</a>.</li>
+                                        <li>Set the team status to "Open", then save. A new team is closed by default.</li>
+                                        <li>Accept or refuse the requests you receive under "Join Requests".</li>
+                                    </ol>
+                                    <p class="mb-0">Check this page regularly: you are not notified of new requests.</p>
                                 </div>
                             </div>
                         </div>
@@ -347,13 +373,12 @@
                             </h3>
                             <div id="teamBadges" class="accordion-collapse collapse" data-bs-parent="#teams">
                                 <div class="accordion-body">
-                                    <p>Note that only the team leader can classify the team Master Badges, and validate their place in the team MB board.</p>
+                                    <p>Only the team leader can order the team's Master Badges.</p>
                                     <ol>
-                                        <li>Go to your team profile.</li>
-                                        <li>Select the tabs "Badges"</li>
-                                        <li>Move the badges as you want</li>
-                                        <li>Confirm your choices by clicking on "Order badges" (at the bottom)</li>
-                                        <li>Wait around 1 min that a "Confirmation: OK" green window appears (don't move anything during this saving time).</li>
+                                        <li>Go to your team's profile, "Badges" tab.</li>
+                                        <li>Click "Manage badge order".</li>
+                                        <li>Drag and drop the badges into the order you want.</li>
+                                        <li>Click "Save order": a green message confirms that the order is saved.</li>
                                     </ol>
                                 </div>
                             </div>

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\SharedKernel\Functional\Web;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 class StaticTest extends AbstractWebTestCase
 {
     public function testFaq(): void
@@ -11,6 +13,28 @@ class StaticTest extends AbstractWebTestCase
         $this->client->request('GET', '/en/faq');
 
         $this->assertResponseIsSuccessful();
+    }
+
+    #[DataProvider('faqLocales')]
+    public function testFaqExplainsTeamWorkflow(string $locale): void
+    {
+        $this->client->request('GET', sprintf('/%s/faq', $locale));
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists(sprintf('#joinTeam a[href="/%s/teams?status=OPENED"]', $locale));
+        $this->assertSelectorExists(sprintf('#joinTeam a[href="/%s/team/manage"]', $locale));
+        $this->assertSelectorExists(sprintf('#recruitPlayer a[href="/%s/team/manage"]', $locale));
+        $this->assertSelectorExists('#teamBadges');
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function faqLocales(): iterable
+    {
+        yield 'english' => ['en'];
+        yield 'french' => ['fr'];
+        yield 'fallback to english' => ['de'];
     }
 
     public function testRules(): void

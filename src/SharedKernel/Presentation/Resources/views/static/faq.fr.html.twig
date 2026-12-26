@@ -334,7 +334,33 @@
                             </h3>
                             <div id="joinTeam" class="accordion-collapse collapse" data-bs-parent="#teams">
                                 <div class="accordion-body">
-                                    <p>Vous devez demander à rejoindre une équipe via le profil de l'équipe, puis attendre que le leader accepte ou refuse votre demande.</p>
+                                    <ol>
+                                        <li>Connectez-vous. Vous ne devez pas déjà faire partie d'une équipe.</li>
+                                        <li>Choisissez une équipe ouverte dans la <a href="{{ path('vgr_team_index', {status: 'OPENED'}) }}">liste des équipes ouvertes</a>.</li>
+                                        <li>Sur le profil de l'équipe, cliquez sur « Rejoindre l'équipe ».</li>
+                                        <li>Attendez que le leader accepte ou refuse votre demande. Vous pouvez la suivre ou l'annuler dans <a href="{{ path('vgr_team_manage') }}">Mon Équipe</a>.</li>
+                                    </ol>
+                                    <p>Vous pouvez envoyer une demande à plusieurs équipes : dès que l'une est acceptée, les autres sont annulées.</p>
+                                    <p class="mb-0"><strong>Le bouton n'apparaît pas ?</strong> Soit vous n'êtes pas connecté, soit l'équipe est fermée, soit vous avez déjà une équipe, soit votre demande est déjà en cours.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#recruitPlayer">
+                                    Je suis leader : comment recruter un joueur ?
+                                </button>
+                            </h3>
+                            <div id="recruitPlayer" class="accordion-collapse collapse" data-bs-parent="#teams">
+                                <div class="accordion-body">
+                                    <p>Un leader ne peut pas inviter un joueur : c'est au joueur d'envoyer sa demande.</p>
+                                    <ol>
+                                        <li>Allez dans <a href="{{ path('vgr_team_manage') }}">Mon Équipe</a>.</li>
+                                        <li>Passez le statut de l'équipe sur « Ouvert », puis enregistrez. Une nouvelle équipe est fermée par défaut.</li>
+                                        <li>Acceptez ou refusez les demandes reçues dans « Demandes d'adhésion ».</li>
+                                    </ol>
+                                    <p class="mb-0">Consultez cette page régulièrement : vous n'êtes pas prévenu des nouvelles demandes.</p>
                                 </div>
                             </div>
                         </div>
@@ -342,18 +368,17 @@
                         <div class="accordion-item">
                             <h3 class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#teamBadges">
-                                    Comment ordonner les master badges d'équipe?
+                                    Comment ordonner les master badges d'équipe ?
                                 </button>
                             </h3>
                             <div id="teamBadges" class="accordion-collapse collapse" data-bs-parent="#teams">
                                 <div class="accordion-body">
-                                    <p>Notez que seul le chef d'équipe peut classer les Master Badges d'équipe, et valider leur place dans le tableau des MB d'équipe.</p>
+                                    <p>Seul le leader peut ordonner les Master Badges de l'équipe.</p>
                                     <ol>
-                                        <li>Allez dans vle profil d'équipe.</li>
-                                        <li>Allers sur l'onglet "Badges"</li>
-                                        <li>Déplacez les badges comme vous le souhaitez</li>
-                                        <li>Confirmez vos choix en cliquant sur "Ordonner les badges" (tout en bas)</li>
-                                        <li>Attendez environ 1 min qu'un bandeau vert "Confirmation: OK" apparaisse (ne déplacez rien durant ce temps de sauvegarde)</li>
+                                        <li>Allez sur le profil de votre équipe, onglet « Badges ».</li>
+                                        <li>Cliquez sur « Gérer l'ordre des badges ».</li>
+                                        <li>Glissez-déposez les badges dans l'ordre souhaité.</li>
+                                        <li>Cliquez sur « Sauvegarder l'ordre » : un message vert confirme l'enregistrement.</li>
                                     </ol>
                                 </div>
                             </div>
