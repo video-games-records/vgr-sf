@@ -10,7 +10,6 @@ use App\BoundedContext\Forum\Domain\Entity\Topic;
 use App\BoundedContext\Forum\Infrastructure\Security\Voter\ForumVoter;
 use App\BoundedContext\Forum\Application\Service\TopicReadService;
 use App\BoundedContext\Forum\Infrastructure\Doctrine\Repository\CategoryRepository;
-use App\BoundedContext\Forum\Infrastructure\Doctrine\Repository\ForumUserLastVisitRepository;
 use App\BoundedContext\Forum\Infrastructure\Doctrine\Repository\TopicRepository;
 use App\BoundedContext\Forum\Infrastructure\Doctrine\Repository\TopicTypeRepository;
 use App\BoundedContext\Forum\Infrastructure\Doctrine\Repository\TopicUserLastVisitRepository;
@@ -37,7 +36,6 @@ class ForumController extends AbstractLocalizedController
         private readonly CategoryRepository $categoryRepository,
         private readonly TopicRepository $topicRepository,
         private readonly TopicTypeRepository $topicTypeRepository,
-        private readonly ForumUserLastVisitRepository $forumUserLastVisitRepository,
         private readonly TopicUserLastVisitRepository $topicUserLastVisitRepository,
         private readonly EntityManagerInterface $entityManager,
         private readonly TranslatorInterface $translator,
@@ -60,22 +58,17 @@ class ForumController extends AbstractLocalizedController
 
         // Calculate hasNewContent for each forum
         if ($user !== null) {
-            $forumVisits = $this->forumUserLastVisitRepository->findByUserIndexedByForum($user);
+            $unreadForumIds = $this->topicRepository->findUnreadForumIds($user);
 
             foreach ($categories as $category) {
                 foreach ($category->getForums() as $forum) {
-                    $visit = $forumVisits[(int) $forum->getId()] ?? null;
-                    $lastMessage = $forum->getLastMessage();
-
-                    if ($lastMessage === null) {
-                        $forum->hasNewContent = false;
-                    } elseif ($visit === null) {
-                        // Never visited = has new content
-                        $forum->hasNewContent = true;
-                    } else {
-                        $forum->hasNewContent = $lastMessage->getCreatedAt() > $visit->getLastVisitedAt();
-                    }
+                    $forum->hasNewContent = isset($unreadForumIds[(int) $forum->getId()]);
                 }
+            }
+
+            // Twig reads the public property, not the method of the same name
+            foreach ($recentTopics as $topic) {
+                $topic->hasNewContent = $topic->hasNewContent();
             }
         }
 

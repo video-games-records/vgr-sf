@@ -55,8 +55,34 @@ class TopicRepository extends ServiceEntityRepository
     }
 
     /**
-     * @return Topic[]
+     * Forums holding at least one topic the user has not read since its last message.
+     * Archived topics are ignored: they are not listed, so the user could not read them.
+     *
+     * @return array<int, true> Indexed by forum ID
      */
+    public function findUnreadForumIds(User $user): array
+    {
+        $forumIds = $this->createQueryBuilder('t')
+            ->select('DISTINCT IDENTITY(t.forum)')
+            ->innerJoin('t.lastMessage', 'lm')
+            ->leftJoin('t.userLastVisits', 'ulv', 'WITH', 'ulv.user = :user')
+            ->where('t.boolArchive = :archived')
+            ->andWhere('ulv.id IS NULL OR lm.createdAt > ulv.lastVisitedAt')
+            ->setParameter('user', $user)
+            ->setParameter('archived', false)
+            ->getQuery()
+            ->getSingleColumnResult();
+
+        $indexed = [];
+        foreach ($forumIds as $forumId) {
+            if (is_numeric($forumId)) {
+                $indexed[(int) $forumId] = true;
+            }
+        }
+
+        return $indexed;
+    }
+
     /**
      * @return Topic[]
      */

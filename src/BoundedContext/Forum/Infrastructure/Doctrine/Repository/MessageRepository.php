@@ -6,6 +6,7 @@ namespace App\BoundedContext\Forum\Infrastructure\Doctrine\Repository;
 
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use App\BoundedContext\Forum\Domain\Entity\Forum;
 use App\BoundedContext\Forum\Domain\Entity\Message;
 use App\BoundedContext\Forum\Domain\Entity\Topic;
 use App\BoundedContext\Forum\Domain\ValueObject\ForumStatus;
@@ -30,6 +31,37 @@ class MessageRepository extends ServiceEntityRepository
     {
         $this->getEntityManager()->remove($message);
         $this->getEntityManager()->flush();
+    }
+
+    public function findLastOfTopic(Topic $topic): ?Message
+    {
+        return $this->findOneBy(['topic' => $topic], ['createdAt' => 'DESC', 'id' => 'DESC']);
+    }
+
+    public function findLastOfForum(Forum $forum): ?Message
+    {
+        $message = $this->createQueryBuilder('m')
+            ->join('m.topic', 't')
+            ->where('t.forum = :forum')
+            ->setParameter('forum', $forum)
+            ->orderBy('m.createdAt', 'DESC')
+            ->addOrderBy('m.id', 'DESC')
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult();
+
+        return $message instanceof Message ? $message : null;
+    }
+
+    public function countByForum(Forum $forum): int
+    {
+        return (int) $this->createQueryBuilder('m')
+            ->select('COUNT(m.id)')
+            ->join('m.topic', 't')
+            ->where('t.forum = :forum')
+            ->setParameter('forum', $forum)
+            ->getQuery()
+            ->getSingleScalarResult();
     }
 
     /**

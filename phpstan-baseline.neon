@@ -190,24 +190,6 @@ parameters:
 			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
 			identifier: foreach.nonIterable
 			count: 1
-			path: src/BoundedContext/Forum/Infrastructure/Doctrine/Repository/ForumUserLastVisitRepository.php
-
-		-
-			message: '#^Cannot call method getForum\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/BoundedContext/Forum/Infrastructure/Doctrine/Repository/ForumUserLastVisitRepository.php
-
-		-
-			message: '#^Method App\\BoundedContext\\Forum\\Infrastructure\\Doctrine\\Repository\\ForumUserLastVisitRepository\:\:findByUserIndexedByForum\(\) should return array\<int, App\\BoundedContext\\Forum\\Domain\\Entity\\ForumUserLastVisit\> but returns array\<mixed\>\.$#'
-			identifier: return.type
-			count: 1
-			path: src/BoundedContext/Forum/Infrastructure/Doctrine/Repository/ForumUserLastVisitRepository.php
-
-		-
-			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
-			identifier: foreach.nonIterable
-			count: 1
 			path: src/BoundedContext/Forum/Infrastructure/Doctrine/Repository/MessageRepository.php
 
 		-

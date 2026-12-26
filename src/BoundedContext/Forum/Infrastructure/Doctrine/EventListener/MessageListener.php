@@ -17,7 +17,6 @@ use Symfony\Component\HtmlSanitizer\HtmlSanitizerInterface;
 #[AsEntityListener(event: Events::prePersist, method: 'prePersist', entity: Message::class)]
 #[AsEntityListener(event: Events::preUpdate, method: 'preUpdate', entity: Message::class)]
 #[AsEntityListener(event: Events::preRemove, method: 'preRemove', entity: Message::class)]
-#[AsEntityListener(event: Events::postRemove, method: 'postRemove', entity: Message::class)]
 class MessageListener
 {
     public function __construct(
@@ -69,38 +68,10 @@ class MessageListener
      */
     public function preRemove(Message $message, LifecycleEventArgs $event): void
     {
-        $topic = $message->getTopic();
-        $topic->setNbMessage($topic->getNbMessage() - 1);
-
         $i = 1;
-        foreach ($topic->getMessages() as $row) {
+        foreach ($message->getTopic()->getMessages() as $row) {
             $row->setPosition($i);
             $i++;
-        }
-
-        $forum = $topic->getForum();
-        $forum->setNbMessage($forum->getNbMessage() - 1);
-    }
-
-    /**
-     * @param Message $message
-     * @param LifecycleEventArgs $event
-     * @phpstan-param LifecycleEventArgs<EntityManagerInterface> $event
-     * @return void
-     */
-    public function postRemove(Message $message, LifecycleEventArgs $event): void
-    {
-        $topic = $message->getTopic();
-        $forum = $topic->getForum();
-        /** @var Message $lastMessage */
-        $lastMessage = $topic->getMessages()->last();
-        if ($message === $topic->getLastMessage()) {
-            $topic->setLastMessage($lastMessage);
-            $event->getObjectManager()->flush();
-        }
-        if ($message === $forum->getLastMessage()) {
-            $forum->setLastMessage($lastMessage);
-            $event->getObjectManager()->flush();
         }
     }
 }

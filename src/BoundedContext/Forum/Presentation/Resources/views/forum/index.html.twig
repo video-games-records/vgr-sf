@@ -18,7 +18,7 @@
                 {% set unreadCount = 0 %}
                 {% if is_granted('ROLE_USER') %}
                     {% for topic in recentTopics %}
-                        {% if topic.hasNewContent %}
+                        {% if topic.hasNewContent and is_granted('FORUM_VIEW', topic.forum) %}
                             {% set unreadCount = unreadCount + 1 %}
                         {% endif %}
                     {% endfor %}
