@@ -1,0 +1,49 @@
+breadcrumb:
+    home: 'ホーム'
+
+forum:
+    title: 'フォーラム'
+    tabs:
+        categories: 'カテゴリ'
+        recent: '最近の活動'
+    recent:
+        title: '過去%days%日間に投稿があったトピック'
+        no_topics: '過去%days%日間に投稿があったトピックはありません。'
+    table:
+        topic: 'トピック'
+    show:
+        new_topic: '新しいトピック'
+    unread: '未読メッセージ'
+    new: '新着'
+
+topic:
+    show:
+        description: '{0} メッセージはありません|{1} %count%件のメッセージ|]1,Inf[ %count%件のメッセージ'
+        no_message: 'このトピックにはまだメッセージがありません。'
+        messages_count: '{0} メッセージはありません|{1} %count%件のメッセージ|]1,Inf[ %count%件のメッセージ'
+    reply:
+        title: 'このトピックに返信'
+        form:
+            message: 'メッセージ'
+        submit: '返信を投稿'
+        success: 'メッセージを投稿しました。'
+        login_required: 'このトピックに返信するにはログインしてください。'
+        validation:
+            message_required: 'メッセージを入力してください。'
+    create:
+        title: '新しいトピックを作成'
+        breadcrumb: '新しいトピック'
+        header: '新しいトピックを作成'
+        success: 'トピックを作成しました。'
+        form:
+            name: 'トピックのタイトル'
+            message: 'メッセージ'
+            type: 'トピックの種類'
+            type_placeholder: '種類を選択...'
+            cancel: 'キャンセル'
+            submit: 'トピックを作成'
+        validation:
+            name_required: 'トピックのタイトルを入力してください。'
+            name_too_short: 'タイトルは3文字以上で入力してください。'
+            name_too_long: 'タイトルは255文字以内で入力してください。'
+            message_required: 'トピックのメッセージを入力してください。'

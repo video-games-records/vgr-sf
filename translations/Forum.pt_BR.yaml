@@ -1,0 +1,49 @@
+breadcrumb:
+    home: 'Início'
+
+forum:
+    title: 'Fórum'
+    tabs:
+        categories: 'Categorias'
+        recent: 'Atividade Recente'
+    recent:
+        title: 'Tópicos com atividade nos últimos %days% dias'
+        no_topics: 'Nenhum tópico com atividade recente nos últimos %days% dias.'
+    table:
+        topic: 'Tópico'
+    show:
+        new_topic: 'Novo Tópico'
+    unread: 'Mensagens não lidas'
+    new: 'Novo'
+
+topic:
+    show:
+        description: '{0} Nenhuma mensagem|{1} %count% mensagem|]1,Inf[ %count% mensagens'
+        no_message: 'Ainda não há mensagens neste tópico.'
+        messages_count: '{0} Nenhuma mensagem|{1} %count% mensagem|]1,Inf[ %count% mensagens'
+    reply:
+        title: 'Responder a este tópico'
+        form:
+            message: 'Sua mensagem'
+        submit: 'Publicar Resposta'
+        success: 'Sua mensagem foi publicada com sucesso.'
+        login_required: 'Você precisa fazer login para responder a este tópico.'
+        validation:
+            message_required: 'Por favor, insira sua mensagem.'
+    create:
+        title: 'Criar um Novo Tópico'
+        breadcrumb: 'Novo Tópico'
+        header: 'Criar um Novo Tópico'
+        success: 'Seu tópico foi criado com sucesso.'
+        form:
+            name: 'Título do Tópico'
+            message: 'Sua mensagem'
+            type: 'Tipo de Tópico'
+            type_placeholder: 'Selecione um tipo...'
+            cancel: 'Cancelar'
+            submit: 'Criar Tópico'
+        validation:
+            name_required: 'Por favor, insira um título para o seu tópico.'
+            name_too_short: 'O título deve ter pelo menos 3 caracteres.'
+            name_too_long: 'O título não pode exceder 255 caracteres.'
+            message_required: 'Por favor, insira uma mensagem para o seu tópico.'

@@ -1,0 +1,243 @@
+breadcrumb:
+    home: 'Início'
+
+game:
+    breadcrumb:
+        games: 'Jogos'
+    list:
+        title: 'Lista de Jogos'
+        breadcrumb: 'Jogos'
+        header: 'Jogos'
+        description: 'Exibindo %count% jogo(s)'
+        meta_description: 'Veja todos os jogos que começam com %letter%'
+        select_letter: 'Selecione uma letra'
+        showing_results: '%count% jogo(s) encontrado(s)'
+        no_games: 'Nenhum jogo encontrado que comece com %letter%'
+        try_another_letter: 'Tente selecionar outra letra'
+    featured:
+        title: 'Próximos Jogos'
+        breadcrumb: 'Próximos Jogos'
+        header: 'Próximos Jogos'
+        description: 'Jogos em preparação para lançamento no site'
+        meta_description: 'Descubra os próximos jogos que serão adicionados ao Video Games Records'
+        no_games: 'Nenhum jogo previsto no momento'
+        status_created: 'Recém-criados'
+        status_created_desc: 'Jogos adicionados recentemente ao banco de dados'
+        status_add_score: 'Adicionando Recordes'
+        status_add_score_desc: 'Os recordes destes jogos estão sendo adicionados'
+        status_add_picture: 'Adicionando Imagens'
+        status_add_picture_desc: 'Capturas de tela e imagens estão sendo adicionadas'
+        status_completed: 'Quase Prontos'
+        status_completed_desc: 'Estes jogos serão ativados muito em breve'
+    show:
+        title: 'Detalhes do Jogo'
+        meta_description: 'Veja os recordes e rankings de %game%'
+        about: 'Sobre este Jogo'
+        groups_title: 'Modos de Jogo e Categorias'
+        charts: 'recordes'
+        players: 'jogadores'
+        scores: 'pontuações'
+        no_charts: 'Ainda não há recordes'
+        no_groups: 'Nenhum modo de jogo disponível ainda'
+        storyline: 'História'
+        download: 'Download'
+        download_button: 'Baixar Jogo'
+        submit_scores: 'Enviar Pontuações'
+    stats:
+        charts: 'recordes'
+        players: 'jogadores'
+        scores: 'pontuações'
+
+group:
+    show:
+        title: 'Recordes'
+        meta_description: 'Veja os rankings e recordes de %group% em %game%'
+        charts: 'recordes'
+        players: 'jogadores'
+        scores: 'pontuações'
+        charts_title: 'Recordes'
+        no_charts: 'Nenhum recorde disponível ainda'
+        video_proof_required: 'Prova em vídeo obrigatória'
+        submit_scores: 'Enviar Pontuações'
+
+chart:
+    show:
+        meta_description: 'Veja o ranking de %chart% em %game%'
+        video_proof_required: 'Prova em vídeo obrigatória'
+        scores: 'pontuações'
+        rankings_title: 'Ranking'
+        rank: 'Posição'
+        player: 'Jogador'
+        score: 'Pontuação'
+        points: 'Pontos'
+        status: 'Status'
+        action: 'Ação'
+        detail: 'Detalhes'
+        last_update: 'Última atualização'
+        no_rankings: 'Nenhum ranking disponível ainda'
+        submit_score: 'Enviar Pontuação'
+
+platform:
+    index:
+        title: 'Plataformas'
+        breadcrumb: 'Plataformas'
+        header: 'Plataformas'
+        description: 'Explore %count% plataforma(s)'
+        meta_description: 'Explore todas as plataformas de videogame e seus jogos'
+        no_platforms: 'Nenhuma plataforma disponível'
+    show:
+        title: 'Detalhes da Plataforma'
+        meta_description: 'Veja os jogos e rankings de %platform%'
+        tab_games: 'Jogos'
+        tab_leaderboard: 'Ranking'
+        no_games: 'Nenhum jogo disponível para esta plataforma'
+        no_rankings: 'Nenhum ranking disponível ainda'
+    stats:
+        games: 'jogos'
+    leaderboard:
+        rank: 'Posição'
+        player: 'Jogador'
+        points: 'Pontos'
+
+serie:
+    index:
+        title: 'Séries'
+        breadcrumb: 'Séries'
+        header: 'Séries'
+        description: 'Explore %count% séries'
+        meta_description: 'Explore todas as séries de jogos e seus títulos'
+        no_series: 'Nenhuma série disponível'
+    show:
+        title: 'Detalhes da Série'
+        meta_description: 'Veja os jogos e rankings de %serie%'
+        tab_games: 'Jogos'
+        tab_leaderboard_points: 'Pontos'
+        tab_leaderboard_medals: 'Medalhas'
+        no_games: 'Nenhum jogo disponível para esta série'
+        no_rankings: 'Nenhum ranking disponível ainda'
+    stats:
+        games: 'jogos'
+        players: 'jogadores'
+    leaderboard:
+        rank: 'Posição'
+        player: 'Jogador'
+        points: 'Pontos'
+
+player:
+    index:
+        title: 'Jogadores'
+        breadcrumb: 'Jogadores'
+        header: 'Jogadores'
+        description: '%count% jogadores ativos'
+        meta_description: 'Veja todos os jogadores e suas estatísticas'
+        no_players: 'Nenhum jogador encontrado'
+        showing_results: 'Exibindo %start% a %end% de %total% jogadores'
+        column_pseudo: 'Jogador'
+        column_points: 'Pontos'
+        column_games: 'Jogos'
+        column_charts: 'Recordes'
+        column_registered: 'Registrado em'
+        column_last_login: 'Último Login'
+
+player_chart:
+    search:
+        title: 'Pesquisar Pontuações'
+        results: 'Resultados'
+        no_results: 'Nenhuma pontuação encontrada para os critérios selecionados.'
+        game: 'Jogo'
+        group: 'Grupo'
+        chart: 'Recorde'
+        player: 'Jogador'
+        rank: 'Posição'
+        points: 'Pontos'
+        platform: 'Plataforma'
+        value: 'Valor'
+        page: 'Página'
+    latest:
+        page_title: 'Últimas Pontuações'
+        meta_description: 'Veja as últimas pontuações enviadas nos últimos %period% dias'
+        breadcrumb: 'Últimas Pontuações'
+        header: 'Últimas Pontuações'
+        card_title: 'Últimas Pontuações'
+        see_all: 'Ver todas'
+        scores_count: 'pontuações'
+        filter_period: 'Período'
+        period_1: '24 horas'
+        period_7: '7 dias'
+        period_14: '14 dias'
+        period_30: '30 dias'
+        column_player: 'Jogador'
+        column_game: 'Jogo'
+        column_group: 'Grupo'
+        column_chart: 'Recorde'
+        column_score: 'Pontuação'
+        column_rank: 'Posição'
+        column_status: 'Status'
+        column_date: 'Data'
+        no_scores: 'Nenhuma pontuação encontrada neste período'
+        no_scores_card: 'Nenhuma pontuação recente'
+        pagination_info: 'Página %current% de %total% (%items% pontuações)'
+
+score:
+    form:
+        title: 'Enviar Pontuações'
+        charts: 'Recordes'
+        chart: 'Recorde'
+        current_score: 'Pontuação Atual'
+        new_score: 'Nova Pontuação'
+        platform: 'Plataforma'
+        status: 'Status'
+        rank: 'Posição'
+        modified: 'modificado'
+        no_charts: 'Nenhum recorde encontrado'
+        submit: 'Enviar Pontuações'
+        search_label: 'Pesquisar Recordes'
+        search_placeholder: 'Pesquisar por nome do recorde...'
+        search_button: 'Pesquisar'
+        clear_search: 'Limpar pesquisa'
+        pagination_info: 'Página %current% de %total% (%items% recordes)'
+
+friend:
+    title: 'Amigos'
+    header: 'Meus Amigos'
+    description: '%count% amigo(s)'
+    empty: 'Você ainda não tem amigos. Pesquise jogadores para adicioná-los!'
+    add:
+        label: 'Adicionar um amigo'
+        placeholder: 'Pesquisar jogadores...'
+        submit: 'Adicionar'
+        success: 'Amigo adicionado com sucesso'
+        error:
+            not_found: 'Jogador não encontrado'
+            self: 'Você não pode adicionar a si mesmo como amigo'
+            already_friend: 'Este jogador já está na sua lista de amigos'
+    remove:
+        success: 'Amigo removido com sucesso'
+        confirm: 'Remover este amigo?'
+    column:
+        player: 'Jogador'
+        actions: 'Ações'
+
+lost_position:
+    title: 'Posições Perdidas'
+    header: 'Posições Perdidas'
+    description: '%count% posição(ões) perdida(s)'
+    new: 'nova'
+    empty: 'Nenhuma posição perdida. Bom trabalho!'
+    filter:
+        game: 'Jogo'
+        all_games: 'Todos os jogos'
+        submit: 'Filtrar'
+    column:
+        date: 'Data'
+        game: 'Jogo'
+        group: 'Grupo'
+        chart: 'Recorde'
+        old_rank: 'Posição Anterior'
+        new_rank: 'Nova Posição'
+    select_all: 'Selecionar Tudo'
+    delete_selected: 'Excluir Selecionadas'
+    confirm_delete: 'Excluir as posições perdidas selecionadas?'
+    flash:
+        deleted: '%count% posição(ões) perdida(s) excluída(s)'
+        no_selection: 'Nenhuma posição selecionada'

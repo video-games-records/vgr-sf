@@ -1,0 +1,243 @@
+breadcrumb:
+    home: 'ホーム'
+
+game:
+    breadcrumb:
+        games: 'ゲーム'
+    list:
+        title: 'ゲーム一覧'
+        breadcrumb: 'ゲーム'
+        header: 'ゲーム'
+        description: '%count%本のゲームを表示中'
+        meta_description: '「%letter%」で始まるすべてのゲームを見る'
+        select_letter: '文字を選択'
+        showing_results: '%count%本のゲームが見つかりました'
+        no_games: '「%letter%」で始まるゲームは見つかりませんでした'
+        try_another_letter: '別の文字を選択してみてください'
+    featured:
+        title: '近日追加予定のゲーム'
+        breadcrumb: '近日追加予定のゲーム'
+        header: '近日追加予定のゲーム'
+        description: '現在公開準備中のゲーム'
+        meta_description: 'Video Games Recordsに近日追加されるゲームをご覧ください'
+        no_games: '現在、追加予定のゲームはありません'
+        status_created: '作成されたばかり'
+        status_created_desc: 'データベースに最近追加されたゲーム'
+        status_add_score: '記録を追加中'
+        status_add_score_desc: '記録を追加しているゲームです'
+        status_add_picture: '画像を追加中'
+        status_add_picture_desc: 'スクリーンショットと画像を追加しています'
+        status_completed: 'まもなく公開'
+        status_completed_desc: 'まもなく公開されるゲームです'
+    show:
+        title: 'ゲーム詳細'
+        meta_description: '%game%の記録とランキングを見る'
+        about: 'このゲームについて'
+        groups_title: 'ゲームモード＆カテゴリー'
+        charts: '記録'
+        players: 'プレイヤー'
+        scores: 'スコア'
+        no_charts: 'まだ記録がありません'
+        no_groups: '利用可能なゲームモードはまだありません'
+        storyline: 'ストーリー'
+        download: 'ダウンロード'
+        download_button: 'ゲームをダウンロード'
+        submit_scores: 'スコアを投稿'
+    stats:
+        charts: '記録'
+        players: 'プレイヤー'
+        scores: 'スコア'
+
+group:
+    show:
+        title: '記録'
+        meta_description: '%game%の%group%の記録を見る'
+        charts: '記録'
+        players: 'プレイヤー'
+        scores: 'スコア'
+        charts_title: '記録'
+        no_charts: 'まだ記録がありません'
+        video_proof_required: '動画による証明が必要'
+        submit_scores: 'スコアを投稿'
+
+chart:
+    show:
+        meta_description: '%game%の%chart%のランキングを見る'
+        video_proof_required: '動画による証明が必要'
+        scores: 'スコア'
+        rankings_title: 'ランキング'
+        rank: '順位'
+        player: 'プレイヤー'
+        score: 'スコア'
+        points: 'ポイント'
+        status: 'ステータス'
+        action: '操作'
+        detail: '詳細'
+        last_update: '最終更新'
+        no_rankings: 'まだランキングがありません'
+        submit_score: 'スコアを投稿'
+
+platform:
+    index:
+        title: 'プラットフォーム'
+        breadcrumb: 'プラットフォーム'
+        header: 'プラットフォーム'
+        description: '%count%個のプラットフォームを見る'
+        meta_description: 'すべてのゲームプラットフォームとそのゲームを見る'
+        no_platforms: 'プラットフォームがありません'
+    show:
+        title: 'プラットフォーム詳細'
+        meta_description: '%platform%のゲームとランキングを見る'
+        tab_games: 'ゲーム'
+        tab_leaderboard: 'ランキング'
+        no_games: 'このプラットフォームのゲームはありません'
+        no_rankings: 'まだランキングがありません'
+    stats:
+        games: 'ゲーム'
+    leaderboard:
+        rank: '順位'
+        player: 'プレイヤー'
+        points: 'ポイント'
+
+serie:
+    index:
+        title: 'シリーズ'
+        breadcrumb: 'シリーズ'
+        header: 'シリーズ'
+        description: '%count%個のシリーズを見る'
+        meta_description: 'すべてのゲームシリーズとそのゲームを見る'
+        no_series: 'シリーズがありません'
+    show:
+        title: 'シリーズ詳細'
+        meta_description: '%serie%のゲームとランキングを見る'
+        tab_games: 'ゲーム'
+        tab_leaderboard_points: 'ポイント'
+        tab_leaderboard_medals: 'メダル'
+        no_games: 'このシリーズのゲームはありません'
+        no_rankings: 'まだランキングがありません'
+    stats:
+        games: 'ゲーム'
+        players: 'プレイヤー'
+    leaderboard:
+        rank: '順位'
+        player: 'プレイヤー'
+        points: 'ポイント'
+
+player:
+    index:
+        title: 'プレイヤー'
+        breadcrumb: 'プレイヤー'
+        header: 'プレイヤー'
+        description: 'アクティブなプレイヤー %count% 人'
+        meta_description: 'すべてのプレイヤーとその統計を見る'
+        no_players: 'プレイヤーが見つかりません'
+        showing_results: '%total%人中%start%～%end%人を表示中'
+        column_pseudo: 'プレイヤー'
+        column_points: 'ポイント'
+        column_games: 'ゲーム数'
+        column_charts: '記録数'
+        column_registered: '登録日'
+        column_last_login: '最終ログイン'
+
+player_chart:
+    search:
+        title: 'スコア検索'
+        results: '検索結果'
+        no_results: '選択した条件に一致するスコアは見つかりませんでした。'
+        game: 'ゲーム'
+        group: 'グループ'
+        chart: '記録'
+        player: 'プレイヤー'
+        rank: '順位'
+        points: 'ポイント'
+        platform: 'プラットフォーム'
+        value: '値'
+        page: 'ページ'
+    latest:
+        page_title: '最新スコア'
+        meta_description: '過去%period%日間に投稿された最新スコアを見る'
+        breadcrumb: '最新スコア'
+        header: '最新スコア'
+        card_title: '最新スコア'
+        see_all: 'すべて見る'
+        scores_count: 'スコア'
+        filter_period: '期間'
+        period_1: '24時間'
+        period_7: '7日間'
+        period_14: '14日間'
+        period_30: '30日間'
+        column_player: 'プレイヤー'
+        column_game: 'ゲーム'
+        column_group: 'グループ'
+        column_chart: '記録'
+        column_score: 'スコア'
+        column_rank: '順位'
+        column_status: 'ステータス'
+        column_date: '日付'
+        no_scores: 'この期間のスコアは見つかりませんでした'
+        no_scores_card: '最近のスコアはありません'
+        pagination_info: '%current% / %total% ページ（スコア%items%件）'
+
+score:
+    form:
+        title: 'スコアを投稿'
+        charts: '記録'
+        chart: '記録'
+        current_score: '現在のスコア'
+        new_score: '新しいスコア'
+        platform: 'プラットフォーム'
+        status: 'ステータス'
+        rank: '順位'
+        modified: '変更済み'
+        no_charts: '記録が見つかりません'
+        submit: 'スコアを投稿'
+        search_label: '記録を検索'
+        search_placeholder: '記録名で検索...'
+        search_button: '検索'
+        clear_search: '検索をクリア'
+        pagination_info: '%current% / %total% ページ（記録%items%件）'
+
+friend:
+    title: 'フレンド'
+    header: 'マイフレンド'
+    description: 'フレンド%count%人'
+    empty: 'まだフレンドがいません。プレイヤーを検索して追加しましょう！'
+    add:
+        label: 'フレンドを追加'
+        placeholder: 'プレイヤーを検索...'
+        submit: '追加'
+        success: 'フレンドを追加しました'
+        error:
+            not_found: 'プレイヤーが見つかりません'
+            self: '自分自身をフレンドに追加することはできません'
+            already_friend: 'このプレイヤーはすでにフレンドリストに登録されています'
+    remove:
+        success: 'フレンドを削除しました'
+        confirm: 'このフレンドを削除しますか？'
+    column:
+        player: 'プレイヤー'
+        actions: '操作'
+
+lost_position:
+    title: '失った順位'
+    header: '失った順位'
+    description: '失った順位：%count%件'
+    new: '新着'
+    empty: '失った順位はありません。素晴らしいです！'
+    filter:
+        game: 'ゲーム'
+        all_games: 'すべてのゲーム'
+        submit: '絞り込む'
+    column:
+        date: '日付'
+        game: 'ゲーム'
+        group: 'グループ'
+        chart: '記録'
+        old_rank: '以前の順位'
+        new_rank: '新しい順位'
+    select_all: 'すべて選択'
+    delete_selected: '選択した項目を削除'
+    confirm_delete: '選択した失った順位を削除しますか？'
+    flash:
+        deleted: '失った順位を%count%件削除しました'
+        no_selection: '項目が選択されていません'

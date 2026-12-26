@@ -46,6 +46,7 @@ profile:
     password: "Mot de passe"
     parameters: "Paramètres"
     security: "Sécurité"
+    platforms: "Comptes liés"
 
   # Section : Informations personnelles
   personal_info:

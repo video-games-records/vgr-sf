@@ -1,12 +1,90 @@
+breadcrumb:
+  home: 首页
+
 game:
+  list:
+    title: 游戏列表
+    meta_description: "以 %letter% 开头的游戏列表"
+    breadcrumb: 游戏
+    header: 游戏
+    description: "找到 %count% 款游戏"
+    select_letter: 选择字母
+    showing_results: "显示 %count% 款游戏"
+    no_games: "未找到以 %letter% 开头的游戏"
+    try_another_letter: 请尝试选择其他字母
+  latest:
+    title: 最新游戏
+    meta_description: 探索 Video Games Records 最新收录的游戏
+    breadcrumb: 最新游戏
+    header: 最新游戏
+    description: "最新收录的 %count% 款游戏"
+    showing_results: "显示 %count% 款游戏"
+    no_games: 未找到游戏
+    card_title: 最新游戏
+    no_games_card: 暂无最新游戏
+  game_of_day:
+    title: 今日游戏
+    no_game: 今日暂无推荐游戏
   show:
+    title: 世界纪录与排名 | Video Games Records
+    meta_description: "探索 %game% 的世界纪录与排名。%nbPlayer% 名玩家在 %nbChart% 个排行榜上展开竞争。在 Video Games Records 上追踪您的分数，与全球玩家一较高下。"
+    seo:
+      keywords: "%game%, %game% 世界纪录, %game% 排名, %game% 排行榜, %game% 高分, %game% 速通, video games records"
     inactive_admin_preview: "您正以管理员身份查看此游戏。该游戏尚未激活，其他玩家无法看到它。"
+    about: 关于
+    groups_title: 分组
+    charts: 项记录
+    no_charts: 暂无记录
+    players: 名玩家
+    scores: 个分数
+    no_groups: 未找到分组
+    storyline: 剧情
+    download: 下载
+    download_button: 下载游戏
+    submit_scores: 提交分数
+    rankings_title: 排名
+    rankings:
+      player_points: 玩家积分
+      player_medals: 玩家奖牌
+      team_points: 战队积分
+      team_medals: 战队奖牌
+      records: 记录
+      proofs: 证明
+      view_team_players: 查看战队玩家
 
 group:
+  show:
+    title: 分组
+    meta_description: "%game% 中 %group% 的记录与排名"
+    charts: 项记录
+    charts_title: 记录
+    top_scores: 最高分数
+    players: 名玩家
+    scores: 个分数
+    no_charts: 暂无记录
+    submit_scores: 提交分数
+    video_proof_required: 需要视频证明
   top_scores:
+    chart: 记录
+    your_score: 您的分数
+    your_rank: 您的排名
+    best_score: 最佳分数
+    best_player: 最佳玩家
     tied_players: "%count% 位玩家"
+    no_data: 暂无分数
+
+chart:
+  show:
+    disabled_rankings_title: 已停用的分数
+
+common:
+  loading: 加载中...
+  error: 发生错误
 
 player:
+  home_recent_games:
+    card_title: 我最近的游戏
+    no_games: 还没有玩过任何游戏
   index:
     title: 玩家
     meta_description: 浏览并筛选 Video Games Records 上的所有注册玩家。
@@ -65,12 +143,45 @@ player:
       messages: 论坛消息
 
     badges:
+      master_title: 大师徽章
+      serie_title: 系列徽章
+      platform_title: 平台徽章
+      country_title: 国家/地区徽章
+      forum_title: 论坛徽章
+      connexion_title: 登录徽章
+      chart_title: 记录徽章
+      proof_title: 证明徽章
+      donation_title: 捐赠徽章
       game_completed_title: 游戏完成徽章
+      value: 价值
+      obtained: 获得时间
+      no_badges: 暂无徽章
+      manage_link: 管理徽章顺序
+      manage_title: 管理我的徽章
+    games:
+      title: 游戏
+      column_game: 游戏
+      column_medals: 奖牌
+      column_points: 积分
+      column_rank: 排名
+      no_games: 暂无游戏
 
     last_scores:
       title: 最新分数
       advanced_search: 高级搜索
       no_scores: 暂无分数
+    proofs:
+      title: 证明
+      column_game: 游戏
+      column_statuses: 状态
+      column_chart: 记录
+      column_score: 分数
+      column_rank: 排名
+      column_status: 状态
+      column_proof: 证明
+      no_proofs: 暂无证明
+      no_scores_for_game: 此游戏暂无分数
+      back_to_games: 返回游戏列表
 
     header:
       member_since: 注册时间
@@ -89,6 +200,8 @@ player:
       points_performance: 积分与表现
       medals_records: 奖牌（记录）
       cups_games: 奖杯（游戏）
+      medals_over_time: 奖牌走势
+      positions_distribution: 名次分布
       about: 关于
 
     rankings:
@@ -121,22 +234,92 @@ player:
       no_messages: 暂无论坛消息
       no_results: 没有符合搜索条件的消息
       search_placeholder: 搜索主题或消息...
+  badges:
+    manage:
+      title: 管理我的徽章
+      subtitle: 拖放即可调整大师徽章的顺序。
+      back_to_profile: 返回个人资料
+      save: 保存顺序
+      saved: 顺序已成功保存！
+      error: 保存时发生错误。请重试。
+      drag_hint: 拖动徽章调整顺序，然后点击“保存顺序”。
+
+team:
+  badges:
+    manage:
+      title: 管理战队徽章
+      subtitle: 拖放即可调整战队大师徽章的顺序。
+      back_to_profile: 返回战队资料
+      save: 保存顺序
+      saved: 顺序已成功保存！
+      error: 保存时发生错误。请重试。
+      drag_hint: 拖动徽章调整顺序，然后点击“保存顺序”。
 
 player_chart:
+  latest:
+    card_title: 最新分数
+    no_scores_card: 暂无最新分数
+    see_all: 查看全部
   search:
     last_update: 最后更新
   show:
+    meta_description: "%player% 在 %chart% 上的分数 - %game%"
+    score_detail: 分数详情
+    player: 玩家
+    score_info: 分数信息
+    rank: 排名
+    points: 积分
+    score: 分数
+    additional_info: 其他信息
+    status: 状态
+    last_update: 最后更新
+    proof: 证明
+    view_proof: 查看证明
+    no_proof: 尚未提交证明
     lost_video_proof: "该记录在2021年之前已通过视频证明。视频在网站迁移到YouTube时丢失，但该记录仍被视为已证明。"
+    proof_picture: 图片
+    proof_video: 视频
+    back_to_chart: 返回记录
     request_proof_title: 请求证明
     request_proof_message_label: "消息（可选）"
     request_proof_message_placeholder: 添加消息以解释您的请求...
     request_proof_submit: 请求证明
     request_proof_daily_limit_reached: 您已达到每天5次证明请求的上限。
+    upload_proof: 上传证明
+    upload_drag_drop: 将图片拖放到此处
+    upload_or_click: 或点击选择文件
+    upload_formats: 支持的格式：JPEG、PNG（最大 5MB）
+    upload_submit: 上传证明
+    youtube_url: YouTube 视频链接
+    youtube_hint: 粘贴 YouTube 视频的完整链接
+    video_submit: 提交视频
 
 my_proofs:
+  title: 我的证明
+  column_game: 游戏
+  column_statuses: 状态
   click_to_view_game: 点击查看游戏
   column_platforms: 平台
+  no_games: 暂无游戏
+  back_to_games: 返回游戏列表
+  no_scores_for_game: 此游戏暂无分数
+  upload_label: 上传证明
+  upload_submit: 发送
+  upload_formats: 支持的格式：JPEG、PNG（最大 5MB）
+  upload_success: 证明上传成功
+  upload_error: 上传证明时出错
+  upload_invalid_file: 文件无效。支持的格式：JPEG、PNG（最大 5MB）
+  upload_not_allowed: 无法为此分数上传证明
   upload_disabled: 由于维护，证明上传暂时禁用
+  upload_drag_drop: 将图片拖放到此处
+  upload_or_click: 或点击选择文件
+  upload_sending: 发送中...
+  delete_button: 删除证明
+  delete_confirm: 确认删除？
+  delete_sending: 删除中...
+  delete_success: 证明已成功删除
+  delete_error: 删除证明时出错
+  delete_not_allowed: 无法删除此分数的证明
 
 game_history:
   title: 游戏历史
@@ -165,6 +348,73 @@ sidebar:
   chart_switcher_title: 切换榜单
   chart_prev: 上一个
   chart_next: 下一个
+
+leaderboard:
+  tabs:
+    players: 玩家
+    teams: 战队
+  columns:
+    rank: "#"
+    player: 玩家
+    team: 战队
+    points: 积分
+    games: 游戏
+    master_badges: 大师徽章
+  no_players: 未找到玩家
+  no_teams: 未找到战队
+  chart_points:
+    title: 记录积分排行榜
+    page_title: 记录积分排行榜 - Video Games Records
+  game_points:
+    title: 游戏积分排行榜
+    page_title: 游戏积分排行榜 - Video Games Records
+  medals:
+    title: 奖牌排行榜
+    page_title: 奖牌排行榜 - Video Games Records
+  cups:
+    title: 奖杯排行榜
+    page_title: 奖杯排行榜 - Video Games Records
+  badges:
+    title: 徽章排行榜
+    page_title: 徽章排行榜 - Video Games Records
+  proofs:
+    title: 证明排行榜
+    page_title: 证明排行榜 - Video Games Records
+
+profile:
+  player:
+    title: 玩家资料
+    description: 管理您的玩家资料、社交链接和个人信息。
+    section:
+      communication: 联系方式
+      personal_info: 个人信息
+    form:
+      website:
+        label: 网站
+        placeholder: "https://www.example.com"
+      youtube:
+        label: YouTube
+        placeholder: 您的 YouTube 频道名称
+      twitch:
+        label: Twitch
+        placeholder: 您的 Twitch 频道名称
+      discord:
+        label: Discord
+        placeholder: 您的 Discord 用户名
+      presentation:
+        label: 介绍
+        placeholder: 介绍一下您自己...
+      collection:
+        label: 收藏
+        placeholder: 描述您的游戏收藏...
+      birth_date:
+        label: 出生日期
+      country:
+        label: 国家/地区
+        placeholder: 选择您的国家/地区
+      submit: 保存更改
+    message:
+      success: 您的玩家资料已成功更新。
 
 player_game:
   close_to_master_badge:

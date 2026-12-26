@@ -51,20 +51,34 @@ my_videos:
   edit_modal:
     title: "Video bearbeiten"
   form:
+    video_info: Video-Informationen
     title:
       label: "Titel"
       placeholder: "Video-Titel eingeben"
       help: "Geben Sie Ihrem Video einen klaren, beschreibenden Titel"
       required: "Titel ist erforderlich"
+      min_length: "Der Titel muss mindestens %limit% Zeichen lang sein"
+      max_length: "Der Titel darf %limit% Zeichen nicht überschreiten"
+    description:
+      label: Beschreibung
+      placeholder: Optionale Beschreibung Ihres Videos
+      help: Fügen Sie eine Beschreibung hinzu, damit Zuschauer Ihr Video besser verstehen
+      max_length: "Die Beschreibung darf %limit% Zeichen nicht überschreiten"
     url:
       label: "Video-URL"
+      placeholder: "https://youtube.com/watch?v=..."
       required: "Video-URL ist erforderlich"
+      invalid: Bitte geben Sie eine gültige URL ein
+      help: URL von YouTube, Twitch oder einer anderen Videoplattform
     game:
       label: "Spiel"
+      placeholder: Spiel auswählen (optional)
     tags:
       label: "Tags"
+      placeholder: Tags auswählen
       help: "Fügen Sie Tags für dieses Video hinzu oder entfernen Sie sie"
     save: "Änderungen speichern"
+    saving: Wird gespeichert...
     cancel: "Abbrechen"
   edit:
     title: "Video Bearbeiten"
@@ -74,3 +88,7 @@ my_videos:
   delete:
     success: "Video erfolgreich gelöscht!"
     confirm: "Sind Sie sicher, dass Sie dieses Video löschen möchten?"
+  error:
+    loading_form: Fehler beim Laden des Bearbeitungsformulars
+    save_failed: Änderungen konnten nicht gespeichert werden
+    delete_failed: Video konnte nicht gelöscht werden

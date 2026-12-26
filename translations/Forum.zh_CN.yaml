@@ -1,0 +1,49 @@
+breadcrumb:
+    home: '首页'
+
+forum:
+    title: '论坛'
+    tabs:
+        categories: '分类'
+        recent: '最近动态'
+    recent:
+        title: '最近 %days% 天内有动态的主题'
+        no_topics: '最近 %days% 天内没有动态的主题。'
+    table:
+        topic: '主题'
+    show:
+        new_topic: '新主题'
+    unread: '未读帖子'
+    new: '新'
+
+topic:
+    show:
+        description: '{0} 暂无帖子|{1} %count% 条帖子|]1,Inf[ %count% 条帖子'
+        no_message: '本主题暂无帖子。'
+        messages_count: '{0} 暂无帖子|{1} %count% 条帖子|]1,Inf[ %count% 条帖子'
+    reply:
+        title: '回复此主题'
+        form:
+            message: '您的消息'
+        submit: '发表回复'
+        success: '您的消息已成功发布。'
+        login_required: '您必须登录才能回复此主题。'
+        validation:
+            message_required: '请输入您的消息。'
+    create:
+        title: '创建新主题'
+        breadcrumb: '新主题'
+        header: '创建新主题'
+        success: '您的主题已成功创建。'
+        form:
+            name: '主题标题'
+            message: '您的消息'
+            type: '主题类型'
+            type_placeholder: '选择类型...'
+            cancel: '取消'
+            submit: '创建主题'
+        validation:
+            name_required: '请输入主题标题。'
+            name_too_short: '标题长度至少为 3 个字符。'
+            name_too_long: '标题长度不能超过 255 个字符。'
+            message_required: '请输入主题的消息内容。'

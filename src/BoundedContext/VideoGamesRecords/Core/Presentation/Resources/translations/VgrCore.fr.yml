@@ -232,16 +232,16 @@ player:
       collection: Collection
 
     badges:
-      master_title: Master Badges
-      serie_title: Serie Badges
-      platform_title: Platform Badges
+      master_title: Badges Master
+      serie_title: Badges Série
+      platform_title: Badges Plateforme
       country_title: Badges Pays
-      forum_title: Forum Badges
-      connexion_title: Connection Badges
-      chart_title: Records Badges
-      proof_title: Proof Badges
-      donation_title: Donation Badges
-      game_completed_title: Game Completed Badges
+      forum_title: Badges Forum
+      connexion_title: Badges Connexion
+      chart_title: Badges Record
+      proof_title: Badges Preuves
+      donation_title: Badges Donations
+      game_completed_title: Badges Jeux terminés
       value: Valeur
       obtained: Obtenu le
       no_badges: Aucun badge pour le moment

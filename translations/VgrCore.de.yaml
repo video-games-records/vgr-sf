@@ -1,0 +1,243 @@
+breadcrumb:
+    home: 'Startseite'
+
+game:
+    breadcrumb:
+        games: 'Spiele'
+    list:
+        title: 'Spieleliste'
+        breadcrumb: 'Spiele'
+        header: 'Spiele'
+        description: '%count% Spiel(e) werden angezeigt'
+        meta_description: 'Durchsuchen Sie alle Spiele, die mit %letter% beginnen'
+        select_letter: 'Buchstaben auswählen'
+        showing_results: '%count% Spiel(e) gefunden'
+        no_games: 'Keine Spiele gefunden, die mit %letter% beginnen'
+        try_another_letter: 'Versuchen Sie es mit einem anderen Buchstaben'
+    featured:
+        title: 'Kommende Spiele'
+        breadcrumb: 'Kommende Spiele'
+        header: 'Kommende Spiele'
+        description: 'Spiele, deren Veröffentlichung gerade vorbereitet wird'
+        meta_description: 'Entdecken Sie die Spiele, die demnächst auf Video Games Records erscheinen'
+        no_games: 'Derzeit keine kommenden Spiele'
+        status_created: 'Gerade erstellt'
+        status_created_desc: 'Kürzlich in die Datenbank aufgenommene Spiele'
+        status_add_score: 'Rekorde werden hinzugefügt'
+        status_add_score_desc: 'Für diese Spiele werden gerade Rekorde angelegt'
+        status_add_picture: 'Bilder werden hinzugefügt'
+        status_add_picture_desc: 'Screenshots und Bilder werden gerade hinzugefügt'
+        status_completed: 'Bald verfügbar'
+        status_completed_desc: 'Diese Spiele werden in Kürze freigeschaltet'
+    show:
+        title: 'Spieldetails'
+        meta_description: 'Rekorde und Ranglisten zu %game% ansehen'
+        about: 'Über dieses Spiel'
+        groups_title: 'Spielmodi & Kategorien'
+        charts: 'Rekorde'
+        players: 'Spieler'
+        scores: 'Scores'
+        no_charts: 'Noch keine Rekorde'
+        no_groups: 'Noch keine Spielmodi verfügbar'
+        storyline: 'Handlung'
+        download: 'Herunterladen'
+        download_button: 'Spiel herunterladen'
+        submit_scores: 'Scores eintragen'
+    stats:
+        charts: 'Rekorde'
+        players: 'Spieler'
+        scores: 'Scores'
+
+group:
+    show:
+        title: 'Rekorde'
+        meta_description: 'Ranglisten und Rekorde zu %group% in %game% ansehen'
+        charts: 'Rekorde'
+        players: 'Spieler'
+        scores: 'Scores'
+        charts_title: 'Rekorde'
+        no_charts: 'Noch keine Rekorde verfügbar'
+        video_proof_required: 'Videobeweis erforderlich'
+        submit_scores: 'Scores eintragen'
+
+chart:
+    show:
+        meta_description: 'Rangliste zu %chart% in %game% ansehen'
+        video_proof_required: 'Videobeweis erforderlich'
+        scores: 'Scores'
+        rankings_title: 'Rangliste'
+        rank: 'Rang'
+        player: 'Spieler'
+        score: 'Score'
+        points: 'Punkte'
+        status: 'Status'
+        action: 'Aktion'
+        detail: 'Details'
+        last_update: 'Letzte Aktualisierung'
+        no_rankings: 'Noch keine Rangliste verfügbar'
+        submit_score: 'Score eintragen'
+
+platform:
+    index:
+        title: 'Plattformen'
+        breadcrumb: 'Plattformen'
+        header: 'Plattformen'
+        description: '%count% Plattform(en) durchsuchen'
+        meta_description: 'Durchsuchen Sie alle Spieleplattformen und ihre Spiele'
+        no_platforms: 'Keine Plattformen verfügbar'
+    show:
+        title: 'Plattformdetails'
+        meta_description: 'Spiele und Ranglisten für %platform% ansehen'
+        tab_games: 'Spiele'
+        tab_leaderboard: 'Rangliste'
+        no_games: 'Keine Spiele für diese Plattform verfügbar'
+        no_rankings: 'Noch keine Rangliste verfügbar'
+    stats:
+        games: 'Spiele'
+    leaderboard:
+        rank: 'Rang'
+        player: 'Spieler'
+        points: 'Punkte'
+
+serie:
+    index:
+        title: 'Serien'
+        breadcrumb: 'Serien'
+        header: 'Serien'
+        description: '%count% Serien durchsuchen'
+        meta_description: 'Durchsuchen Sie alle Spieleserien und ihre Spiele'
+        no_series: 'Keine Serien verfügbar'
+    show:
+        title: 'Seriendetails'
+        meta_description: 'Spiele und Ranglisten für %serie% ansehen'
+        tab_games: 'Spiele'
+        tab_leaderboard_points: 'Punkte'
+        tab_leaderboard_medals: 'Medaillen'
+        no_games: 'Keine Spiele für diese Serie verfügbar'
+        no_rankings: 'Noch keine Rangliste verfügbar'
+    stats:
+        games: 'Spiele'
+        players: 'Spieler'
+    leaderboard:
+        rank: 'Rang'
+        player: 'Spieler'
+        points: 'Punkte'
+
+player:
+    index:
+        title: 'Spieler'
+        breadcrumb: 'Spieler'
+        header: 'Spieler'
+        description: '%count% aktive Spieler'
+        meta_description: 'Durchsuchen Sie alle Spieler und ihre Statistiken'
+        no_players: 'Keine Spieler gefunden'
+        showing_results: 'Zeige %start% bis %end% von %total% Spielern'
+        column_pseudo: 'Spieler'
+        column_points: 'Punkte'
+        column_games: 'Spiele'
+        column_charts: 'Rekorde'
+        column_registered: 'Registriert am'
+        column_last_login: 'Letzte Anmeldung'
+
+player_chart:
+    search:
+        title: 'Scores suchen'
+        results: 'Ergebnisse'
+        no_results: 'Keine Scores für die gewählten Kriterien gefunden.'
+        game: 'Spiel'
+        group: 'Gruppe'
+        chart: 'Rekord'
+        player: 'Spieler'
+        rank: 'Rang'
+        points: 'Punkte'
+        platform: 'Plattform'
+        value: 'Wert'
+        page: 'Seite'
+    latest:
+        page_title: 'Neueste Scores'
+        meta_description: 'Sehen Sie sich die neuesten Scores der letzten %period% Tage an'
+        breadcrumb: 'Neueste Scores'
+        header: 'Neueste Scores'
+        card_title: 'Neueste Scores'
+        see_all: 'Alle anzeigen'
+        scores_count: 'Scores'
+        filter_period: 'Zeitraum'
+        period_1: '24 Stunden'
+        period_7: '7 Tage'
+        period_14: '14 Tage'
+        period_30: '30 Tage'
+        column_player: 'Spieler'
+        column_game: 'Spiel'
+        column_group: 'Gruppe'
+        column_chart: 'Rekord'
+        column_score: 'Score'
+        column_rank: 'Rang'
+        column_status: 'Status'
+        column_date: 'Datum'
+        no_scores: 'Keine Scores für diesen Zeitraum gefunden'
+        no_scores_card: 'Keine neuen Scores'
+        pagination_info: 'Seite %current% von %total% (%items% Scores)'
+
+score:
+    form:
+        title: 'Scores eintragen'
+        charts: 'Rekorde'
+        chart: 'Rekord'
+        current_score: 'Aktueller Score'
+        new_score: 'Neuer Score'
+        platform: 'Plattform'
+        status: 'Status'
+        rank: 'Rang'
+        modified: 'geändert'
+        no_charts: 'Keine Rekorde gefunden'
+        submit: 'Scores eintragen'
+        search_label: 'Rekorde suchen'
+        search_placeholder: 'Nach Rekordname suchen...'
+        search_button: 'Suchen'
+        clear_search: 'Suche zurücksetzen'
+        pagination_info: 'Seite %current% von %total% (%items% Rekorde)'
+
+friend:
+    title: 'Freunde'
+    header: 'Meine Freunde'
+    description: '%count% Freund(e)'
+    empty: 'Noch keine Freunde. Suchen Sie nach Spielern, um sie hinzuzufügen!'
+    add:
+        label: 'Freund hinzufügen'
+        placeholder: 'Spieler suchen...'
+        submit: 'Hinzufügen'
+        success: 'Freund erfolgreich hinzugefügt'
+        error:
+            not_found: 'Spieler nicht gefunden'
+            self: 'Sie können sich nicht selbst als Freund hinzufügen'
+            already_friend: 'Dieser Spieler ist bereits in Ihrer Freundesliste'
+    remove:
+        success: 'Freund erfolgreich entfernt'
+        confirm: 'Diesen Freund entfernen?'
+    column:
+        player: 'Spieler'
+        actions: 'Aktionen'
+
+lost_position:
+    title: 'Verlorene Platzierungen'
+    header: 'Verlorene Platzierungen'
+    description: '%count% verlorene Platzierung(en)'
+    new: 'neu'
+    empty: 'Keine verlorenen Platzierungen. Sehr gut!'
+    filter:
+        game: 'Spiel'
+        all_games: 'Alle Spiele'
+        submit: 'Filtern'
+    column:
+        date: 'Datum'
+        game: 'Spiel'
+        group: 'Gruppe'
+        chart: 'Rekord'
+        old_rank: 'Alter Rang'
+        new_rank: 'Neuer Rang'
+    select_all: 'Alle auswählen'
+    delete_selected: 'Auswahl löschen'
+    confirm_delete: 'Ausgewählte verlorene Platzierungen löschen?'
+    flash:
+        deleted: '%count% verlorene Platzierung(en) gelöscht'
+        no_selection: 'Keine Platzierungen ausgewählt'

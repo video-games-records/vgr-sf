@@ -1,12 +1,90 @@
+breadcrumb:
+  home: ホーム
+
 game:
+  list:
+    title: ゲーム一覧
+    meta_description: "「%letter%」で始まるゲームの一覧"
+    breadcrumb: ゲーム
+    header: ゲーム
+    description: "%count%本のゲームが見つかりました"
+    select_letter: 文字を選択
+    showing_results: "%count%本のゲームを表示中"
+    no_games: "「%letter%」で始まるゲームは見つかりませんでした"
+    try_another_letter: 別の文字を選択してみてください
+  latest:
+    title: 最新ゲーム
+    meta_description: Video Games Recordsに追加された最新のゲームをご覧ください
+    breadcrumb: 最新ゲーム
+    header: 最新ゲーム
+    description: "最新のゲーム%count%本"
+    showing_results: "%count%本のゲームを表示中"
+    no_games: ゲームが見つかりません
+    card_title: 最新ゲーム
+    no_games_card: 最近追加されたゲームはありません
+  game_of_day:
+    title: 今日のゲーム
+    no_game: 今日のゲームはありません
   show:
+    title: 世界記録＆ランキング | Video Games Records
+    meta_description: "%game%の世界記録とランキングをチェック。%nbPlayer%人のプレイヤーが%nbChart%件のランキングで競い合っています。Video Games Recordsでスコアを記録し、世界中のプレイヤーと比べてみましょう。"
+    seo:
+      keywords: "%game%, %game% 世界記録, %game% ランキング, %game% リーダーボード, %game% ハイスコア, %game% スピードラン, video games records"
     inactive_admin_preview: "管理者としてこのゲームを閲覧しています。まだアクティブではなく、他のプレイヤーには表示されません。"
+    about: ゲームについて
+    groups_title: グループ
+    charts: 記録
+    no_charts: 記録がありません
+    players: プレイヤー
+    scores: スコア
+    no_groups: グループが見つかりません
+    storyline: ストーリー
+    download: ダウンロード
+    download_button: ゲームをダウンロード
+    submit_scores: スコアを投稿
+    rankings_title: ランキング
+    rankings:
+      player_points: プレイヤーポイント
+      player_medals: プレイヤーメダル
+      team_points: チームポイント
+      team_medals: チームメダル
+      records: 記録
+      proofs: 証明
+      view_team_players: チームのプレイヤーを見る
 
 group:
+  show:
+    title: グループ
+    meta_description: "%game%の%group%の記録とランキング"
+    charts: 記録
+    charts_title: 記録
+    top_scores: トップスコア
+    players: プレイヤー
+    scores: スコア
+    no_charts: 記録がありません
+    submit_scores: スコアを投稿
+    video_proof_required: 動画による証明が必要
   top_scores:
+    chart: 記録
+    your_score: あなたのスコア
+    your_rank: あなたの順位
+    best_score: ベストスコア
+    best_player: トッププレイヤー
     tied_players: "%count%人のプレイヤー"
+    no_data: まだスコアがありません
+
+chart:
+  show:
+    disabled_rankings_title: 無効化されたスコア
+
+common:
+  loading: 読み込み中...
+  error: エラーが発生しました
 
 player:
+  home_recent_games:
+    card_title: 最近プレイしたゲーム
+    no_games: まだゲームをプレイしていません
   index:
     title: プレイヤー
     meta_description: Video Games Recordsに登録されているすべてのプレイヤーを閲覧・絞り込みできます。
@@ -65,12 +143,45 @@ player:
       messages: フォーラムメッセージ
 
     badges:
+      master_title: マスターバッジ
+      serie_title: シリーズバッジ
+      platform_title: プラットフォームバッジ
+      country_title: 国別バッジ
+      forum_title: フォーラムバッジ
+      connexion_title: ログインバッジ
+      chart_title: レコードバッジ
+      proof_title: 証明バッジ
+      donation_title: 寄付バッジ
       game_completed_title: ゲームコンプリートバッジ
+      value: 値
+      obtained: 取得日
+      no_badges: まだバッジがありません
+      manage_link: バッジの並び順を管理
+      manage_title: マイバッジの管理
+    games:
+      title: ゲーム
+      column_game: ゲーム
+      column_medals: メダル
+      column_points: ポイント
+      column_rank: 順位
+      no_games: まだゲームがありません
 
     last_scores:
       title: 最新スコア
       advanced_search: 詳細検索
       no_scores: まだスコアがありません
+    proofs:
+      title: 証明
+      column_game: ゲーム
+      column_statuses: ステータス
+      column_chart: 記録
+      column_score: スコア
+      column_rank: 順位
+      column_status: ステータス
+      column_proof: 証明
+      no_proofs: まだ証明がありません
+      no_scores_for_game: このゲームのスコアはありません
+      back_to_games: ゲーム一覧に戻る
 
     header:
       member_since: 登録日
@@ -89,6 +200,8 @@ player:
       points_performance: ポイント＆パフォーマンス
       medals_records: メダル（レコード）
       cups_games: カップ（ゲーム）
+      medals_over_time: メダルの推移
+      positions_distribution: 順位の分布
       about: について
 
     rankings:
@@ -121,22 +234,92 @@ player:
       no_messages: フォーラムメッセージはまだありません
       no_results: 検索条件に一致するメッセージがありません
       search_placeholder: トピックまたはメッセージを検索...
+  badges:
+    manage:
+      title: マイバッジの管理
+      subtitle: ドラッグ＆ドロップでマスターバッジを並べ替えられます。
+      back_to_profile: プロフィールに戻る
+      save: 並び順を保存
+      saved: 並び順を保存しました！
+      error: 保存中にエラーが発生しました。もう一度お試しください。
+      drag_hint: バッジをドラッグして並べ替え、「並び順を保存」をクリックしてください。
+
+team:
+  badges:
+    manage:
+      title: チームバッジの管理
+      subtitle: ドラッグ＆ドロップでチームのマスターバッジを並べ替えられます。
+      back_to_profile: チームプロフィールに戻る
+      save: 並び順を保存
+      saved: 並び順を保存しました！
+      error: 保存中にエラーが発生しました。もう一度お試しください。
+      drag_hint: バッジをドラッグして並べ替え、「並び順を保存」をクリックしてください。
 
 player_chart:
+  latest:
+    card_title: 最新スコア
+    no_scores_card: 最近のスコアはありません
+    see_all: すべて見る
   search:
     last_update: 最終更新
   show:
+    meta_description: "%player%の%chart%のスコア - %game%"
+    score_detail: スコア詳細
+    player: プレイヤー
+    score_info: スコア情報
+    rank: 順位
+    points: ポイント
+    score: スコア
+    additional_info: 追加情報
+    status: ステータス
+    last_update: 最終更新
+    proof: 証明
+    view_proof: 証明を見る
+    no_proof: 証明は提出されていません
     lost_video_proof: "この記録は2021年より前に動画で証明されました。動画はサイトのYouTubeへの移行時に失われましたが、記録は引き続き証明済みとして扱われます。"
+    proof_picture: 画像
+    proof_video: 動画
+    back_to_chart: 記録に戻る
     request_proof_title: 証拠を要求する
     request_proof_message_label: "メッセージ（任意）"
     request_proof_message_placeholder: リクエストを説明するメッセージを追加してください...
     request_proof_submit: 証拠を要求する
     request_proof_daily_limit_reached: 1日5件の証拠リクエスト上限に達しました。
+    upload_proof: 証明をアップロード
+    upload_drag_drop: ここに画像をドラッグ＆ドロップ
+    upload_or_click: またはクリックしてファイルを選択
+    upload_formats: 対応形式：JPEG、PNG（最大5MB）
+    upload_submit: 証明をアップロード
+    youtube_url: YouTube動画のURL
+    youtube_hint: YouTube動画の完全なURLを貼り付けてください
+    video_submit: 動画を送信
 
 my_proofs:
+  title: マイ証明
+  column_game: ゲーム
+  column_statuses: ステータス
   click_to_view_game: ゲームを見るにはクリック
   column_platforms: プラットフォーム
+  no_games: まだゲームがありません
+  back_to_games: ゲーム一覧に戻る
+  no_scores_for_game: このゲームのスコアはありません
+  upload_label: 証明をアップロード
+  upload_submit: 送信
+  upload_formats: 対応形式：JPEG、PNG（最大5MB）
+  upload_success: 証明をアップロードしました
+  upload_error: 証明のアップロード中にエラーが発生しました
+  upload_invalid_file: 無効なファイルです。対応形式：JPEG、PNG（最大5MB）
+  upload_not_allowed: このスコアには証明をアップロードできません
   upload_disabled: メンテナンスのため、証拠のアップロードは一時的に無効になっています
+  upload_drag_drop: ここに画像をドラッグ＆ドロップ
+  upload_or_click: またはクリックしてファイルを選択
+  upload_sending: 送信中...
+  delete_button: 証明を削除
+  delete_confirm: 削除しますか？
+  delete_sending: 削除中...
+  delete_success: 証明を削除しました
+  delete_error: 証明の削除中にエラーが発生しました
+  delete_not_allowed: このスコアの証明は削除できません
 
 game_history:
   title: ゲーム履歴
@@ -165,6 +348,73 @@ sidebar:
   chart_switcher_title: チャート切り替え
   chart_prev: 前へ
   chart_next: 次へ
+
+leaderboard:
+  tabs:
+    players: プレイヤー
+    teams: チーム
+  columns:
+    rank: "#"
+    player: プレイヤー
+    team: チーム
+    points: ポイント
+    games: ゲーム
+    master_badges: マスターバッジ
+  no_players: プレイヤーが見つかりません
+  no_teams: チームが見つかりません
+  chart_points:
+    title: レコードポイントランキング
+    page_title: レコードポイントランキング - Video Games Records
+  game_points:
+    title: ゲームポイントランキング
+    page_title: ゲームポイントランキング - Video Games Records
+  medals:
+    title: メダルランキング
+    page_title: メダルランキング - Video Games Records
+  cups:
+    title: カップランキング
+    page_title: カップランキング - Video Games Records
+  badges:
+    title: バッジランキング
+    page_title: バッジランキング - Video Games Records
+  proofs:
+    title: 証明ランキング
+    page_title: 証明ランキング - Video Games Records
+
+profile:
+  player:
+    title: プレイヤープロフィール
+    description: プレイヤープロフィール、ソーシャルリンク、個人情報を管理します。
+    section:
+      communication: コミュニケーション
+      personal_info: 個人情報
+    form:
+      website:
+        label: ウェブサイト
+        placeholder: "https://www.example.com"
+      youtube:
+        label: YouTube
+        placeholder: YouTubeチャンネル名
+      twitch:
+        label: Twitch
+        placeholder: Twitchチャンネル名
+      discord:
+        label: Discord
+        placeholder: Discordのユーザー名
+      presentation:
+        label: 自己紹介
+        placeholder: 自己紹介を書いてください...
+      collection:
+        label: コレクション
+        placeholder: ゲームコレクションを紹介してください...
+      birth_date:
+        label: 生年月日
+      country:
+        label: 国
+        placeholder: 国を選択
+      submit: 変更を保存
+    message:
+      success: プレイヤープロフィールを更新しました。
 
 player_game:
   close_to_master_badge:

@@ -1,12 +1,90 @@
+breadcrumb:
+  home: Home
+
 game:
+  list:
+    title: Elenco dei giochi
+    meta_description: "Elenco dei giochi che iniziano con %letter%"
+    breadcrumb: Giochi
+    header: Giochi
+    description: "%count% giochi trovati"
+    select_letter: Seleziona una lettera
+    showing_results: "Visualizzazione di %count% giochi"
+    no_games: "Nessun gioco trovato che inizia con %letter%"
+    try_another_letter: Prova a selezionare un'altra lettera
+  latest:
+    title: Ultimi giochi
+    meta_description: Scopri gli ultimi giochi aggiunti a Video Games Records
+    breadcrumb: Ultimi giochi
+    header: Ultimi giochi
+    description: "I %count% giochi più recenti"
+    showing_results: "Visualizzazione di %count% giochi"
+    no_games: Nessun gioco trovato
+    card_title: Ultimi giochi
+    no_games_card: Nessun gioco recente
+  game_of_day:
+    title: Gioco del giorno
+    no_game: Nessun gioco del giorno
   show:
+    title: Record mondiali e classifiche | Video Games Records
+    meta_description: "Scopri i record mondiali e le classifiche di %game%. %nbPlayer% giocatori si sfidano su %nbChart% classifiche. Tieni traccia dei tuoi punteggi e confrontati con i giocatori di tutto il mondo su Video Games Records."
+    seo:
+      keywords: "%game%, %game% record mondiali, %game% classifiche, %game% leaderboard, %game% punteggi migliori, %game% speedrun, video games records"
     inactive_admin_preview: "Stai visualizzando questo gioco come amministratore. Non è ancora attivo e non è visibile agli altri giocatori."
+    about: Informazioni
+    groups_title: Gruppi
+    charts: record
+    no_charts: Nessun record
+    players: giocatori
+    scores: punteggi
+    no_groups: Nessun gruppo trovato
+    storyline: Trama
+    download: Scarica
+    download_button: Scarica il gioco
+    submit_scores: Invia punteggi
+    rankings_title: Classifiche
+    rankings:
+      player_points: Punti giocatori
+      player_medals: Medaglie giocatori
+      team_points: Punti squadre
+      team_medals: Medaglie squadre
+      records: Record
+      proofs: Prove
+      view_team_players: Vedi i giocatori della squadra
 
 group:
+  show:
+    title: Gruppi
+    meta_description: "Record e classifiche di %group% in %game%"
+    charts: record
+    charts_title: Record
+    top_scores: Migliori punteggi
+    players: giocatori
+    scores: punteggi
+    no_charts: Nessun record
+    submit_scores: Invia punteggi
+    video_proof_required: Prova video obbligatoria
   top_scores:
+    chart: Record
+    your_score: Il tuo punteggio
+    your_rank: La tua posizione
+    best_score: Miglior punteggio
+    best_player: Miglior giocatore
     tied_players: "%count% giocatori"
+    no_data: Ancora nessun punteggio
+
+chart:
+  show:
+    disabled_rankings_title: Punteggi disattivati
+
+common:
+  loading: Caricamento...
+  error: Si è verificato un errore
 
 player:
+  home_recent_games:
+    card_title: I miei giochi recenti
+    no_games: Ancora nessun gioco giocato
   index:
     title: Giocatori
     meta_description: Sfoglia e filtra tutti i giocatori registrati su Video Games Records.
@@ -65,12 +143,45 @@ player:
       messages: Messaggi del Forum
 
     badges:
+      master_title: Distintivi Master
+      serie_title: Distintivi Serie
+      platform_title: Distintivi Piattaforma
+      country_title: Distintivi Paese
+      forum_title: Distintivi Forum
+      connexion_title: Distintivi Connessione
+      chart_title: Distintivi Record
+      proof_title: Distintivi Prove
+      donation_title: Distintivi Donazioni
       game_completed_title: Distintivi Giochi Completati
+      value: Valore
+      obtained: Ottenuto
+      no_badges: Ancora nessun distintivo
+      manage_link: Gestisci l'ordine dei distintivi
+      manage_title: Gestisci i miei distintivi
+    games:
+      title: Giochi
+      column_game: Gioco
+      column_medals: Medaglie
+      column_points: Punti
+      column_rank: Posizione
+      no_games: Ancora nessun gioco
 
     last_scores:
       title: Ultimi Punteggi
       advanced_search: Ricerca Avanzata
       no_scores: Nessun punteggio ancora
+    proofs:
+      title: Prove
+      column_game: Gioco
+      column_statuses: Stati
+      column_chart: Record
+      column_score: Punteggio
+      column_rank: Posizione
+      column_status: Stato
+      column_proof: Prova
+      no_proofs: Ancora nessuna prova
+      no_scores_for_game: Nessun punteggio per questo gioco
+      back_to_games: Torna ai giochi
 
     header:
       member_since: Membro dal
@@ -89,6 +200,8 @@ player:
       points_performance: Punti e Prestazioni
       medals_records: Medaglie (Record)
       cups_games: Coppe (Giochi)
+      medals_over_time: Andamento delle medaglie
+      positions_distribution: Distribuzione delle posizioni
       about: Informazioni
 
     rankings:
@@ -121,22 +234,92 @@ player:
       no_messages: Nessun messaggio nel forum ancora
       no_results: Nessun messaggio corrisponde alla tua ricerca
       search_placeholder: Cerca argomento o messaggio...
+  badges:
+    manage:
+      title: Gestisci i miei distintivi
+      subtitle: Trascina i tuoi distintivi Master per riordinarli.
+      back_to_profile: Torna al profilo
+      save: Salva l'ordine
+      saved: Ordine salvato con successo!
+      error: Si è verificato un errore durante il salvataggio. Riprova.
+      drag_hint: Trascina i distintivi per riordinarli, poi clicca su "Salva l'ordine".
+
+team:
+  badges:
+    manage:
+      title: Gestisci i distintivi della squadra
+      subtitle: Trascina i distintivi Master della tua squadra per riordinarli.
+      back_to_profile: Torna al profilo della squadra
+      save: Salva l'ordine
+      saved: Ordine salvato con successo!
+      error: Si è verificato un errore durante il salvataggio. Riprova.
+      drag_hint: Trascina i distintivi per riordinarli, poi clicca su "Salva l'ordine".
 
 player_chart:
+  latest:
+    card_title: Ultimi punteggi
+    no_scores_card: Nessun punteggio recente
+    see_all: Vedi tutti
   search:
     last_update: Ultimo aggiornamento
   show:
+    meta_description: "Punteggio di %player% su %chart% - %game%"
+    score_detail: Dettaglio del punteggio
+    player: Giocatore
+    score_info: Informazioni sul punteggio
+    rank: Posizione
+    points: Punti
+    score: Punteggio
+    additional_info: Informazioni aggiuntive
+    status: Stato
+    last_update: Ultimo aggiornamento
+    proof: Prova
+    view_proof: Vedi la prova
+    no_proof: Nessuna prova inviata
     lost_video_proof: "Questo record è stato provato con un video prima del 2021. Il video è andato perso con il passaggio del sito a YouTube, ma il record è ancora considerato provato."
+    proof_picture: Immagine
+    proof_video: Video
+    back_to_chart: Torna al record
     request_proof_title: Richiedere una Prova
     request_proof_message_label: "Messaggio (opzionale)"
     request_proof_message_placeholder: Aggiungi un messaggio per spiegare la tua richiesta...
     request_proof_submit: Richiedere Prova
     request_proof_daily_limit_reached: Hai raggiunto il limite giornaliero di 5 richieste di prova.
+    upload_proof: Carica una prova
+    upload_drag_drop: Trascina qui la tua immagine
+    upload_or_click: o clicca per selezionare un file
+    upload_formats: "Formati accettati: JPEG, PNG (max 5 MB)"
+    upload_submit: Carica la prova
+    youtube_url: URL del video YouTube
+    youtube_hint: Incolla l'URL completo del tuo video YouTube
+    video_submit: Invia il video
 
 my_proofs:
+  title: Le mie prove
+  column_game: Gioco
+  column_statuses: Stati
   click_to_view_game: Clicca per vedere il gioco
   column_platforms: Piattaforme
+  no_games: Ancora nessun gioco
+  back_to_games: Torna ai giochi
+  no_scores_for_game: Nessun punteggio per questo gioco
+  upload_label: Carica una prova
+  upload_submit: Invia
+  upload_formats: "Formati accettati: JPEG, PNG (max 5 MB)"
+  upload_success: Prova caricata con successo
+  upload_error: Errore durante il caricamento della prova
+  upload_invalid_file: "File non valido. Formati accettati: JPEG, PNG (max 5 MB)"
+  upload_not_allowed: Impossibile caricare una prova per questo punteggio
   upload_disabled: Il caricamento delle prove è temporaneamente disabilitato per manutenzione
+  upload_drag_drop: Trascina qui la tua immagine
+  upload_or_click: o clicca per selezionare un file
+  upload_sending: Invio in corso...
+  delete_button: Elimina la prova
+  delete_confirm: Confermare?
+  delete_sending: Eliminazione in corso...
+  delete_success: Prova eliminata con successo
+  delete_error: Errore durante l'eliminazione della prova
+  delete_not_allowed: Impossibile eliminare la prova per questo punteggio
 
 game_history:
   title: Cronologia dei Giochi
@@ -165,6 +348,73 @@ sidebar:
   chart_switcher_title: Cambia classifica
   chart_prev: Precedente
   chart_next: Successivo
+
+leaderboard:
+  tabs:
+    players: Giocatori
+    teams: Squadre
+  columns:
+    rank: "#"
+    player: Giocatore
+    team: Squadra
+    points: Punti
+    games: Giochi
+    master_badges: Distintivi Master
+  no_players: Nessun giocatore trovato
+  no_teams: Nessuna squadra trovata
+  chart_points:
+    title: Classifica punti record
+    page_title: Classifica punti record - Video Games Records
+  game_points:
+    title: Classifica punti gioco
+    page_title: Classifica punti gioco - Video Games Records
+  medals:
+    title: Classifica medaglie
+    page_title: Classifica medaglie - Video Games Records
+  cups:
+    title: Classifica coppe
+    page_title: Classifica coppe - Video Games Records
+  badges:
+    title: Classifica distintivi
+    page_title: Classifica distintivi - Video Games Records
+  proofs:
+    title: Classifica prove
+    page_title: Classifica prove - Video Games Records
+
+profile:
+  player:
+    title: Profilo giocatore
+    description: Gestisci le informazioni del tuo profilo giocatore, i link social e i dati personali.
+    section:
+      communication: Comunicazione
+      personal_info: Informazioni personali
+    form:
+      website:
+        label: Sito web
+        placeholder: "https://www.example.com"
+      youtube:
+        label: YouTube
+        placeholder: Il nome del tuo canale YouTube
+      twitch:
+        label: Twitch
+        placeholder: Il nome del tuo canale Twitch
+      discord:
+        label: Discord
+        placeholder: Il tuo nome utente Discord
+      presentation:
+        label: Presentazione
+        placeholder: Parlaci di te...
+      collection:
+        label: Collezione
+        placeholder: Descrivi la tua collezione di giochi...
+      birth_date:
+        label: Data di nascita
+      country:
+        label: Paese
+        placeholder: Seleziona il tuo paese
+      submit: Salva modifiche
+    message:
+      success: Il tuo profilo giocatore è stato aggiornato con successo.
 
 player_game:
   close_to_master_badge:

@@ -1,0 +1,49 @@
+breadcrumb:
+    home: 'Inicio'
+
+forum:
+    title: 'Foro'
+    tabs:
+        categories: 'Categorías'
+        recent: 'Actividad reciente'
+    recent:
+        title: 'Temas con actividad en los últimos %days% días'
+        no_topics: 'No hay temas con actividad en los últimos %days% días.'
+    table:
+        topic: 'Tema'
+    show:
+        new_topic: 'Nuevo tema'
+    unread: 'Mensajes no leídos'
+    new: 'Nuevo'
+
+topic:
+    show:
+        description: '{0} Ningún mensaje|{1} %count% mensaje|]1,Inf[ %count% mensajes'
+        no_message: 'Aún no hay mensajes en este tema.'
+        messages_count: '{0} Ningún mensaje|{1} %count% mensaje|]1,Inf[ %count% mensajes'
+    reply:
+        title: 'Responder a este tema'
+        form:
+            message: 'Tu mensaje'
+        submit: 'Publicar respuesta'
+        success: 'Tu mensaje se ha publicado con éxito.'
+        login_required: 'Debes iniciar sesión para responder a este tema.'
+        validation:
+            message_required: 'Por favor, introduce tu mensaje.'
+    create:
+        title: 'Crear un nuevo tema'
+        breadcrumb: 'Nuevo tema'
+        header: 'Crear un nuevo tema'
+        success: 'Tu tema se ha creado con éxito.'
+        form:
+            name: 'Título del tema'
+            message: 'Tu mensaje'
+            type: 'Tipo de tema'
+            type_placeholder: 'Selecciona un tipo...'
+            cancel: 'Cancelar'
+            submit: 'Crear tema'
+        validation:
+            name_required: 'Por favor, introduce un título para tu tema.'
+            name_too_short: 'El título debe tener al menos 3 caracteres.'
+            name_too_long: 'El título no puede superar los 255 caracteres.'
+            message_required: 'Por favor, introduce un mensaje para tu tema.'

@@ -48,16 +48,47 @@ my_videos:
   pagination:
     previous: "Precedente"
     next: "Successivo"
+  edit_modal:
+    title: Modifica tag
   form:
+    video_info: Informazioni sul video
     title:
       label: "Titolo"
       placeholder: "Inserisci il titolo del video"
       help: "Dai al tuo video un titolo chiaro e descrittivo"
+      required: Il titolo è obbligatorio
+      min_length: "Il titolo deve contenere almeno %limit% caratteri"
+      max_length: "Il titolo non può superare i %limit% caratteri"
+    description:
+      label: Descrizione
+      placeholder: Descrizione facoltativa del tuo video
+      help: Aggiungi una descrizione per aiutare gli spettatori a capire il tuo video
+      max_length: "La descrizione non può superare i %limit% caratteri"
+    url:
+      label: URL del video
+      placeholder: "https://youtube.com/watch?v=..."
+      required: L'URL del video è obbligatorio
+      invalid: Inserisci un URL valido
+      help: URL di YouTube, Twitch o di un'altra piattaforma video
+    game:
+      label: Gioco
+      placeholder: Seleziona un gioco (facoltativo)
     tags:
       label: "Tag"
+      placeholder: Seleziona i tag
       help: "Aggiungi o rimuovi tag per questo video"
+    save: Salva i tag
+    saving: Salvataggio...
+    cancel: Annulla
   edit:
     title: "Modifica Video"
     save: "Salva Modifiche"
     cancel: "Torna ai Miei Video"
     success: "Video aggiornato con successo!"
+  delete:
+    success: Video eliminato con successo!
+    confirm: Sei sicuro di voler eliminare questo video?
+  error:
+    loading_form: Errore durante il caricamento del modulo di modifica
+    save_failed: Impossibile salvare le modifiche
+    delete_failed: Impossibile eliminare il video

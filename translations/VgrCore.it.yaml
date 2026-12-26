@@ -1,0 +1,243 @@
+breadcrumb:
+    home: 'Home'
+
+game:
+    breadcrumb:
+        games: 'Giochi'
+    list:
+        title: 'Elenco dei giochi'
+        breadcrumb: 'Giochi'
+        header: 'Giochi'
+        description: 'Visualizzazione di %count% gioco/hi'
+        meta_description: 'Sfoglia tutti i giochi che iniziano con %letter%'
+        select_letter: 'Seleziona una lettera'
+        showing_results: '%count% gioco/hi trovato/i'
+        no_games: 'Nessun gioco trovato che inizia con %letter%'
+        try_another_letter: 'Prova a selezionare un''altra lettera'
+    featured:
+        title: 'Giochi in arrivo'
+        breadcrumb: 'Giochi in arrivo'
+        header: 'Giochi in arrivo'
+        description: 'Giochi attualmente in preparazione'
+        meta_description: 'Scopri i giochi in arrivo su Video Games Records'
+        no_games: 'Nessun gioco in arrivo al momento'
+        status_created: 'Appena creati'
+        status_created_desc: 'Giochi aggiunti di recente al database'
+        status_add_score: 'Aggiunta dei record'
+        status_add_score_desc: 'I record di questi giochi sono in fase di aggiunta'
+        status_add_picture: 'Aggiunta delle immagini'
+        status_add_picture_desc: 'Screenshot e immagini sono in fase di aggiunta'
+        status_completed: 'Presto disponibili'
+        status_completed_desc: 'Questi giochi saranno attivati a breve'
+    show:
+        title: 'Dettagli del gioco'
+        meta_description: 'Vedi i record e le classifiche di %game%'
+        about: 'Informazioni sul gioco'
+        groups_title: 'Modalità di gioco e categorie'
+        charts: 'record'
+        players: 'giocatori'
+        scores: 'punteggi'
+        no_charts: 'Ancora nessun record'
+        no_groups: 'Ancora nessuna modalità di gioco disponibile'
+        storyline: 'Trama'
+        download: 'Scarica'
+        download_button: 'Scarica il gioco'
+        submit_scores: 'Invia punteggi'
+    stats:
+        charts: 'record'
+        players: 'giocatori'
+        scores: 'punteggi'
+
+group:
+    show:
+        title: 'Record'
+        meta_description: 'Vedi le classifiche e i record di %group% per %game%'
+        charts: 'record'
+        players: 'giocatori'
+        scores: 'punteggi'
+        charts_title: 'Record'
+        no_charts: 'Ancora nessun record disponibile'
+        video_proof_required: 'Prova video obbligatoria'
+        submit_scores: 'Invia punteggi'
+
+chart:
+    show:
+        meta_description: 'Vedi la classifica di %chart% per %game%'
+        video_proof_required: 'Prova video obbligatoria'
+        scores: 'punteggi'
+        rankings_title: 'Classifica'
+        rank: 'Posizione'
+        player: 'Giocatore'
+        score: 'Punteggio'
+        points: 'Punti'
+        status: 'Stato'
+        action: 'Azione'
+        detail: 'Dettaglio'
+        last_update: 'Ultimo aggiornamento'
+        no_rankings: 'Ancora nessuna classifica disponibile'
+        submit_score: 'Invia punteggio'
+
+platform:
+    index:
+        title: 'Piattaforme'
+        breadcrumb: 'Piattaforme'
+        header: 'Piattaforme'
+        description: 'Sfoglia %count% piattaforma/e'
+        meta_description: 'Sfoglia tutte le piattaforme di gioco e i relativi giochi'
+        no_platforms: 'Nessuna piattaforma disponibile'
+    show:
+        title: 'Dettagli della piattaforma'
+        meta_description: 'Vedi i giochi e le classifiche di %platform%'
+        tab_games: 'Giochi'
+        tab_leaderboard: 'Classifica'
+        no_games: 'Nessun gioco disponibile per questa piattaforma'
+        no_rankings: 'Ancora nessuna classifica disponibile'
+    stats:
+        games: 'giochi'
+    leaderboard:
+        rank: 'Posizione'
+        player: 'Giocatore'
+        points: 'Punti'
+
+serie:
+    index:
+        title: 'Serie'
+        breadcrumb: 'Serie'
+        header: 'Serie'
+        description: 'Sfoglia %count% serie'
+        meta_description: 'Sfoglia tutte le serie di giochi e i relativi giochi'
+        no_series: 'Nessuna serie disponibile'
+    show:
+        title: 'Dettagli della serie'
+        meta_description: 'Vedi i giochi e le classifiche di %serie%'
+        tab_games: 'Giochi'
+        tab_leaderboard_points: 'Punti'
+        tab_leaderboard_medals: 'Medaglie'
+        no_games: 'Nessun gioco disponibile per questa serie'
+        no_rankings: 'Ancora nessuna classifica disponibile'
+    stats:
+        games: 'giochi'
+        players: 'giocatori'
+    leaderboard:
+        rank: 'Posizione'
+        player: 'Giocatore'
+        points: 'Punti'
+
+player:
+    index:
+        title: 'Giocatori'
+        breadcrumb: 'Giocatori'
+        header: 'Giocatori'
+        description: '%count% giocatori attivi'
+        meta_description: 'Sfoglia tutti i giocatori e le loro statistiche'
+        no_players: 'Nessun giocatore trovato'
+        showing_results: 'Visualizzazione da %start% a %end% di %total% giocatori'
+        column_pseudo: 'Giocatore'
+        column_points: 'Punti'
+        column_games: 'Giochi'
+        column_charts: 'Record'
+        column_registered: 'Registrato il'
+        column_last_login: 'Ultimo accesso'
+
+player_chart:
+    search:
+        title: 'Cerca punteggi'
+        results: 'Risultati'
+        no_results: 'Nessun punteggio trovato per i criteri selezionati.'
+        game: 'Gioco'
+        group: 'Gruppo'
+        chart: 'Record'
+        player: 'Giocatore'
+        rank: 'Posizione'
+        points: 'Punti'
+        platform: 'Piattaforma'
+        value: 'Valore'
+        page: 'Pagina'
+    latest:
+        page_title: 'Ultimi punteggi'
+        meta_description: 'Vedi gli ultimi punteggi inviati negli ultimi %period% giorni'
+        breadcrumb: 'Ultimi punteggi'
+        header: 'Ultimi punteggi'
+        card_title: 'Ultimi punteggi'
+        see_all: 'Vedi tutti'
+        scores_count: 'punteggi'
+        filter_period: 'Periodo'
+        period_1: '24 ore'
+        period_7: '7 giorni'
+        period_14: '14 giorni'
+        period_30: '30 giorni'
+        column_player: 'Giocatore'
+        column_game: 'Gioco'
+        column_group: 'Gruppo'
+        column_chart: 'Record'
+        column_score: 'Punteggio'
+        column_rank: 'Posizione'
+        column_status: 'Stato'
+        column_date: 'Data'
+        no_scores: 'Nessun punteggio trovato per questo periodo'
+        no_scores_card: 'Nessun punteggio recente'
+        pagination_info: 'Pagina %current% di %total% (%items% punteggi)'
+
+score:
+    form:
+        title: 'Invia punteggi'
+        charts: 'Record'
+        chart: 'Record'
+        current_score: 'Punteggio attuale'
+        new_score: 'Nuovo punteggio'
+        platform: 'Piattaforma'
+        status: 'Stato'
+        rank: 'Posizione'
+        modified: 'modificato'
+        no_charts: 'Nessun record trovato'
+        submit: 'Invia punteggi'
+        search_label: 'Cerca record'
+        search_placeholder: 'Cerca per nome del record...'
+        search_button: 'Cerca'
+        clear_search: 'Azzera ricerca'
+        pagination_info: 'Pagina %current% di %total% (%items% record)'
+
+friend:
+    title: 'Amici'
+    header: 'I miei amici'
+    description: '%count% amico/i'
+    empty: 'Ancora nessun amico. Cerca dei giocatori per aggiungerli!'
+    add:
+        label: 'Aggiungi un amico'
+        placeholder: 'Cerca giocatori...'
+        submit: 'Aggiungi'
+        success: 'Amico aggiunto con successo'
+        error:
+            not_found: 'Giocatore non trovato'
+            self: 'Non puoi aggiungere te stesso agli amici'
+            already_friend: 'Questo giocatore è già nella tua lista di amici'
+    remove:
+        success: 'Amico rimosso con successo'
+        confirm: 'Rimuovere questo amico?'
+    column:
+        player: 'Giocatore'
+        actions: 'Azioni'
+
+lost_position:
+    title: 'Posizioni perse'
+    header: 'Posizioni perse'
+    description: '%count% posizione/i persa/e'
+    new: 'nuovo'
+    empty: 'Nessuna posizione persa. Ottimo lavoro!'
+    filter:
+        game: 'Gioco'
+        all_games: 'Tutti i giochi'
+        submit: 'Filtra'
+    column:
+        date: 'Data'
+        game: 'Gioco'
+        group: 'Gruppo'
+        chart: 'Record'
+        old_rank: 'Vecchia posizione'
+        new_rank: 'Nuova posizione'
+    select_all: 'Seleziona tutto'
+    delete_selected: 'Elimina selezionate'
+    confirm_delete: 'Eliminare le posizioni perse selezionate?'
+    flash:
+        deleted: '%count% posizione/i persa/e eliminata/e'
+        no_selection: 'Nessuna posizione selezionata'

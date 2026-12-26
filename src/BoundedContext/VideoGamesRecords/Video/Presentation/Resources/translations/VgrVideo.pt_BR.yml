@@ -30,14 +30,65 @@ video:
     related_videos: "Vídeos relacionados"
     no_related_videos: "Nenhum vídeo relacionado encontrado."
 my_videos:
+  page:
+    title: Meus Vídeos
+    subtitle: "Gerencie seus %count% vídeos"
+  back_to_videos: Voltar aos Vídeos
+  filter:
+    game: Filtrar por Jogo
+    all_games: Todos os Jogos
+    apply: Filtrar
+    clear: Limpar
+  actions:
+    watch: Assistir
+    edit: Editar
+  empty:
+    title: Ainda não há vídeos
+    message: Você ainda não enviou nenhum vídeo.
+  pagination:
+    previous: Anterior
+    next: Próximo
+  edit_modal:
+    title: Editar Tags
   edit:
     title: "Editar Vídeo"
     save: "Salvar Alterações"
     cancel: "Voltar para Meus Vídeos"
+    success: Vídeo atualizado com sucesso!
+  delete:
+    success: Vídeo excluído com sucesso!
+    confirm: Tem certeza de que deseja excluir este vídeo?
+  error:
+    loading_form: Erro ao carregar o formulário de edição
+    save_failed: Falha ao salvar as alterações
+    delete_failed: Falha ao excluir o vídeo
   form:
+    video_info: Informações do Vídeo
     title:
       label: "Título"
+      placeholder: Digite o título do vídeo
       help: "Dê ao seu vídeo um título claro e descritivo"
+      required: O título é obrigatório
+      min_length: "O título deve ter pelo menos %limit% caracteres"
+      max_length: "O título não pode exceder %limit% caracteres"
+    description:
+      label: Descrição
+      placeholder: Descrição opcional do seu vídeo
+      help: Adicione uma descrição para ajudar os espectadores a entender seu vídeo
+      max_length: "A descrição não pode exceder %limit% caracteres"
+    url:
+      label: URL do Vídeo
+      placeholder: "https://youtube.com/watch?v=..."
+      required: A URL do vídeo é obrigatória
+      invalid: Digite uma URL válida
+      help: URL do YouTube, Twitch ou outra plataforma de vídeo
+    game:
+      label: Jogo
+      placeholder: Selecione um jogo (opcional)
     tags:
       label: "Tags"
+      placeholder: Selecione as tags
       help: "Adicionar ou remover tags para este vídeo"
+    save: Salvar Tags
+    saving: Salvando...
+    cancel: Cancelar

@@ -1,0 +1,49 @@
+breadcrumb:
+    home: 'Home'
+
+forum:
+    title: 'Forum'
+    tabs:
+        categories: 'Categorie'
+        recent: 'Attività recente'
+    recent:
+        title: 'Argomenti con attività negli ultimi %days% giorni'
+        no_topics: 'Nessun argomento con attività recente negli ultimi %days% giorni.'
+    table:
+        topic: 'Argomento'
+    show:
+        new_topic: 'Nuovo argomento'
+    unread: 'Messaggi non letti'
+    new: 'Nuovo'
+
+topic:
+    show:
+        description: '{0} Nessun messaggio|{1} %count% messaggio|]1,Inf[ %count% messaggi'
+        no_message: 'Ancora nessun messaggio in questo argomento.'
+        messages_count: '{0} Nessun messaggio|{1} %count% messaggio|]1,Inf[ %count% messaggi'
+    reply:
+        title: 'Rispondi a questo argomento'
+        form:
+            message: 'Il tuo messaggio'
+        submit: 'Pubblica risposta'
+        success: 'Il tuo messaggio è stato pubblicato con successo.'
+        login_required: 'Devi accedere per rispondere a questo argomento.'
+        validation:
+            message_required: 'Inserisci il tuo messaggio.'
+    create:
+        title: 'Crea un nuovo argomento'
+        breadcrumb: 'Nuovo argomento'
+        header: 'Crea un nuovo argomento'
+        success: 'Il tuo argomento è stato creato con successo.'
+        form:
+            name: 'Titolo dell''argomento'
+            message: 'Il tuo messaggio'
+            type: 'Tipo di argomento'
+            type_placeholder: 'Seleziona un tipo...'
+            cancel: 'Annulla'
+            submit: 'Crea argomento'
+        validation:
+            name_required: 'Inserisci un titolo per il tuo argomento.'
+            name_too_short: 'Il titolo deve contenere almeno 3 caratteri.'
+            name_too_long: 'Il titolo non può superare i 255 caratteri.'
+            message_required: 'Inserisci un messaggio per il tuo argomento.'
