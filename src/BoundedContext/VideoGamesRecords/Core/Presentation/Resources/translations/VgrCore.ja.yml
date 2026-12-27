@@ -528,3 +528,10 @@ score_ban:
     my_proofs: "証明を送信する"
     manual: "スコア投稿はスタッフにより停止されています。"
     contact: "スタッフに連絡する"
+
+mini_game:
+  connect:
+    title: "%game% をアカウントに連携"
+    text: "%game% が %player% としてタイムを送信できるようになります。アカウントのその他の情報を閲覧・変更することはできません。"
+    submit: "許可する"
+    cancel: "キャンセル"

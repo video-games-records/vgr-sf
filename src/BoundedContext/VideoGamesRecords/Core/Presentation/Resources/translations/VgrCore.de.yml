@@ -528,3 +528,10 @@ score_ban:
     my_proofs: "Meine Nachweise senden"
     manual: "Das Einreichen Ihrer Punktzahlen wurde vom Team gesperrt."
     contact: "Das Team kontaktieren"
+
+mini_game:
+  connect:
+    title: "%game% mit deinem Konto verbinden"
+    text: "%game% darf deine Zeiten als %player% einsenden. Sonst kann es in deinem Konto nichts sehen oder ändern."
+    submit: "Erlauben"
+    cancel: "Abbrechen"

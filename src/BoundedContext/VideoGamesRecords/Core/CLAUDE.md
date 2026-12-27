@@ -18,6 +18,13 @@ Le contexte **VideoGamesRecords.Core** est le coeur métier de l'application. Il
 - **ChartLib/PlayerChartLib** : Variantes de scores
 - **Proof** : Système de preuves (lié au contexte Proof)
 
+### Mini-jeux (dépôt `vgr-games`)
+- Déclarés dans la variable d'environnement `MINI_GAMES` (adresse du jeu, id du classement de chaque niveau)
+- `/{_locale}/mini-games/{game}/connect` : le joueur autorise le jeu, qui reçoit un code d'une minute (PKCE)
+- `POST /api/mini-games/{game}/token` : échange le code contre un jeton de 90 jours, limité à l'envoi de temps de ce jeu (ce n'est pas un JWT ; changer de mot de passe le révoque)
+- `POST /api/mini-games/{game}/scores` : enregistre le temps seulement s'il améliore le score du joueur
+- Chaque classement doit avoir un seul score, de type `30~:|2~.|2~` croissant
+
 ### Systèmes de Ranking
 - Ranking global par points
 - Ranking médailles (1ers)

@@ -528,3 +528,10 @@ score_ban:
     my_proofs: "Enviar mis pruebas"
     manual: "El envío de tus puntuaciones ha sido suspendido por el staff."
     contact: "Contactar con el staff"
+
+mini_game:
+  connect:
+    title: "Conectar %game% a tu cuenta"
+    text: "%game% podrá enviar tus tiempos como %player%. No puede ver ni cambiar nada más en tu cuenta."
+    submit: "Permitir"
+    cancel: "Cancelar"

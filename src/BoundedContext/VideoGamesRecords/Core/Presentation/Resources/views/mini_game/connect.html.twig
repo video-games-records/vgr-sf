@@ -1,0 +1,24 @@
+{% extends '@SharedKernel/base.html.twig' %}
+{% trans_default_domain 'VgrCore' %}
+
+{% block title %}{{ 'mini_game.connect.title'|trans({'%game%': miniGame.name}) }} - Video Games Records{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm">
+                <div class="card-body p-4 text-center">
+                    <h1 class="card-title h3 mb-4">{{ 'mini_game.connect.title'|trans({'%game%': miniGame.name}) }}</h1>
+                    <p class="mb-4">{{ 'mini_game.connect.text'|trans({'%game%': miniGame.name, '%player%': app.user.username}) }}</p>
+                    <form method="post" data-turbo="false" class="d-grid gap-2">
+                        <input type="hidden" name="_token" value="{{ csrf_token('mini_game_connect') }}">
+                        <button type="submit" class="btn btn-primary btn-lg">{{ 'mini_game.connect.submit'|trans }}</button>
+                        <a href="{{ miniGame.url }}" class="btn btn-link">{{ 'mini_game.connect.cancel'|trans }}</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

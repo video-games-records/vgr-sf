@@ -5,9 +5,16 @@ framework:
             policy: sliding_window
             limit: 3
             interval: '1 hour'
+        # Mini-games : connexion et envoi des temps, par IP
+        mini_game:
+            policy: sliding_window
+            limit: 60
+            interval: '1 minute'
 
 when@test:
     framework:
         rate_limiter:
             register:
+                policy: no_limit
+            mini_game:
                 policy: no_limit

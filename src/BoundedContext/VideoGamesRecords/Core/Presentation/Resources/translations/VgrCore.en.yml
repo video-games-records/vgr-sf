@@ -554,3 +554,10 @@ score_ban:
     my_proofs: "Send my proofs"
     manual: "Your score submission has been suspended by the staff."
     contact: "Contact the staff"
+
+mini_game:
+  connect:
+    title: "Connect %game% to your account"
+    text: "%game% will be able to submit your times as %player%. It cannot see or change anything else on your account."
+    submit: "Allow"
+    cancel: "Cancel"

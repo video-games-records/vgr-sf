@@ -528,3 +528,10 @@ score_ban:
     my_proofs: "提交我的证明"
     manual: "您的分数提交已被管理团队暂停。"
     contact: "联系管理团队"
+
+mini_game:
+  connect:
+    title: "将 %game% 连接到你的账户"
+    text: "%game% 将能以 %player% 的身份提交你的时间成绩。它无法查看或更改你账户中的其他任何内容。"
+    submit: "允许"
+    cancel: "取消"
