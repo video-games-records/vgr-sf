@@ -298,7 +298,8 @@ class PlayerChartRepository extends DefaultRepository
 
         if ($platinumOnly) {
             $qb->andWhere('pc.rank = 1')
-               ->andWhere('pc.nbEqual = 1');
+               ->andWhere('pc.nbEqual = 1')
+               ->andWhere('c.nbPost > 1');
         }
 
         $sortDir = strtoupper($sortDir) === 'DESC' ? 'DESC' : 'ASC';

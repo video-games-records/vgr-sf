@@ -117,7 +117,7 @@ class SearchPlayerChartForm extends AbstractType
             ->add('platinum_only', CheckboxType::class, [
                 'label' => 'Platinum records only',
                 'required' => false,
-                'help' => 'Show only 1st place records without ties',
+                'help' => 'Show only untied 1st place records with at least one other player',
             ])
             ->add('submit', SubmitType::class, [
                 'label' => 'Search',
