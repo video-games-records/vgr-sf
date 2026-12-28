@@ -8,6 +8,7 @@ use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\Game;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\Player;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\PlayerChart;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\Serie;
+use App\BoundedContext\VideoGamesRecords\Core\Domain\ValueObject\GameStatus;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\ValueObject\GroupOrderBy;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\ValueObject\PlayerChartStatusEnum;
 use App\SharedKernel\Infrastructure\Doctrine\Repository\DefaultRepository;
@@ -53,6 +54,8 @@ class PlayerChartRepository extends DefaultRepository
             ->addSelect('c', 'g', 'ga', 'p', 'plt', 'libs', 'lc', 'ct')
             ->where('pc.id IN (:ids)')
             ->setParameter('ids', $ids)
+            ->andWhere('ga.status = :status')
+            ->setParameter('status', GameStatus::ACTIVE->value)
             ->orderBy('pc.lastUpdate', 'DESC')
             ->getQuery()
             ->getResult();
@@ -206,6 +209,8 @@ class PlayerChartRepository extends DefaultRepository
             ->addSelect('c', 'g', 'ga', 'p', 'plt', 'libs', 'lc', 'ct')
             ->where('pc.lastUpdate >= :since')
             ->setParameter('since', $since)
+            ->andWhere('ga.status = :status')
+            ->setParameter('status', GameStatus::ACTIVE->value)
             ->orderBy('pc.lastUpdate', 'DESC')
             ->setFirstResult(($page - 1) * $limit)
             ->setMaxResults($limit);
