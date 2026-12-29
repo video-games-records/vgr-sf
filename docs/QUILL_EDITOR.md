@@ -148,7 +148,7 @@ La toolbar est toujours **full** dans l'admin. La hauteur minimale est fixee a 3
 
 Le contenu est stocke en **HTML** dans la base de donnees. Le textarea cache contient le HTML genere par Quill, synchronise automatiquement a chaque frappe.
 
-Quand le formulaire est charge avec des donnees existantes, le HTML du textarea est injecte dans l'editeur via `quill.root.innerHTML`.
+Quand le formulaire est charge avec des donnees existantes, le HTML du textarea est injecte dans l'editeur via `quill.setContents(quill.clipboard.convert({ html }))`. Ne pas ecrire dans `quill.root.innerHTML` : Quill supprime alors les balises qu'il ne connait pas (ex. `<ul>`).
 
 ## CSS
 

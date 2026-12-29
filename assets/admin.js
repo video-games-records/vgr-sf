@@ -41,7 +41,8 @@ function initQuillEditors() {
         });
 
         if (textarea.value) {
-            quill.root.innerHTML = textarea.value;
+            // Quill drops tags it does not know (e.g. <ul>) when HTML is written straight into its root
+            quill.setContents(quill.clipboard.convert({ html: textarea.value }), 'silent');
         }
 
         quill.on('text-change', function() {

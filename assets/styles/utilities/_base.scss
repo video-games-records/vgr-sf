@@ -35,3 +35,8 @@ h3, .h3 {
 }
 
 
+
+// Quill saves bullet lists as <ol><li data-list="bullet">: show bullets, not numbers, outside the editor
+:not(.ql-editor) > ol > li[data-list="bullet"] {
+  list-style-type: disc;
+}

@@ -21,7 +21,8 @@ export default class extends Controller {
         });
 
         if (this.element.value) {
-            this.quill.root.innerHTML = this.element.value;
+            // Quill drops tags it does not know (e.g. <ul>) when HTML is written straight into its root
+            this.quill.setContents(this.quill.clipboard.convert({ html: this.element.value }), 'silent');
         }
 
         this.quill.on('text-change', () => {
