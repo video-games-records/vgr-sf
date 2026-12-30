@@ -109,6 +109,7 @@ serie:
         no_series: '暂无系列'
     show:
         title: '系列详情'
+        inactive_admin_preview: '您正以管理员身份查看此系列。该系列未激活，其他玩家无法看到它。'
         meta_description: '查看 %serie% 的游戏与排名'
         tab_games: '游戏'
         tab_leaderboard_points: '积分'

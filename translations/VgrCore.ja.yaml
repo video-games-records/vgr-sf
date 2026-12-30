@@ -109,6 +109,7 @@ serie:
         no_series: 'シリーズがありません'
     show:
         title: 'シリーズ詳細'
+        inactive_admin_preview: '管理者としてこのシリーズを閲覧しています。アクティブではなく、他のプレイヤーには表示されません。'
         meta_description: '%serie%のゲームとランキングを見る'
         tab_games: 'ゲーム'
         tab_leaderboard_points: 'ポイント'

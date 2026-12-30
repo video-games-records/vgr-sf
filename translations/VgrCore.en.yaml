@@ -109,6 +109,7 @@ serie:
         no_series: 'No series available'
     show:
         title: 'Series Details'
+        inactive_admin_preview: 'You are viewing this series as an administrator. It is not active and is not visible to other players.'
         meta_description: 'View games and rankings for %serie%'
         tab_games: 'Games'
         tab_leaderboard_points: 'Points'

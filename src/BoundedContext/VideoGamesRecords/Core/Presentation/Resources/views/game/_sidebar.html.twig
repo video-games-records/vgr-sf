@@ -148,7 +148,7 @@
         {% endif %}
 
         {# Serie Link #}
-        {% if game.serie is defined and game.serie %}
+        {% if game.serie is defined and game.serie and game.serie.status.isActive %}
             <a href="{{ path('vgr_serie_show', {id: game.serie.id, slug: game.serie.slug}) }}" class="list-group-item list-group-item-action">
                 <div class="d-flex align-items-center">
                     <i class="bi bi-collection me-3 fs-5 text-success"></i>

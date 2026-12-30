@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\BoundedContext\VideoGamesRecords\Core\Presentation\Web\Controller\Serie;
 
 use App\BoundedContext\VideoGamesRecords\Core\Application\DataProvider\Ranking\PlayerSerieRankingProvider;
+use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\Game;
 use App\BoundedContext\VideoGamesRecords\Core\Infrastructure\Doctrine\Repository\SerieRepository;
 use App\SharedKernel\Presentation\Web\Controller\AbstractLocalizedController;
 use Doctrine\ORM\Exception\ORMException;
@@ -32,8 +33,17 @@ class Show extends AbstractLocalizedController
             throw $this->createNotFoundException('Serie not found');
         }
 
-        // Get games for this serie
-        $games = $serie->getGames()->toArray();
+        $isAdmin = $this->isGranted('ROLE_ADMIN');
+        $isInactive = $serie->getStatus()->isInactive();
+
+        if ($isInactive && !$isAdmin) {
+            throw $this->createNotFoundException('Serie not found');
+        }
+
+        // Unpublished games have no public page: only admins can see them
+        $games = $serie->getGames()
+            ->filter(fn(Game $game) => $isAdmin || $game->getStatus()->isActive())
+            ->toArray();
 
         // Sort games by name
         usort($games, fn($a, $b) => strcmp($a->getName(), $b->getName()));
@@ -47,6 +57,7 @@ class Show extends AbstractLocalizedController
         return $this->render('@VideoGamesRecordsCore/serie/show.html.twig', [
             'serie' => $serie,
             'games' => $games,
+            'serie_is_inactive_admin_preview' => $isInactive,
             'rankingsPoints' => $rankingsPoints,
             'rankingsMedals' => $rankingsMedals,
             'activeTab' => $tab,
