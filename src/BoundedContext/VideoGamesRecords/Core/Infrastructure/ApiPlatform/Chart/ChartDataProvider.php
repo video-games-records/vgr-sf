@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\BoundedContext\VideoGamesRecords\Core\Infrastructure\ApiPlatform\Chart;
 
+use App\BoundedContext\VideoGamesRecords\Core\Application\Service\GameVisibilityChecker;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
 use App\BoundedContext\VideoGamesRecords\Core\Application\DTO\Chart\ChartDTO;
@@ -16,7 +17,8 @@ class ChartDataProvider implements ProviderInterface
 {
     public function __construct(
         private readonly ChartRepository $chartRepository,
-        private readonly ChartMapper $chartMapper
+        private readonly ChartMapper $chartMapper,
+        private readonly GameVisibilityChecker $gameVisibilityChecker,
     ) {
     }
 
@@ -33,6 +35,7 @@ class ChartDataProvider implements ProviderInterface
         if ($chart === null) {
             throw new NotFoundHttpException('Chart not found');
         }
+        $this->gameVisibilityChecker->denyUnlessVisible($chart->getGroup()->getGame());
 
         return $this->chartMapper->toDTO($chart);
     }

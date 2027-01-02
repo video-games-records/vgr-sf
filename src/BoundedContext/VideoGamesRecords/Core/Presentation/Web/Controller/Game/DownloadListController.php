@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\BoundedContext\VideoGamesRecords\Core\Presentation\Web\Controller\Game;
 
+use App\BoundedContext\VideoGamesRecords\Core\Domain\ValueObject\GameStatus;
 use App\BoundedContext\VideoGamesRecords\Core\Infrastructure\Doctrine\Repository\GameDownloadUrlRepository;
 use App\SharedKernel\Presentation\Web\Controller\AbstractLocalizedController;
 use Doctrine\ORM\Tools\Pagination\Paginator;
@@ -30,8 +31,10 @@ class DownloadListController extends AbstractLocalizedController
         $queryBuilder = $this->gameDownloadUrlRepository
             ->createQueryBuilder('gdu')
             ->select('gdu, g, p')
-            ->leftJoin('gdu.game', 'g')
+            ->join('gdu.game', 'g')
             ->leftJoin('gdu.platform', 'p')
+            ->where('g.status = :gameStatus')
+            ->setParameter('gameStatus', GameStatus::ACTIVE)
             ->orderBy('g.libGameEn', 'ASC')
             ->addOrderBy('p.name', 'ASC');
 

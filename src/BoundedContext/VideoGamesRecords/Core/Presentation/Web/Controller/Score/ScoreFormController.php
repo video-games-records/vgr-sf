@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\BoundedContext\VideoGamesRecords\Core\Presentation\Web\Controller\Score;
 
+use App\BoundedContext\VideoGamesRecords\Core\Application\Service\GameVisibilityChecker;
 use App\BoundedContext\User\Application\Service\UserParameterService;
 use App\BoundedContext\VideoGamesRecords\Core\Application\Service\PlayerScoreFormService;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\Chart;
@@ -31,6 +32,7 @@ class ScoreFormController extends AbstractLocalizedController
         private readonly UserProvider $userProvider,
         private readonly PlayerScoreFormService $playerScoreFormService,
         private readonly UserParameterService $userParameterService,
+        private readonly GameVisibilityChecker $gameVisibilityChecker,
     ) {
     }
 
@@ -42,6 +44,7 @@ class ScoreFormController extends AbstractLocalizedController
         if (!$game || $game->getSlug() !== $slug) {
             throw $this->createNotFoundException('Game not found');
         }
+        $this->gameVisibilityChecker->denyUnlessVisible($game);
 
         $player = $this->userProvider->getPlayer();
         if (!$player) {
@@ -103,6 +106,7 @@ class ScoreFormController extends AbstractLocalizedController
         }
 
         $game = $group->getGame();
+        $this->gameVisibilityChecker->denyUnlessVisible($game);
         $player = $this->userProvider->getPlayer();
         if (!$player) {
             throw $this->createAccessDeniedException('Player not found');
@@ -162,6 +166,7 @@ class ScoreFormController extends AbstractLocalizedController
         if ($game->getId() !== $id || $game->getSlug() !== $slug) {
             throw $this->createNotFoundException('Group does not belong to this game');
         }
+        $this->gameVisibilityChecker->denyUnlessVisible($game);
 
         $player = $this->userProvider->getPlayer();
         if (!$player) {

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\BoundedContext\VideoGamesRecords\Core\Application\MessageHandler\Player;
 
+use App\BoundedContext\VideoGamesRecords\Core\Domain\ValueObject\GameStatus;
 use App\SharedKernel\Domain\Exception\EntityNotFoundException;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Exception\ORMException;
@@ -52,9 +53,11 @@ readonly class UpdatePlayerDataHandler
             JOIN pg.player p
             JOIN pg.game g
             WHERE pg.player = :player
+            AND g.status = :gameStatus
             AND g.isRank = 1
             GROUP BY p.id");
         $query->setParameter('player', $player);
+        $query->setParameter('gameStatus', GameStatus::ACTIVE);
         $row = $query->getOneOrNullResult();
 
         $player->setAverageGameRank((float) ($row['averageGameRank'] ?? 0));
@@ -76,8 +79,10 @@ readonly class UpdatePlayerDataHandler
             JOIN pg.player p
             JOIN pg.game g
             WHERE pg.player = :player
+            AND g.status = :gameStatus
             GROUP BY p.id");
         $query->setParameter('player', $player);
+        $query->setParameter('gameStatus', GameStatus::ACTIVE);
         $row = $query->getOneOrNullResult();
 
         $player->setNbChartMax((int) ($row['nbChartMax'] ?? 0));
@@ -103,12 +108,14 @@ readonly class UpdatePlayerDataHandler
             JOIN pg.player p
             WHERE pg.rankPointChart = 1
             AND pg.player = :player
+            AND g.status = :gameStatus
             AND g.nbPlayer > 1
             AND g.isRank = 1
             AND pg.nbEqual = 1
             GROUP BY p.id");
 
         $query->setParameter('player', $player);
+        $query->setParameter('gameStatus', GameStatus::ACTIVE);
         $row = $query->getOneOrNullResult();
         if ($row) {
             $data['gameRank0'] = $row['nb'];
@@ -123,10 +130,12 @@ readonly class UpdatePlayerDataHandler
             JOIN pg.player p
             WHERE pg.rankPointChart = :rank
             AND pg.player = :player
+            AND g.status = :gameStatus
             AND g.isRank = 1
             GROUP BY p.id");
 
         $query->setParameter('player', $player);
+        $query->setParameter('gameStatus', GameStatus::ACTIVE);
         for ($i = 1; $i <= 3; $i++) {
             $query->setParameter('rank', $i);
             $row = $query->getOneOrNullResult();
@@ -151,24 +160,30 @@ readonly class UpdatePlayerDataHandler
             JOIN App\BoundedContext\VideoGamesRecords\Badge\Domain\Entity\PlayerBadge pb WITH pb.badge = mb
             JOIN pb.player p
             WHERE pb.player = :player
+            AND g.status = :gameStatus
             AND pb.endedAt IS NULL
             AND g.isRank = 1
             GROUP BY p.id");
         $query->setParameter('player', $player);
+        $query->setParameter('gameStatus', GameStatus::ACTIVE);
 
+        /** @var array{nbMasterBadge: int|string, pointBadge: int|string|null}|null $row */
         $row = $query->getOneOrNullResult();
-        if ($row) {
-            $player->setNbMasterBadge($row['nbMasterBadge']);
-            $player->setPointBadge((int) $row['pointBadge']);
-        }
+        $player->setNbMasterBadge((int) ($row['nbMasterBadge'] ?? 0));
+        $player->setPointBadge((int) ($row['pointBadge'] ?? 0));
 
         // 4 nbChartWithPlatform
         $query = $this->em->createQuery("
             SELECT COUNT(pc) as nb
             FROM App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\PlayerChart pc
+            JOIN pc.chart c
+            JOIN c.group gr
+            JOIN gr.game g
             WHERE pc.player = :player
+            AND g.status = :gameStatus
             AND pc.platform IS NOT NULL");
         $query->setParameter('player', $player);
+        $query->setParameter('gameStatus', GameStatus::ACTIVE);
 
         $nb = $query->getSingleScalarResult();
         $player->setNbChartWithPlatform((int) $nb);

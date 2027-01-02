@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\BoundedContext\VideoGamesRecords\Core\Presentation\Admin;
 
+use Symfony\Component\Messenger\MessageBusInterface;
+use App\BoundedContext\VideoGamesRecords\Team\Application\Message\UpdateTeamGameRank;
+use App\BoundedContext\VideoGamesRecords\Core\Application\Message\Player\UpdatePlayerGameRank;
 use DateTime;
 use Doctrine\ORM\EntityManager;
 use App\SharedKernel\Presentation\Admin\BaseAdmin;
@@ -35,9 +38,19 @@ class GameAdmin extends BaseAdmin
     /** @var array<Serie> */
     private array $pendingSeries = [];
 
+    private bool $rankingUpdateNeeded = false;
+
+    private MessageBusInterface $bus;
+
     public function setCache(CacheInterface $cache): static
     {
         $this->cache = $cache;
+        return $this;
+    }
+
+    public function setBus(MessageBusInterface $bus): static
+    {
+        $this->bus = $bus;
         return $this;
     }
 
@@ -67,6 +80,11 @@ class GameAdmin extends BaseAdmin
             $this->invalidateLatestGamesCache();
         }
 
+        // Only active games count in the totals of players and teams
+        $originalStatus = $originalData['status'] ?? null;
+        $wasActive = ($originalStatus instanceof GameStatus ? $originalStatus->value : $originalStatus) === GameStatus::ACTIVE->value;
+        $this->rankingUpdateNeeded = $wasActive !== $object->getStatus()->isActive();
+
         $originalSerie = $originalData['serie'] ?? null;
         $newSerie = $object->getSerie();
         if ($originalSerie !== $newSerie) {
@@ -76,6 +94,12 @@ class GameAdmin extends BaseAdmin
 
     public function postUpdate($object): void
     {
+        if ($this->rankingUpdateNeeded && $object instanceof Game) {
+            $this->rankingUpdateNeeded = false;
+            $this->bus->dispatch(new UpdatePlayerGameRank((int) $object->getId()));
+            $this->bus->dispatch(new UpdateTeamGameRank((int) $object->getId()));
+        }
+
         if (empty($this->pendingSeries)) {
             return;
         }

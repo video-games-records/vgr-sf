@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\BoundedContext\VideoGamesRecords\Core\Presentation\Web\Controller\Game;
 
+use App\BoundedContext\VideoGamesRecords\Core\Application\Service\GameVisibilityChecker;
 use App\BoundedContext\VideoGamesRecords\Core\Infrastructure\Doctrine\Repository\GameRepository;
 use App\BoundedContext\VideoGamesRecords\Video\Application\Service\VideoListService;
 use App\SharedKernel\Presentation\Web\Controller\AbstractLocalizedController;
@@ -17,7 +18,8 @@ class Videos extends AbstractLocalizedController
 {
     public function __construct(
         private readonly GameRepository $gameRepository,
-        private readonly VideoListService $videoListService
+        private readonly VideoListService $videoListService,
+        private readonly GameVisibilityChecker $gameVisibilityChecker,
     ) {
     }
 
@@ -29,6 +31,7 @@ class Videos extends AbstractLocalizedController
         if (!$game || $game->getSlug() !== $slug) {
             throw $this->createNotFoundException('Game not found');
         }
+        $this->gameVisibilityChecker->denyUnlessVisible($game);
 
         $page = max(1, (int) $request->query->get('page', 1));
 

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\BoundedContext\VideoGamesRecords\Badge\Infrastructure\Doctrine\Repository;
 
+use App\BoundedContext\VideoGamesRecords\Badge\Domain\Entity\MasterBadge;
+use App\BoundedContext\VideoGamesRecords\Core\Domain\ValueObject\GameStatus;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\Game;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\Serie;
 use App\SharedKernel\Infrastructure\Doctrine\Repository\DefaultRepository;
@@ -17,7 +19,6 @@ use App\BoundedContext\VideoGamesRecords\Badge\Domain\Entity\Badge;
 use App\BoundedContext\VideoGamesRecords\Badge\Domain\Event\TeamMasterBadgeLost;
 use App\BoundedContext\VideoGamesRecords\Team\Domain\Entity\Team;
 use App\BoundedContext\VideoGamesRecords\Badge\Domain\Entity\TeamBadge;
-use App\BoundedContext\VideoGamesRecords\Badge\Domain\ValueObject\BadgeType;
 
 /**
  * @extends DefaultRepository<TeamBadge>
@@ -116,7 +117,7 @@ class TeamBadgeRepository extends DefaultRepository
                 $teamBadge->setEndedAt(new DateTime());
                 $this->getEntityManager()->persist($teamBadge);
                 //----- Dispatch event for Master badges (games)
-                if ($game !== null && $badge->isTypeMaster()) {
+                if ($game !== null && $game->getStatus()->isActive() && $badge->isTypeMaster()) {
                     $this->eventDispatcher->dispatch(new TeamMasterBadgeLost($teamBadge, $game));
                 }
             }
@@ -162,12 +163,13 @@ class TeamBadgeRepository extends DefaultRepository
     {
         return $this->createQueryBuilder('tb')
             ->select('b.id as badgeId, b.picture as badgePicture, b.value as badgeValue, tb.createdAt')
-            ->join('tb.badge', 'b')
+            ->join(MasterBadge::class, 'b', 'WITH', 'tb.badge = b')
+            ->join('b.game', 'g')
             ->where('tb.team = :team')
-            ->andWhere('b.type = :badgeType')
+            ->andWhere('g.status = :gameStatus')
             ->andWhere('tb.endedAt IS NULL')
             ->setParameter('team', $team)
-            ->setParameter('badgeType', BadgeType::MASTER)
+            ->setParameter('gameStatus', GameStatus::ACTIVE)
             ->orderBy('b.value', 'DESC')
             ->getQuery()
             ->getResult();
@@ -185,10 +187,12 @@ class TeamBadgeRepository extends DefaultRepository
             JOIN mb.game g
             JOIN App\BoundedContext\VideoGamesRecords\Badge\Domain\Entity\TeamBadge tb WITH tb.badge = mb
             WHERE tb.team = :team
+            AND g.status = :gameStatus
             AND tb.endedAt IS NULL
             ORDER BY mbOrderSort ASC, mb.value ASC
         ")
         ->setParameter('team', $team)
+        ->setParameter('gameStatus', GameStatus::ACTIVE)
         ->getResult();
     }
 

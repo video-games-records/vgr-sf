@@ -191,7 +191,7 @@ readonly class GameRankingService
 
         while ($row = $result->fetchAssociative()) {
             $game = $gameRepository->find($row['game_id']);
-            if ($game) {
+            if ($game?->getStatus()->isActive()) {
                 $gamesData[] = [
                     'game' => $game,
                     'nbPost' => (int) $row['total_posts']

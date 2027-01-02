@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\BoundedContext\VideoGamesRecords\Core\Presentation\Web\Controller\Chart;
 
+use App\BoundedContext\VideoGamesRecords\Core\Application\Service\GameVisibilityChecker;
 use App\BoundedContext\VideoGamesRecords\Core\Application\DataProvider\Ranking\PlayerChartRankingProvider;
 use App\BoundedContext\VideoGamesRecords\Core\Infrastructure\Doctrine\Repository\ChartRepository;
 use App\SharedKernel\Presentation\Web\Controller\AbstractLocalizedController;
@@ -15,7 +16,8 @@ class Show extends AbstractLocalizedController
 {
     public function __construct(
         private readonly ChartRepository $chartRepository,
-        private readonly PlayerChartRankingProvider $playerChartRankingProvider
+        private readonly PlayerChartRankingProvider $playerChartRankingProvider,
+        private readonly GameVisibilityChecker $gameVisibilityChecker,
     ) {
     }
 
@@ -38,6 +40,7 @@ class Show extends AbstractLocalizedController
         if ($game->getId() !== $id || $game->getSlug() !== $slug) {
             throw $this->createNotFoundException('Group does not belong to this game');
         }
+        $this->gameVisibilityChecker->denyUnlessVisible($game);
 
         $ranking = $this->playerChartRankingProvider->getRanking(
             $chart,

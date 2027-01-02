@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\SharedKernel\Application\Command;
 
+use App\BoundedContext\VideoGamesRecords\Core\Domain\ValueObject\GameStatus;
 use App\BoundedContext\VideoGamesRecords\Core\Infrastructure\Doctrine\Repository\GameRepository;
 use App\BoundedContext\VideoGamesRecords\Video\Infrastructure\Doctrine\Repository\VideoRepository;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -57,7 +58,7 @@ class GenerateSitemapCommand extends Command
 
         // Games
         $io->info('Adding games to sitemap...');
-        $games = $this->gameRepository->findAll();
+        $games = $this->gameRepository->findBy(['status' => GameStatus::ACTIVE]);
         foreach ($games as $game) {
             $this->addMultilingualUrl(
                 $xml,

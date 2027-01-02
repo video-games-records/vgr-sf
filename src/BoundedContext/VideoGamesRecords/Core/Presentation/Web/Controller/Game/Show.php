@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\BoundedContext\VideoGamesRecords\Core\Presentation\Web\Controller\Game;
 
-use App\BoundedContext\VideoGamesRecords\Core\Domain\ValueObject\GameStatus;
+use App\BoundedContext\VideoGamesRecords\Core\Application\Service\GameVisibilityChecker;
 use App\BoundedContext\VideoGamesRecords\Core\Infrastructure\Doctrine\Repository\GameRepository;
 use App\BoundedContext\VideoGamesRecords\Video\Application\Service\VideoListService;
 use App\SharedKernel\Presentation\Web\Controller\AbstractLocalizedController;
@@ -16,7 +16,8 @@ class Show extends AbstractLocalizedController
 {
     public function __construct(
         private readonly GameRepository $gameRepository,
-        private readonly VideoListService $videoListService
+        private readonly VideoListService $videoListService,
+        private readonly GameVisibilityChecker $gameVisibilityChecker,
     ) {
     }
 
@@ -29,11 +30,8 @@ class Show extends AbstractLocalizedController
             throw $this->createNotFoundException('Game not found');
         }
 
-        $isInactive = $game->getStatus() !== GameStatus::ACTIVE;
-
-        if ($isInactive && !$this->isGranted('ROLE_ADMIN')) {
-            throw $this->createNotFoundException('Game not found');
-        }
+        $this->gameVisibilityChecker->denyUnlessVisible($game);
+        $isInactive = !$game->getStatus()->isActive();
 
         $videoCount = $this->videoListService->countVideosByGame($game);
 

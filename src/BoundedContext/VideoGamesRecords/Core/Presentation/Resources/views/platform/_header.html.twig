@@ -46,10 +46,10 @@
                 {# Platform Stats #}
                 <div class="d-flex flex-wrap gap-3 text-muted small">
                     {# Number of Games #}
-                    {% if platform.games|length > 0 %}
+                    {% if games|length > 0 %}
                         <span>
                             <i class="bi bi-joystick"></i>
-                            {{ platform.games|length }} {{ 'platform.stats.games'|trans }}
+                            {{ games|length }} {{ 'platform.stats.games'|trans }}
                         </span>
                     {% endif %}
                 </div>

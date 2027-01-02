@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\BoundedContext\VideoGamesRecords\Core\Presentation\Web\Controller\Group;
 
+use App\BoundedContext\VideoGamesRecords\Core\Application\Service\GameVisibilityChecker;
 use App\BoundedContext\VideoGamesRecords\Core\Infrastructure\Doctrine\Repository\ChartRepository;
 use App\BoundedContext\VideoGamesRecords\Core\Infrastructure\Doctrine\Repository\GroupRepository;
 use App\SharedKernel\Presentation\Web\Controller\AbstractLocalizedController;
@@ -16,7 +17,8 @@ class Show extends AbstractLocalizedController
 {
     public function __construct(
         private readonly GroupRepository $groupRepository,
-        private readonly ChartRepository $chartRepository
+        private readonly ChartRepository $chartRepository,
+        private readonly GameVisibilityChecker $gameVisibilityChecker,
     ) {
     }
 
@@ -35,6 +37,7 @@ class Show extends AbstractLocalizedController
         }
 
         $game = $group->getGame();
+        $this->gameVisibilityChecker->denyUnlessVisible($game);
 
         // Récupérer les charts triés selon group.orderBy et la locale
         $locale = $request->getLocale();

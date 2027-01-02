@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\BoundedContext\VideoGamesRecords\Core\Presentation\Web\Controller\Platform;
 
+use App\BoundedContext\VideoGamesRecords\Core\Application\Service\GameVisibilityChecker;
 use App\BoundedContext\VideoGamesRecords\Core\Application\DataProvider\Ranking\PlayerPlatformRankingProvider;
 use App\BoundedContext\VideoGamesRecords\Core\Infrastructure\Doctrine\Repository\PlatformRepository;
 use App\SharedKernel\Presentation\Web\Controller\AbstractLocalizedController;
@@ -15,7 +16,8 @@ class Show extends AbstractLocalizedController
 {
     public function __construct(
         private readonly PlatformRepository $platformRepository,
-        private readonly PlayerPlatformRankingProvider $rankingProvider
+        private readonly PlayerPlatformRankingProvider $rankingProvider,
+        private readonly GameVisibilityChecker $gameVisibilityChecker,
     ) {
     }
 
@@ -29,7 +31,9 @@ class Show extends AbstractLocalizedController
         }
 
         // Get games for this platform
-        $games = $platform->getGames()->toArray();
+        $games = $platform->getGames()
+            ->filter($this->gameVisibilityChecker->isVisible(...))
+            ->toArray();
 
         // Sort games by name
         usort($games, fn($a, $b) => strcmp($a->getName(), $b->getName()));

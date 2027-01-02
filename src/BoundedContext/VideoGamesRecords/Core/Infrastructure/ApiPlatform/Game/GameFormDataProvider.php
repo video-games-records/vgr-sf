@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\BoundedContext\VideoGamesRecords\Core\Infrastructure\ApiPlatform\Game;
 
+use App\BoundedContext\VideoGamesRecords\Core\Application\Service\GameVisibilityChecker;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
 use App\BoundedContext\VideoGamesRecords\Core\Application\DTO\Chart\ChartFormDataDTO;
@@ -24,6 +25,7 @@ class GameFormDataProvider implements ProviderInterface
         private readonly UserProvider $userProvider,
         private readonly ChartFormDataMapper $chartFormDataMapper,
         private readonly RequestStack $requestStack,
+        private readonly GameVisibilityChecker $gameVisibilityChecker,
     ) {
     }
 
@@ -43,6 +45,7 @@ class GameFormDataProvider implements ProviderInterface
         if ($game === null) {
             throw new NotFoundHttpException('Game not found');
         }
+        $this->gameVisibilityChecker->denyUnlessVisible($game);
 
         $player = $this->userProvider->getPlayer();
 

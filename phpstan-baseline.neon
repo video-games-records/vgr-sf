@@ -1057,18 +1057,6 @@ parameters:
 			path: src/BoundedContext/VideoGamesRecords/Core/Application/MessageHandler/Player/UpdatePlayerDataHandler.php
 
 		-
-			message: '#^Cannot access offset ''nbMasterBadge'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/BoundedContext/VideoGamesRecords/Core/Application/MessageHandler/Player/UpdatePlayerDataHandler.php
-
-		-
-			message: '#^Cannot access offset ''pointBadge'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/BoundedContext/VideoGamesRecords/Core/Application/MessageHandler/Player/UpdatePlayerDataHandler.php
-
-		-
 			message: '#^Cannot access offset ''pointChart'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
@@ -1089,7 +1077,7 @@ parameters:
 		-
 			message: '#^Cannot cast mixed to int\.$#'
 			identifier: cast.int
-			count: 10
+			count: 9
 			path: src/BoundedContext/VideoGamesRecords/Core/Application/MessageHandler/Player/UpdatePlayerDataHandler.php
 
 		-
@@ -1118,12 +1106,6 @@ parameters:
 
 		-
 			message: '#^Parameter \#1 \$nbGame of method App\\BoundedContext\\VideoGamesRecords\\Core\\Domain\\Entity\\Player\:\:setNbGame\(\) expects int, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/BoundedContext/VideoGamesRecords/Core/Application/MessageHandler/Player/UpdatePlayerDataHandler.php
-
-		-
-			message: '#^Parameter \#1 \$nbMasterBadge of method App\\BoundedContext\\VideoGamesRecords\\Core\\Domain\\Entity\\Player\:\:setNbMasterBadge\(\) expects int, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/BoundedContext/VideoGamesRecords/Core/Application/MessageHandler/Player/UpdatePlayerDataHandler.php
@@ -3619,18 +3601,6 @@ parameters:
 			path: src/BoundedContext/VideoGamesRecords/Team/Application/MessageHandler/UpdateTeamDataHandler.php
 
 		-
-			message: '#^Cannot access offset ''nbMasterBadge'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/BoundedContext/VideoGamesRecords/Team/Application/MessageHandler/UpdateTeamDataHandler.php
-
-		-
-			message: '#^Cannot access offset ''pointBadge'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/BoundedContext/VideoGamesRecords/Team/Application/MessageHandler/UpdateTeamDataHandler.php
-
-		-
 			message: '#^Cannot access offset ''pointChart'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
@@ -3638,12 +3608,6 @@ parameters:
 
 		-
 			message: '#^Cannot access offset ''pointGame'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/BoundedContext/VideoGamesRecords/Team/Application/MessageHandler/UpdateTeamDataHandler.php
-
-		-
-			message: '#^Cannot access offset 0 on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
 			path: src/BoundedContext/VideoGamesRecords/Team/Application/MessageHandler/UpdateTeamDataHandler.php
@@ -3680,18 +3644,6 @@ parameters:
 
 		-
 			message: '#^Parameter \#1 \$gameRank3 of method App\\BoundedContext\\VideoGamesRecords\\Team\\Domain\\Entity\\Team\:\:setGameRank3\(\) expects int, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/BoundedContext/VideoGamesRecords/Team/Application/MessageHandler/UpdateTeamDataHandler.php
-
-		-
-			message: '#^Parameter \#1 \$nbGame of method App\\BoundedContext\\VideoGamesRecords\\Team\\Domain\\Entity\\Team\:\:setNbGame\(\) expects int, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/BoundedContext/VideoGamesRecords/Team/Application/MessageHandler/UpdateTeamDataHandler.php
-
-		-
-			message: '#^Parameter \#1 \$nbMasterBadge of method App\\BoundedContext\\VideoGamesRecords\\Team\\Domain\\Entity\\Team\:\:setNbMasterBadge\(\) expects int, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/BoundedContext/VideoGamesRecords/Team/Application/MessageHandler/UpdateTeamDataHandler.php

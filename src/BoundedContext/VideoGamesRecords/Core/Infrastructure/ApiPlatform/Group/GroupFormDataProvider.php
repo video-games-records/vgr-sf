@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\BoundedContext\VideoGamesRecords\Core\Infrastructure\ApiPlatform\Group;
 
+use App\BoundedContext\VideoGamesRecords\Core\Application\Service\GameVisibilityChecker;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
 use App\BoundedContext\VideoGamesRecords\Core\Application\DTO\Chart\ChartFormDataDTO;
@@ -24,6 +25,7 @@ class GroupFormDataProvider implements ProviderInterface
         private readonly UserProvider $userProvider,
         private readonly ChartFormDataMapper $chartFormDataMapper,
         private readonly RequestStack $requestStack,
+        private readonly GameVisibilityChecker $gameVisibilityChecker,
     ) {
     }
 
@@ -43,6 +45,7 @@ class GroupFormDataProvider implements ProviderInterface
         if ($group === null) {
             throw new NotFoundHttpException('Group not found');
         }
+        $this->gameVisibilityChecker->denyUnlessVisible($group->getGame());
 
         $player = $this->userProvider->getPlayer();
 

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\BoundedContext\VideoGamesRecords\Core\Presentation\Web\Controller\Ranking;
 
+use App\BoundedContext\VideoGamesRecords\Core\Infrastructure\Doctrine\Repository\GameRepository;
+use App\BoundedContext\VideoGamesRecords\Core\Application\Service\GameVisibilityChecker;
 use App\BoundedContext\VideoGamesRecords\Core\Application\DataProvider\Ranking\PlayerGameRankingProvider;
 use App\BoundedContext\VideoGamesRecords\Team\Infrastructure\Doctrine\Repository\TeamRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -15,7 +17,9 @@ class PlayerGameRankingController extends AbstractController
 {
     public function __construct(
         private readonly PlayerGameRankingProvider $playerGameRankingProvider,
-        private readonly TeamRepository $teamRepository
+        private readonly TeamRepository $teamRepository,
+        private readonly GameRepository $gameRepository,
+        private readonly GameVisibilityChecker $gameVisibilityChecker,
     ) {
     }
 
@@ -54,6 +58,7 @@ class PlayerGameRankingController extends AbstractController
         if (!$team) {
             throw $this->createNotFoundException('Team not found');
         }
+        $this->gameVisibilityChecker->denyUnlessVisible($this->gameRepository->find($gameId));
 
         $playerRankingPoints = $this->playerGameRankingProvider->getRankingPoints($gameId, ['idTeam' => $teamId]);
         $playerRankingMedals = $this->playerGameRankingProvider->getRankingMedals($gameId, ['idTeam' => $teamId]);

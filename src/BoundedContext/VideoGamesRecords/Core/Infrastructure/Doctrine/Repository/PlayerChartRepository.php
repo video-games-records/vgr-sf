@@ -106,6 +106,8 @@ class PlayerChartRepository extends DefaultRepository
             ->addSelect('c', 'g', 'ga', 'plt', 'libs', 'lc', 'ct')
             ->where('pc.id IN (:ids)')
             ->setParameter('ids', $ids)
+            ->andWhere('ga.status = :status')
+            ->setParameter('status', GameStatus::ACTIVE->value)
             ->orderBy('pc.lastUpdate', 'DESC')
             ->getQuery()
             ->getResult();
@@ -144,6 +146,8 @@ class PlayerChartRepository extends DefaultRepository
             ->addSelect('c', 'g', 'ga', 'plt', 'libs', 'lc', 'ct')
             ->where('pc.player = :player')
             ->setParameter('player', $player)
+            ->andWhere('ga.status = :status')
+            ->setParameter('status', GameStatus::ACTIVE->value)
             ->orderBy('pc.lastUpdate', 'DESC')
             ->setMaxResults($limit)
             ->getQuery()
@@ -162,6 +166,8 @@ class PlayerChartRepository extends DefaultRepository
             ->join('g.game', 'ga')
             ->where('ga.serie = :serie')
             ->setParameter('serie', $serie)
+            ->andWhere('ga.status = :status')
+            ->setParameter('status', GameStatus::ACTIVE->value)
             ->orderBy('pc.lastUpdate', 'DESC')
             ->setMaxResults($limit)
             ->getQuery()
@@ -248,7 +254,9 @@ class PlayerChartRepository extends DefaultRepository
             ->leftJoin('pc.libs', 'libs')
             ->leftJoin('libs.libChart', 'lc')
             ->leftJoin('lc.type', 'ct')
-            ->addSelect('c', 'g', 'ga', 'p', 'plt', 'libs', 'lc', 'ct');
+            ->addSelect('c', 'g', 'ga', 'p', 'plt', 'libs', 'lc', 'ct')
+            ->andWhere('ga.status = :gameStatus')
+            ->setParameter('gameStatus', GameStatus::ACTIVE);
 
         if (!empty($gameIds)) {
             $qb->andWhere('ga.id IN (:gameIds)')

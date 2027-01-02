@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\BoundedContext\VideoGamesRecords\Core\Infrastructure\ApiPlatform\Chart;
 
+use App\BoundedContext\VideoGamesRecords\Core\Infrastructure\Doctrine\Repository\ChartRepository;
+use App\BoundedContext\VideoGamesRecords\Core\Application\Service\GameVisibilityChecker;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
 use App\BoundedContext\VideoGamesRecords\Core\Application\DataProvider\Ranking\PlayerChartRankingProvider;
@@ -15,7 +17,9 @@ class ChartPlayerRankingDataProvider implements ProviderInterface
 {
     public function __construct(
         private readonly PlayerChartRankingProvider $playerChartRankingProvider,
-        private readonly PlayerChartMapper $playerChartMapper
+        private readonly PlayerChartMapper $playerChartMapper,
+        private readonly ChartRepository $chartRepository,
+        private readonly GameVisibilityChecker $gameVisibilityChecker,
     ) {
     }
 
@@ -30,7 +34,10 @@ class ChartPlayerRankingDataProvider implements ProviderInterface
             return [];
         }
 
-        $playerCharts = $this->playerChartRankingProvider->getRankingPoints((int) $id);
+        $chartId = (int) $id;
+        $this->gameVisibilityChecker->denyUnlessVisible($this->chartRepository->find($chartId)?->getGroup()->getGame());
+
+        $playerCharts = $this->playerChartRankingProvider->getRankingPoints($chartId);
 
         return array_map(
             fn ($playerChart) => $this->playerChartMapper->toDTO($playerChart),

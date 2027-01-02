@@ -11,10 +11,7 @@ class GameTest extends AbstractFunctionalTestCase
     public function testGetItem(): void
     {
         // Create a test game
-        $game = GameFactory::createOne([
-            'libGameEn' => 'Super Mario Odyssey',
-            'libGameFr' => 'Super Mario Odyssey',
-        ]);
+        $game = GameFactory::new()->published()->withNames('Super Mario Odyssey')->create();
 
         $response = $this->apiClient->request('GET', '/api/games/' . $game->getId());
 

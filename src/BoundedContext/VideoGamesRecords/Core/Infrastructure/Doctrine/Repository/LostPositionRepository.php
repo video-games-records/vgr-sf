@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\BoundedContext\VideoGamesRecords\Core\Infrastructure\Doctrine\Repository;
 
+use App\BoundedContext\VideoGamesRecords\Core\Domain\ValueObject\GameStatus;
 use Doctrine\DBAL\Exception;
 use App\SharedKernel\Infrastructure\Doctrine\Repository\DefaultRepository;
 use Doctrine\ORM\EntityRepository;
@@ -35,8 +36,12 @@ class LostPositionRepository extends DefaultRepository
     public function getNbLostPosition(Player $player): mixed
     {
         $qb = $this->createQueryBuilder('l')
-            ->select('COUNT(l.id)');
+            ->select('COUNT(l.id)')
+            ->join('l.chart', 'c')
+            ->join('c.group', 'g')
+            ->join('g.game', 'game');
         $this->wherePlayer($qb, $player);
+        $this->onlyActiveGames($qb);
         return $qb->getQuery()->getSingleScalarResult();
     }
 
@@ -49,8 +54,12 @@ class LostPositionRepository extends DefaultRepository
     public function getNbNewLostPosition(Player $player): mixed
     {
         $qb = $this->createQueryBuilder('l')
-            ->select('COUNT(l.id)');
+            ->select('COUNT(l.id)')
+            ->join('l.chart', 'c')
+            ->join('c.group', 'g')
+            ->join('g.game', 'game');
         $this->wherePlayer($qb, $player);
+        $this->onlyActiveGames($qb);
         $qb->andWhere('l.createdAt > :now')
             ->setParameter('now', $player->getLastDisplayLostPosition());
         return $qb->getQuery()->getSingleScalarResult();
@@ -83,6 +92,7 @@ class LostPositionRepository extends DefaultRepository
             ->join('g.game', 'game');
 
         $this->wherePlayer($qb, $player);
+        $this->onlyActiveGames($qb);
 
         if ($gameId !== null) {
             $qb->andWhere('game.id = :gameId')
@@ -133,7 +143,9 @@ class LostPositionRepository extends DefaultRepository
             ->getRepository(Game::class)
             ->createQueryBuilder('game')
             ->where('game.id IN (:ids)')
+            ->andWhere('game.status = :gameStatus')
             ->setParameter('ids', $gameIds)
+            ->setParameter('gameStatus', GameStatus::ACTIVE)
             ->orderBy('game.libGameEn', 'ASC')
             ->getQuery()
             ->getResult();
@@ -168,5 +180,11 @@ class LostPositionRepository extends DefaultRepository
     {
         $query->where('l.player = :player')
             ->setParameter('player', $player);
+    }
+
+    private function onlyActiveGames(QueryBuilder $query): void
+    {
+        $query->andWhere('game.status = :gameStatus')
+            ->setParameter('gameStatus', GameStatus::ACTIVE);
     }
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\BoundedContext\VideoGamesRecords\Badge\Infrastructure\Doctrine\Repository;
 
+use App\BoundedContext\VideoGamesRecords\Core\Domain\ValueObject\GameStatus;
 use App\SharedKernel\Infrastructure\Doctrine\Repository\DefaultRepository;
 use DateTime;
 use Doctrine\ORM\Exception\ORMException;
@@ -65,7 +66,7 @@ class PlayerBadgeRepository extends DefaultRepository
                 $playerBadge->setEndedAt(new DateTime());
                 $this->getEntityManager()->persist($playerBadge);
                 //----- Dispatch event for Master badges (games)
-                if ($game !== null && $badge->isTypeMaster()) {
+                if ($game !== null && $game->getStatus()->isActive() && $badge->isTypeMaster()) {
                     $this->eventDispatcher->dispatch(new PlayerMasterBadgeLost($playerBadge, $game));
                 }
             }
@@ -100,10 +101,12 @@ class PlayerBadgeRepository extends DefaultRepository
             JOIN mb.game g
             JOIN App\BoundedContext\VideoGamesRecords\Badge\Domain\Entity\PlayerBadge pb WITH pb.badge = mb
             WHERE pb.player = :player
+            AND g.status = :gameStatus
             AND pb.endedAt IS NULL
             ORDER BY pb.createdAt DESC
         ")
         ->setParameter('player', $player)
+        ->setParameter('gameStatus', GameStatus::ACTIVE)
         ->setMaxResults($limit)
         ->getResult();
     }
@@ -119,10 +122,12 @@ class PlayerBadgeRepository extends DefaultRepository
             JOIN mb.game g
             JOIN App\BoundedContext\VideoGamesRecords\Badge\Domain\Entity\PlayerBadge pb WITH pb.badge = mb
             WHERE pb.player = :player
+            AND g.status = :gameStatus
             AND pb.endedAt IS NOT NULL
             ORDER BY pb.endedAt DESC
         ")
         ->setParameter('player', $player)
+        ->setParameter('gameStatus', GameStatus::ACTIVE)
         ->setMaxResults($limit)
         ->getResult();
     }
@@ -138,10 +143,12 @@ class PlayerBadgeRepository extends DefaultRepository
             JOIN mb.game g
             JOIN App\BoundedContext\VideoGamesRecords\Badge\Domain\Entity\PlayerBadge pb WITH pb.badge = mb
             WHERE pb.player = :player
+            AND g.status = :gameStatus
             AND pb.endedAt IS NULL
             ORDER BY pb.mbOrder ASC, mb.value ASC
         ")
         ->setParameter('player', $player)
+        ->setParameter('gameStatus', GameStatus::ACTIVE)
         ->getResult();
     }
 
@@ -157,10 +164,12 @@ class PlayerBadgeRepository extends DefaultRepository
             JOIN mb.game g
             JOIN App\BoundedContext\VideoGamesRecords\Badge\Domain\Entity\PlayerBadge pb WITH pb.badge = mb
             WHERE pb.player = :player
+            AND g.status = :gameStatus
             AND pb.endedAt IS NULL
             ORDER BY mbOrderSort ASC, mb.value ASC
         ")
         ->setParameter('player', $player)
+        ->setParameter('gameStatus', GameStatus::ACTIVE)
         ->getResult();
     }
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\BoundedContext\VideoGamesRecords\Core\Presentation\Web\Controller\PlayerChart;
 
+use App\BoundedContext\VideoGamesRecords\Core\Application\Service\GameVisibilityChecker;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\ValueObject\PlayerChartStatusEnum;
 use App\BoundedContext\VideoGamesRecords\Core\Infrastructure\Doctrine\Repository\PlayerChartRepository;
 use App\BoundedContext\VideoGamesRecords\Core\Infrastructure\Security\UserProvider;
@@ -19,6 +20,7 @@ class Show extends AbstractLocalizedController
         private readonly PlayerChartRepository $playerChartRepository,
         private readonly UserProvider $userProvider,
         private readonly CanAskProofProvider $canAskProofProvider,
+        private readonly GameVisibilityChecker $gameVisibilityChecker,
     ) {
     }
 
@@ -56,6 +58,7 @@ class Show extends AbstractLocalizedController
         if ($game->getId() !== $id || $game->getSlug() !== $slug) {
             throw $this->createNotFoundException('Group does not belong to this game');
         }
+        $this->gameVisibilityChecker->denyUnlessVisible($game);
 
         $canAskProof = false;
         $isStatusNone = $playerChart->getStatus() === PlayerChartStatusEnum::NONE;

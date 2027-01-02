@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\BoundedContext\VideoGamesRecords\Core\Infrastructure\ApiPlatform\Group;
 
+use App\BoundedContext\VideoGamesRecords\Core\Application\Service\GameVisibilityChecker;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
 use App\BoundedContext\VideoGamesRecords\Core\Application\DTO\Chart\ChartDTO;
@@ -20,7 +21,8 @@ class GroupChartDataProvider implements ProviderInterface
         private readonly GroupRepository $groupRepository,
         private readonly ChartRepository $chartRepository,
         private readonly ChartMapper $chartMapper,
-        private readonly RequestStack $requestStack
+        private readonly RequestStack $requestStack,
+        private readonly GameVisibilityChecker $gameVisibilityChecker,
     ) {
     }
 
@@ -40,6 +42,7 @@ class GroupChartDataProvider implements ProviderInterface
         if ($group === null) {
             throw new NotFoundHttpException('Group not found');
         }
+        $this->gameVisibilityChecker->denyUnlessVisible($group->getGame());
 
         $locale = $this->requestStack->getCurrentRequest()?->getLocale() ?? 'en';
 

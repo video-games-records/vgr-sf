@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\BoundedContext\VideoGamesRecords\Core\Infrastructure\ApiPlatform\Game;
 
+use App\BoundedContext\VideoGamesRecords\Core\Application\Service\GameVisibilityChecker;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
 use App\BoundedContext\VideoGamesRecords\Core\Application\DTO\Game\GameDTO;
@@ -16,7 +17,8 @@ class GameDataProvider implements ProviderInterface
 {
     public function __construct(
         private readonly GameRepository $gameRepository,
-        private readonly GameMapper $gameMapper
+        private readonly GameMapper $gameMapper,
+        private readonly GameVisibilityChecker $gameVisibilityChecker,
     ) {
     }
 
@@ -33,6 +35,7 @@ class GameDataProvider implements ProviderInterface
         if ($game === null) {
             throw new NotFoundHttpException('Game not found');
         }
+        $this->gameVisibilityChecker->denyUnlessVisible($game);
 
         return $this->gameMapper->toDTO($game);
     }

@@ -147,7 +147,7 @@ class Classic extends AbstractController
         $gamercard->place($avatar, 'top-left', 9, 30);
 
         /** @var array<PlayerGame> $playerGames */
-        $playerGames = $this->playerGameRepository->findBy(['player' => $player], ['lastUpdate' => 'DESC'], 5);
+        $playerGames = $this->playerGameRepository->findAllByPlayerOrderedByLastUpdate($player, 5);
 
         $startX = 9;
         foreach ($playerGames as $playerGame) {

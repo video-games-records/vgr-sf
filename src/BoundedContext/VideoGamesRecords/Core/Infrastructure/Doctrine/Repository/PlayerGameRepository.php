@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\BoundedContext\VideoGamesRecords\Core\Infrastructure\Doctrine\Repository;
 
+use App\BoundedContext\VideoGamesRecords\Core\Domain\ValueObject\GameStatus;
 use Doctrine\Persistence\ManagerRegistry;
 use App\SharedKernel\Infrastructure\Doctrine\Repository\DefaultRepository;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\Game;
@@ -28,7 +29,9 @@ class PlayerGameRepository extends DefaultRepository
         $qb = $this->createQueryBuilder('pg')
             ->join('pg.game', 'g')
             ->where('pg.player = :player')
-            ->setParameter('player', $player);
+            ->andWhere('g.status = :gameStatus')
+            ->setParameter('player', $player)
+            ->setParameter('gameStatus', GameStatus::ACTIVE);
 
         $order = strtoupper($order) === 'ASC' ? 'ASC' : 'DESC';
 
@@ -60,8 +63,11 @@ class PlayerGameRepository extends DefaultRepository
     public function findAllByPlayerOrderedByLastUpdate(Player $player, int $limit = 0, int $offset = 0): array
     {
         $qb = $this->createQueryBuilder('pg')
+            ->join('pg.game', 'g')
             ->where('pg.player = :player')
+            ->andWhere('g.status = :gameStatus')
             ->setParameter('player', $player)
+            ->setParameter('gameStatus', GameStatus::ACTIVE)
             ->orderBy('pg.lastUpdate', 'DESC');
 
         if ($limit > 0) {
@@ -77,10 +83,13 @@ class PlayerGameRepository extends DefaultRepository
     public function findWherePlayerIsSecond(Player $player, int $limit = 5): array
     {
         return $this->createQueryBuilder('pg')
+            ->join('pg.game', 'g')
             ->where('pg.player = :player')
+            ->andWhere('g.status = :gameStatus')
             ->andWhere('pg.rankPointChart = 2')
             ->andWhere('pg.pointChart > 0')
             ->setParameter('player', $player)
+            ->setParameter('gameStatus', GameStatus::ACTIVE)
             ->orderBy('pg.pointChart', 'DESC')
             ->setMaxResults($limit)
             ->getQuery()
@@ -136,8 +145,11 @@ class PlayerGameRepository extends DefaultRepository
     {
         return (int) $this->createQueryBuilder('pg')
             ->select('COUNT(pg.player)')
+            ->join('pg.game', 'g')
             ->where('pg.player = :player')
+            ->andWhere('g.status = :gameStatus')
             ->setParameter('player', $player)
+            ->setParameter('gameStatus', GameStatus::ACTIVE)
             ->getQuery()
             ->getSingleScalarResult();
     }
@@ -150,7 +162,9 @@ class PlayerGameRepository extends DefaultRepository
     {
         return (int) $this->createQueryBuilder('pg')
             ->select('COUNT(pg.game)')
+            ->join('pg.game', 'g')
             ->where('pg.player = :player')
+            ->andWhere('g.status = :gameStatus')
             ->andWhere('pg.nbChartWithoutDlc > 0')
             ->andWhere(
                 'pg.nbChartWithoutDlc = (
@@ -160,6 +174,7 @@ class PlayerGameRepository extends DefaultRepository
                 )'
             )
             ->setParameter('player', $player)
+            ->setParameter('gameStatus', GameStatus::ACTIVE)
             ->getQuery()
             ->getSingleScalarResult();
     }

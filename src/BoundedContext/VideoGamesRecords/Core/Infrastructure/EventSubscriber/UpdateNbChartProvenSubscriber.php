@@ -65,10 +65,11 @@ final readonly class UpdateNbChartProvenSubscriber implements EventSubscriberInt
         $this->connection->executeStatement("
             UPDATE vgr_player p
             INNER JOIN (
-                SELECT player_id, SUM(nb_chart_proven) AS nb
-                FROM vgr_player_game
-                WHERE player_id = :playerId
-                GROUP BY player_id
+                SELECT pg.player_id, SUM(pg.nb_chart_proven) AS nb
+                FROM vgr_player_game pg
+                INNER JOIN vgr_game g ON g.id = pg.game_id AND g.status = 'ACTIVE'
+                WHERE pg.player_id = :playerId
+                GROUP BY pg.player_id
             ) sub ON sub.player_id = p.id
             SET p.nb_chart_proven = sub.nb
             WHERE p.id = :playerId

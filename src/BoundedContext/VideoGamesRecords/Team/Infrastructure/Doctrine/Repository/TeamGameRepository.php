@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\BoundedContext\VideoGamesRecords\Team\Infrastructure\Doctrine\Repository;
 
+use App\BoundedContext\VideoGamesRecords\Core\Domain\ValueObject\GameStatus;
 use App\SharedKernel\Infrastructure\Doctrine\Repository\DefaultRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use App\BoundedContext\VideoGamesRecords\Team\Domain\Entity\TeamGame;
@@ -27,7 +28,9 @@ class TeamGameRepository extends DefaultRepository
         $qb = $this->createQueryBuilder('tg')
             ->join('tg.game', 'g')
             ->where('tg.team = :team')
-            ->setParameter('team', $team);
+            ->andWhere('g.status = :gameStatus')
+            ->setParameter('team', $team)
+            ->setParameter('gameStatus', GameStatus::ACTIVE);
 
         $order = strtoupper($order) === 'ASC' ? 'ASC' : 'DESC';
 

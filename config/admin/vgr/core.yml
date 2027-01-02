@@ -43,6 +43,7 @@ services:
       - [ setSecurity, [ '@security.helper' ] ]
       - [ setTranslationDomain, [ 'VgrCoreAdmin' ] ]
       - [ setCache, [ '@cache.app' ] ]
+      - [ setBus, [ '@messenger.default_bus' ] ]
 
   # Group Admin
   sonata.admin.vgr.group:

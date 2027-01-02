@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\BoundedContext\VideoGamesRecords\Team\Application\MessageHandler;
 
+use App\BoundedContext\VideoGamesRecords\Core\Domain\ValueObject\GameStatus;
 use App\SharedKernel\Domain\Exception\EntityNotFoundException;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Exception\ORMException;
@@ -46,25 +47,24 @@ readonly class UpdateTeamDataHandler
                  SUM(tg.pointGame) as pointGame,
                  COUNT(DISTINCT tg.game) as nbGame
             FROM App\BoundedContext\VideoGamesRecords\Team\Domain\Entity\TeamGame tg
+            JOIN tg.game g
             JOIN tg.team t
             WHERE tg.team = :team
+            AND g.status = :gameStatus
             GROUP BY t.id");
 
         $query->setParameter('team', $team);
-        $result = $query->getResult();
+        $query->setParameter('gameStatus', GameStatus::ACTIVE);
+        $row = $query->getOneOrNullResult();
 
-        if ($result) {
-            $row = $result[0];
-
-            $team->setAverageGameRank((float) $row['averageGameRank']);
-            $team->setChartRank0((int) $row['chartRank0']);
-            $team->setChartRank1((int) $row['chartRank1']);
-            $team->setChartRank2((int) $row['chartRank2']);
-            $team->setChartRank3((int) $row['chartRank3']);
-            $team->setPointChart((int) $row['pointChart']);
-            $team->setPointGame((int) $row['pointGame']);
-            $team->setNbGame($row['nbGame']);
-        }
+        $team->setAverageGameRank((float) ($row['averageGameRank'] ?? 0));
+        $team->setChartRank0((int) ($row['chartRank0'] ?? 0));
+        $team->setChartRank1((int) ($row['chartRank1'] ?? 0));
+        $team->setChartRank2((int) ($row['chartRank2'] ?? 0));
+        $team->setChartRank3((int) ($row['chartRank3'] ?? 0));
+        $team->setPointChart((int) ($row['pointChart'] ?? 0));
+        $team->setPointGame((int) ($row['pointGame'] ?? 0));
+        $team->setNbGame((int) ($row['nbGame'] ?? 0));
 
         // 2 game Ranking
         $data = [
@@ -86,9 +86,11 @@ readonly class UpdateTeamDataHandler
             AND tg.rankPointChart = 1
             AND tg.nbEqual = 1
             AND tg.team = :team
+            AND g.status = :gameStatus
             GROUP BY t.id");
 
         $query->setParameter('team', $team);
+        $query->setParameter('gameStatus', GameStatus::ACTIVE);
         $row = $query->getOneOrNullResult();
         if ($row) {
             $data['gameRank0'] = $row['nb'];
@@ -100,12 +102,15 @@ readonly class UpdateTeamDataHandler
                  t.id,
                  COUNT(tg.game) as nb
             FROM App\BoundedContext\VideoGamesRecords\Team\Domain\Entity\TeamGame tg
+            JOIN tg.game g
             JOIN tg.team t
             WHERE tg.rankPointChart = :rank
             AND tg.team = :team
+            AND g.status = :gameStatus
             GROUP BY t.id");
 
         $query->setParameter('team', $team);
+        $query->setParameter('gameStatus', GameStatus::ACTIVE);
 
         for ($i = 1; $i <= 3; $i++) {
             $query->setParameter('rank', $i);
@@ -125,22 +130,22 @@ readonly class UpdateTeamDataHandler
             SELECT
                  t.id,
                  COUNT(tb.badge) as nbMasterBadge,
-                 SUM(b.value) as pointBadge
-            FROM App\BoundedContext\VideoGamesRecords\Badge\Domain\Entity\TeamBadge tb
-            JOIN tb.badge b
+                 SUM(mb.value) as pointBadge
+            FROM App\BoundedContext\VideoGamesRecords\Badge\Domain\Entity\MasterBadge mb
+            JOIN mb.game g
+            JOIN App\BoundedContext\VideoGamesRecords\Badge\Domain\Entity\TeamBadge tb WITH tb.badge = mb
             JOIN tb.team t
-            WHERE b.type = :type
-            AND tb.team = :team
+            WHERE tb.team = :team
+            AND g.status = :gameStatus
             AND tb.endedAt IS NULL
             GROUP BY t.id");
-        $query->setParameter('type', 'Master');
         $query->setParameter('team', $team);
+        $query->setParameter('gameStatus', GameStatus::ACTIVE);
 
+        /** @var array{nbMasterBadge: int|string, pointBadge: int|string|null}|null $row */
         $row = $query->getOneOrNullResult();
-        if ($row) {
-            $team->setNbMasterBadge($row['nbMasterBadge']);
-            $team->setPointBadge((int) $row['pointBadge']);
-        }
+        $team->setNbMasterBadge((int) ($row['nbMasterBadge'] ?? 0));
+        $team->setPointBadge((int) ($row['pointBadge'] ?? 0));
 
         $this->em->flush();
     }

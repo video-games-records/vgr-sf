@@ -52,7 +52,7 @@ class PlayerGameRepositoryTest extends KernelTestCase
     public function testCountCompletedGamesCountsGameWithAllNonDlcChartsPosted(): void
     {
         $player = PlayerFactory::new()->create();
-        $game = GameFactory::new()->create();
+        $game = GameFactory::new()->published()->create();
         GroupFactory::new()->forGame($game)->with(['nbChart' => 5])->create();
         GroupFactory::new()->forGame($game)->dlc()->with(['nbChart' => 3])->create();
 
@@ -64,7 +64,7 @@ class PlayerGameRepositoryTest extends KernelTestCase
     public function testCountCompletedGamesIgnoresPartiallyCompletedGame(): void
     {
         $player = PlayerFactory::new()->create();
-        $game = GameFactory::new()->create();
+        $game = GameFactory::new()->published()->create();
         GroupFactory::new()->forGame($game)->with(['nbChart' => 5])->create();
 
         $this->persistPlayerGame($player, $game, 4);
@@ -75,7 +75,7 @@ class PlayerGameRepositoryTest extends KernelTestCase
     public function testCountCompletedGamesIgnoresGameWithNoChartPosted(): void
     {
         $player = PlayerFactory::new()->create();
-        $game = GameFactory::new()->create();
+        $game = GameFactory::new()->published()->create();
         GroupFactory::new()->forGame($game)->with(['nbChart' => 5])->create();
 
         $this->persistPlayerGame($player, $game, 0);
@@ -87,11 +87,11 @@ class PlayerGameRepositoryTest extends KernelTestCase
     {
         $player = PlayerFactory::new()->create();
 
-        $gameA = GameFactory::new()->create();
+        $gameA = GameFactory::new()->published()->create();
         GroupFactory::new()->forGame($gameA)->with(['nbChart' => 2])->create();
         $this->persistPlayerGame($player, $gameA, 2);
 
-        $gameB = GameFactory::new()->create();
+        $gameB = GameFactory::new()->published()->create();
         GroupFactory::new()->forGame($gameB)->with(['nbChart' => 10])->create();
         $this->persistPlayerGame($player, $gameB, 4);
 

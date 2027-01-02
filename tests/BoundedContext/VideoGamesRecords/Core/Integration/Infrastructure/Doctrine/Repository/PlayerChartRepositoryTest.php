@@ -7,6 +7,8 @@ namespace App\Tests\BoundedContext\VideoGamesRecords\Core\Integration\Infrastruc
 use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\PlayerChart;
 use App\BoundedContext\VideoGamesRecords\Core\Infrastructure\Doctrine\Repository\PlayerChartRepository;
 use App\Tests\BoundedContext\VideoGamesRecords\Core\Factory\ChartFactory;
+use App\Tests\BoundedContext\VideoGamesRecords\Core\Factory\GameFactory;
+use App\Tests\BoundedContext\VideoGamesRecords\Core\Factory\GroupFactory;
 use App\Tests\BoundedContext\VideoGamesRecords\Core\Factory\PlayerChartFactory;
 use App\Tests\BoundedContext\VideoGamesRecords\Core\Factory\PlayerFactory;
 use Doctrine\ORM\EntityManagerInterface;
@@ -48,7 +50,9 @@ class PlayerChartRepositoryTest extends KernelTestCase
     public function testSearchPlatinumOnly(int $rank, int $nbEqual, int $nbPost, bool $isPlatinum): void
     {
         $player = PlayerFactory::new()->create();
-        $chart = ChartFactory::new()->create();
+        $chart = ChartFactory::new()
+            ->forGroup(GroupFactory::new()->forGame(GameFactory::new()->published()->create())->create())
+            ->create();
         $playerChart = PlayerChartFactory::new()
             ->forPlayer($player)
             ->forChart($chart)

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\BoundedContext\VideoGamesRecords\Core\Application\MessageHandler\Player;
 
+use App\BoundedContext\VideoGamesRecords\Core\Domain\ValueObject\GameStatus;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\Player;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\Serie;
 use App\SharedKernel\Domain\Exception\EntityNotFoundException;
@@ -70,10 +71,12 @@ readonly class UpdatePlayerSerieRankHandler
             JOIN pg.game g
             JOIN pg.player p
             WHERE g.serie = :serie
+            AND g.status = :gameStatus
             GROUP BY p.id
             ORDER BY pointChart DESC");
 
         $query->setParameter('serie', $serie);
+        $query->setParameter('gameStatus', GameStatus::ACTIVE);
         $result = $query->getResult();
 
         $list = [];

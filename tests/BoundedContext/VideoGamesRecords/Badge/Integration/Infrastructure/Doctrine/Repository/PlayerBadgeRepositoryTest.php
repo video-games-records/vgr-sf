@@ -8,7 +8,13 @@ use App\BoundedContext\VideoGamesRecords\Badge\Domain\ValueObject\BadgeType;
 use App\BoundedContext\VideoGamesRecords\Badge\Infrastructure\Doctrine\Repository\PlayerBadgeRepository;
 use App\Tests\BoundedContext\VideoGamesRecords\Badge\Factory\BadgeFactory;
 use App\Tests\BoundedContext\VideoGamesRecords\Core\Factory\PlayerFactory;
+use App\BoundedContext\VideoGamesRecords\Badge\Domain\Event\PlayerMasterBadgeLost;
+use App\BoundedContext\VideoGamesRecords\Core\Domain\ValueObject\GameStatus;
+use App\Tests\BoundedContext\VideoGamesRecords\Core\Factory\GameFactory;
+use Doctrine\ORM\EntityManagerInterface;
+use PHPUnit\Framework\Attributes\TestWith;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Zenstruck\Foundry\Test\Factories;
 
 class PlayerBadgeRepositoryTest extends KernelTestCase
@@ -58,5 +64,29 @@ class PlayerBadgeRepositoryTest extends KernelTestCase
         $assigned = $this->repository->assignSimpleBadges($player, BadgeType::DON, 60);
 
         $this->assertSame(0, $assigned);
+    }
+
+    #[TestWith([GameStatus::ACTIVE, 1])]
+    #[TestWith([GameStatus::INACTIVE, 0])]
+    public function testLosingAMasterBadgeIsOnlyNotifiedForAnActiveGame(GameStatus $status, int $expected): void
+    {
+        $dispatcher = static::getContainer()->get(EventDispatcherInterface::class);
+        $this->assertInstanceOf(EventDispatcherInterface::class, $dispatcher);
+        $lost = 0;
+        $dispatcher->addListener(PlayerMasterBadgeLost::class, static function (PlayerMasterBadgeLost $event) use (&$lost): void {
+            $lost++;
+            $event->stopPropagation();
+        }, 1000);
+
+        $game = GameFactory::new()->withStatus($status->value)->create();
+        $holder = PlayerFactory::new()->create();
+        $this->repository->updateBadge([(int) $holder->getId() => 0], $game->getBadge(), $game);
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        $this->assertInstanceOf(EntityManagerInterface::class, $em);
+        $em->flush();
+
+        $this->repository->updateBadge([], $game->getBadge(), $game);
+
+        $this->assertSame($expected, $lost);
     }
 }

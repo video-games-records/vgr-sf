@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\BoundedContext\VideoGamesRecords\Core\Infrastructure\ApiPlatform\Group;
 
+use App\BoundedContext\VideoGamesRecords\Core\Application\Service\GameVisibilityChecker;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
 use App\BoundedContext\VideoGamesRecords\Core\Application\DTO\Group\GroupDTO;
@@ -16,7 +17,8 @@ class GroupDataProvider implements ProviderInterface
 {
     public function __construct(
         private readonly GroupRepository $groupRepository,
-        private readonly GroupMapper $groupMapper
+        private readonly GroupMapper $groupMapper,
+        private readonly GameVisibilityChecker $gameVisibilityChecker,
     ) {
     }
 
@@ -33,6 +35,7 @@ class GroupDataProvider implements ProviderInterface
         if ($group === null) {
             throw new NotFoundHttpException('Group not found');
         }
+        $this->gameVisibilityChecker->denyUnlessVisible($group->getGame());
 
         return $this->groupMapper->toDTO($group);
     }
