@@ -48,6 +48,7 @@ navigation:
     messages: "消息"
     lost_positions: "失去的名次"
     friends: "好友"
+    consoles: "我的主机"
     settings: "设置"
     logout: "退出登录"
 

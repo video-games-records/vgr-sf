@@ -137,10 +137,14 @@ player:
       overview: Resumen
       badges: Insignias
       games: Juegos
+      consoles: "Consolas"
       last_scores: Últimas Puntuaciones
       videos: Videos
       proofs: Pruebas
       messages: Mensajes del Foro
+
+    consoles:
+      empty: "Este jugador todavía no ha añadido ninguna consola."
 
     badges:
       master_title: Insignias Maestras
@@ -535,3 +539,35 @@ mini_game:
     text: "%game% podrá enviar tus tiempos como %player%. No puede ver ni cambiar nada más en tu cuenta."
     submit: "Permitir"
     cancel: "Cancelar"
+
+console:
+  title: "Mis consolas"
+  empty: "Todavía no has añadido ninguna consola."
+  drag_hint: "Arrastra las consolas para ordenarlas, tu favorita primero."
+  form:
+    platform:
+      label: "Consola"
+      placeholder: "Elige una consola"
+    comment:
+      label: "Comentario"
+    picture:
+      label: "Foto"
+      help: "JPG o PNG, 5 MB como máximo. La foto es pública. Te recomendamos colocar un papel con tu nombre de usuario junto a la consola."
+    remove_picture: "Eliminar la foto"
+  action:
+    add: "Añadir"
+    edit: "Editar"
+    save: "Guardar"
+    remove: "Quitar"
+    remove_confirm: "¿Quitar esta consola?"
+  flash:
+    added: "Consola añadida."
+    updated: "Consola actualizada."
+    removed: "Consola quitada."
+  error:
+    already_added: "Esta consola ya está en tu colección."
+    picture_invalid: "No se puede leer esta imagen."
+    picture_type: "Solo se aceptan imágenes JPG y PNG."
+    picture_size: "La foto no debe superar los 5 MB."
+    picture_dimensions: "Las dimensiones de esta imagen son demasiado grandes."
+    reorder: "No se ha podido guardar el orden. Recarga la página e inténtalo de nuevo."

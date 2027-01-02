@@ -59,13 +59,14 @@ class PictureUploadManager
     }
 
     /**
+     * @param string|null $basename name of the stored file, without extension; defaults to the original name
      * @throws FilesystemException
      * @throws PictureAlreadyExistsException
      */
-    public function upload(UploadedFile $file, string $directory): string
+    public function upload(UploadedFile $file, string $directory, ?string $basename = null): string
     {
         $extension = $this->getExtension($file->getMimeType() ?? 'image/png');
-        $filename = $this->sanitizeFilename($file->getClientOriginalName()) . '.' . $extension;
+        $filename = ($basename ?? $this->sanitizeFilename($file->getClientOriginalName())) . '.' . $extension;
         $path = $directory . '/' . $filename;
 
         if ($this->pictureStorage->fileExists($path)) {
@@ -90,6 +91,16 @@ class PictureUploadManager
         $this->pictureStorage->write($path, $contents);
 
         return $filename;
+    }
+
+    /**
+     * A missing file is not an error.
+     *
+     * @throws FilesystemException
+     */
+    public function delete(string $directory, string $filename): void
+    {
+        $this->pictureStorage->delete($directory . '/' . $filename);
     }
 
     private function getExtension(string $mimeType): string

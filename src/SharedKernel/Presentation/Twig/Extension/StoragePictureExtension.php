@@ -41,4 +41,10 @@ class StoragePictureExtension
     {
         return $this->storagePublicUrl . '/team/' . ($logo ?: 'default.png');
     }
+
+    #[AsTwigFunction('player_console_picture_url')]
+    public function playerConsolePictureUrl(int $playerId, string $picture): string
+    {
+        return $this->storagePublicUrl . '/player-console/' . $playerId . '/' . $picture;
+    }
 }

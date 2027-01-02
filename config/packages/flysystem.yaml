@@ -30,3 +30,11 @@ flysystem:
         proof.storage:
             lazy:
                 source: '%env(PROOF_STORAGE)%'
+
+when@test:
+    flysystem:
+        storages:
+            # Keeps the uploads made by the tests out of the real picture folder
+            picture.storage:
+                local:
+                    directory: '%kernel.project_dir%/var/storage/test-picture'

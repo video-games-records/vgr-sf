@@ -137,10 +137,14 @@ player:
       overview: Übersicht
       badges: Abzeichen
       games: Spiele
+      consoles: "Konsolen"
       last_scores: Letzte Scores
       videos: Videos
       proofs: Beweise
       messages: Forumsbeiträge
+
+    consoles:
+      empty: "Dieser Spieler hat noch keine Konsole hinzugefügt."
 
     badges:
       master_title: Master-Abzeichen
@@ -535,3 +539,35 @@ mini_game:
     text: "%game% darf deine Zeiten als %player% einsenden. Sonst kann es in deinem Konto nichts sehen oder ändern."
     submit: "Erlauben"
     cancel: "Abbrechen"
+
+console:
+  title: "Meine Konsolen"
+  empty: "Du hast noch keine Konsole hinzugefügt."
+  drag_hint: "Ziehe die Konsolen, um sie zu sortieren, deine Lieblingskonsole zuerst."
+  form:
+    platform:
+      label: "Konsole"
+      placeholder: "Wähle eine Konsole"
+    comment:
+      label: "Kommentar"
+    picture:
+      label: "Foto"
+      help: "JPG oder PNG, maximal 5 MB. Das Foto ist öffentlich. Wir empfehlen, einen Zettel mit deinem Benutzernamen neben die Konsole zu legen."
+    remove_picture: "Foto löschen"
+  action:
+    add: "Hinzufügen"
+    edit: "Bearbeiten"
+    save: "Speichern"
+    remove: "Entfernen"
+    remove_confirm: "Diese Konsole entfernen?"
+  flash:
+    added: "Konsole hinzugefügt."
+    updated: "Konsole aktualisiert."
+    removed: "Konsole entfernt."
+  error:
+    already_added: "Diese Konsole ist bereits in deiner Sammlung."
+    picture_invalid: "Dieses Bild kann nicht gelesen werden."
+    picture_type: "Nur JPG- und PNG-Bilder werden akzeptiert."
+    picture_size: "Das Foto darf 5 MB nicht überschreiten."
+    picture_dimensions: "Die Abmessungen dieses Bildes sind zu groß."
+    reorder: "Die Reihenfolge konnte nicht gespeichert werden. Lade die Seite neu und versuche es erneut."

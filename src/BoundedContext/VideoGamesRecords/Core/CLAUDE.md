@@ -52,6 +52,7 @@ src/BoundedContext/VideoGamesRecords/Core/
 │   │   ├── Chart.php              # Classement
 │   │   ├── PlayerChart.php        # Score joueur
 │   │   ├── Platform.php           # Plateforme
+│   │   ├── PlayerConsole.php      # Console possédée par un joueur (informatif)
 │   │   ├── Serie.php              # Série de jeux
 │   │   ├── Rule.php               # Règles
 │   │   ├── Country.php            # Pays

@@ -138,6 +138,7 @@
                         {% endif %}
                     </a>
                     <a href="{{ path('vgr_friends') }}" class="list-group-item list-group-item-action"><i class="bi bi-people me-2"></i>{{ 'navigation.user_menu.friends'|trans }}</a>
+                    <a href="{{ path('vgr_my_consoles') }}" class="list-group-item list-group-item-action"><i class="bi bi-controller me-2"></i>{{ 'navigation.user_menu.consoles'|trans }}</a>
                     <a href="{{ path('vgr_lost_positions') }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
                         <span><i class="bi bi-graph-down-arrow me-2"></i>{{ 'navigation.user_menu.lost_positions'|trans }}</span>
                         {% set lost_count = get_new_lost_positions_count() %}

@@ -180,10 +180,14 @@ player:
       overview: Overview
       badges: Badges
       games: Games
+      consoles: "Consoles"
       last_scores: Last Scores
       videos: Videos
       proofs: Proofs
       messages: Forum Messages
+
+    consoles:
+      empty: "This player has not added any console yet."
 
     header:
       member_since: Member since
@@ -561,3 +565,35 @@ mini_game:
     text: "%game% will be able to submit your times as %player%. It cannot see or change anything else on your account."
     submit: "Allow"
     cancel: "Cancel"
+
+console:
+  title: "My consoles"
+  empty: "You have not added any console yet."
+  drag_hint: "Drag the consoles to sort them, your favorite first."
+  form:
+    platform:
+      label: "Console"
+      placeholder: "Choose a console"
+    comment:
+      label: "Comment"
+    picture:
+      label: "Photo"
+      help: "JPG or PNG, 5 MB max. The photo is public. We recommend placing a note with your username next to the console."
+    remove_picture: "Delete the photo"
+  action:
+    add: "Add"
+    edit: "Edit"
+    save: "Save"
+    remove: "Remove"
+    remove_confirm: "Remove this console?"
+  flash:
+    added: "Console added."
+    updated: "Console updated."
+    removed: "Console removed."
+  error:
+    already_added: "This console is already in your collection."
+    picture_invalid: "This image cannot be read."
+    picture_type: "Only JPG and PNG images are accepted."
+    picture_size: "The photo must not exceed 5 MB."
+    picture_dimensions: "The dimensions of this image are too large."
+    reorder: "The order could not be saved. Reload the page and try again."

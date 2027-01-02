@@ -137,10 +137,14 @@ player:
       overview: 概览
       badges: 徽章
       games: 游戏
+      consoles: "主机"
       last_scores: 最新分数
       videos: 视频
       proofs: 证明
       messages: 论坛消息
+
+    consoles:
+      empty: "该玩家还没有添加任何主机。"
 
     badges:
       master_title: 大师徽章
@@ -535,3 +539,35 @@ mini_game:
     text: "%game% 将能以 %player% 的身份提交你的时间成绩。它无法查看或更改你账户中的其他任何内容。"
     submit: "允许"
     cancel: "取消"
+
+console:
+  title: "我的主机"
+  empty: "你还没有添加任何主机。"
+  drag_hint: "拖动主机进行排序，最喜欢的排在最前面。"
+  form:
+    platform:
+      label: "主机"
+      placeholder: "选择主机"
+    comment:
+      label: "备注"
+    picture:
+      label: "照片"
+      help: "JPG 或 PNG，最大 5 MB。照片是公开的。建议在主机旁边放一张写有你用户名的纸条。"
+    remove_picture: "删除照片"
+  action:
+    add: "添加"
+    edit: "编辑"
+    save: "保存"
+    remove: "移除"
+    remove_confirm: "要移除这台主机吗？"
+  flash:
+    added: "主机已添加。"
+    updated: "主机已更新。"
+    removed: "主机已移除。"
+  error:
+    already_added: "这台主机已在你的收藏中。"
+    picture_invalid: "无法读取此图片。"
+    picture_type: "仅接受 JPG 和 PNG 图片。"
+    picture_size: "照片不得超过 5 MB。"
+    picture_dimensions: "此图片的尺寸过大。"
+    reorder: "无法保存顺序。请刷新页面后重试。"

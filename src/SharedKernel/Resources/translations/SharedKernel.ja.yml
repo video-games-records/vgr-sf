@@ -48,6 +48,7 @@ navigation:
     messages: "メッセージ"
     lost_positions: "失った順位"
     friends: "フレンド"
+    consoles: "マイゲーム機"
     settings: "設定"
     logout: "ログアウト"
 

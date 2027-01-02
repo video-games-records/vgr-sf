@@ -137,10 +137,14 @@ player:
       overview: Panoramica
       badges: Distintivi
       games: Giochi
+      consoles: "Console"
       last_scores: Ultimi Punteggi
       videos: Video
       proofs: Prove
       messages: Messaggi del Forum
+
+    consoles:
+      empty: "Questo giocatore non ha ancora aggiunto nessuna console."
 
     badges:
       master_title: Distintivi Master
@@ -535,3 +539,35 @@ mini_game:
     text: "%game% potrà inviare i tuoi tempi come %player%. Non può vedere né modificare altro sul tuo account."
     submit: "Consenti"
     cancel: "Annulla"
+
+console:
+  title: "Le mie console"
+  empty: "Non hai ancora aggiunto nessuna console."
+  drag_hint: "Trascina le console per ordinarle, la tua preferita per prima."
+  form:
+    platform:
+      label: "Console"
+      placeholder: "Scegli una console"
+    comment:
+      label: "Commento"
+    picture:
+      label: "Foto"
+      help: "JPG o PNG, massimo 5 MB. La foto è pubblica. Ti consigliamo di mettere un foglietto con il tuo nome utente accanto alla console."
+    remove_picture: "Elimina la foto"
+  action:
+    add: "Aggiungi"
+    edit: "Modifica"
+    save: "Salva"
+    remove: "Rimuovi"
+    remove_confirm: "Rimuovere questa console?"
+  flash:
+    added: "Console aggiunta."
+    updated: "Console aggiornata."
+    removed: "Console rimossa."
+  error:
+    already_added: "Questa console è già nella tua collezione."
+    picture_invalid: "Impossibile leggere questa immagine."
+    picture_type: "Sono accettate solo immagini JPG e PNG."
+    picture_size: "La foto non deve superare i 5 MB."
+    picture_dimensions: "Le dimensioni di questa immagine sono troppo grandi."
+    reorder: "Impossibile salvare l'ordine. Ricarica la pagina e riprova."

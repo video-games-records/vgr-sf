@@ -58,6 +58,7 @@ navigation:
     messages: "Messaggi"
     lost_positions: "Posizioni perse"
     friends: "Amici"
+    consoles: "Le mie console"
     settings: "Impostazioni"
     logout: "Esci"
 

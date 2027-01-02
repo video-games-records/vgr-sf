@@ -137,10 +137,14 @@ player:
       overview: 概要
       badges: バッジ
       games: ゲーム
+      consoles: "ゲーム機"
       last_scores: 最新スコア
       videos: 動画
       proofs: 証明
       messages: フォーラムメッセージ
+
+    consoles:
+      empty: "このプレイヤーはまだゲーム機を追加していません。"
 
     badges:
       master_title: マスターバッジ
@@ -535,3 +539,35 @@ mini_game:
     text: "%game% が %player% としてタイムを送信できるようになります。アカウントのその他の情報を閲覧・変更することはできません。"
     submit: "許可する"
     cancel: "キャンセル"
+
+console:
+  title: "マイゲーム機"
+  empty: "まだゲーム機を追加していません。"
+  drag_hint: "ゲーム機をドラッグして、お気に入り順に並べ替えてください。"
+  form:
+    platform:
+      label: "ゲーム機"
+      placeholder: "ゲーム機を選択"
+    comment:
+      label: "コメント"
+    picture:
+      label: "写真"
+      help: "JPGまたはPNG、最大5MB。写真は公開されます。ゲーム機の横にユーザー名を書いた紙を置くことをおすすめします。"
+    remove_picture: "写真を削除"
+  action:
+    add: "追加"
+    edit: "編集"
+    save: "保存"
+    remove: "削除"
+    remove_confirm: "このゲーム機を削除しますか？"
+  flash:
+    added: "ゲーム機を追加しました。"
+    updated: "ゲーム機を更新しました。"
+    removed: "ゲーム機を削除しました。"
+  error:
+    already_added: "このゲーム機はすでにコレクションにあります。"
+    picture_invalid: "この画像を読み込めません。"
+    picture_type: "JPGとPNGの画像のみ使用できます。"
+    picture_size: "写真は5MB以下にしてください。"
+    picture_dimensions: "この画像のサイズ（縦横）が大きすぎます。"
+    reorder: "並び順を保存できませんでした。ページを再読み込みしてもう一度お試しください。"

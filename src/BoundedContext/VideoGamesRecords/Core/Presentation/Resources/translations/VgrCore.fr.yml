@@ -180,10 +180,14 @@ player:
       overview: Vue d'ensemble
       badges: Badges
       games: Jeux
+      consoles: "Consoles"
       last_scores: Derniers scores
       videos: Vidéos
       proofs: Preuves
       messages: Messages du forum
+
+    consoles:
+      empty: "Ce joueur n'a pas encore ajouté de console."
 
     header:
       member_since: Membre depuis
@@ -542,3 +546,35 @@ mini_game:
     text: "%game% pourra envoyer tes temps au nom de %player%. Il ne peut rien voir ni modifier d'autre sur ton compte."
     submit: "Autoriser"
     cancel: "Annuler"
+
+console:
+  title: "Mes consoles"
+  empty: "Tu n'as pas encore ajouté de console."
+  drag_hint: "Fais glisser les consoles pour les classer, ta préférée en premier."
+  form:
+    platform:
+      label: "Console"
+      placeholder: "Choisis une console"
+    comment:
+      label: "Commentaire"
+    picture:
+      label: "Photo"
+      help: "JPG ou PNG, 5 Mo maximum. La photo est publique. Nous te conseillons de placer un papier avec ton pseudo à côté de la console."
+    remove_picture: "Supprimer la photo"
+  action:
+    add: "Ajouter"
+    edit: "Modifier"
+    save: "Enregistrer"
+    remove: "Retirer"
+    remove_confirm: "Retirer cette console ?"
+  flash:
+    added: "Console ajoutée."
+    updated: "Console modifiée."
+    removed: "Console retirée."
+  error:
+    already_added: "Cette console est déjà dans ta collection."
+    picture_invalid: "Cette image est illisible."
+    picture_type: "Seules les images JPG et PNG sont acceptées."
+    picture_size: "La photo ne doit pas dépasser 5 Mo."
+    picture_dimensions: "Les dimensions de cette image sont trop grandes."
+    reorder: "L'ordre n'a pas pu être enregistré. Recharge la page et réessaie."

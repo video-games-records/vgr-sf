@@ -101,6 +101,14 @@
         </li>
         <li class="nav-item">
             <a
+                class="nav-link {{ current_tab == 'consoles' ? 'active' : '' }}"
+                href="{{ path('vgr_player_profile_consoles', {id: player.id, slug: player.slug}) }}"
+            >
+                <i class="bi bi-joystick"></i> {{ 'player.profile.tabs.consoles'|trans }}
+            </a>
+        </li>
+        <li class="nav-item">
+            <a
                 class="nav-link {{ current_tab == 'last_scores' ? 'active' : '' }}"
                 href="{{ path('vgr_player_profile_last_scores', {id: player.id, slug: player.slug}) }}"
             >

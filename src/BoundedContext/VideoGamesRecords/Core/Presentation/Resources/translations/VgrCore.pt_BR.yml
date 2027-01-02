@@ -137,10 +137,14 @@ player:
       overview: Visão Geral
       badges: Emblemas
       games: Jogos
+      consoles: "Consoles"
       last_scores: Últimas Pontuações
       videos: Vídeos
       proofs: Provas
       messages: Mensagens do Fórum
+
+    consoles:
+      empty: "Este jogador ainda não adicionou nenhum console."
 
     badges:
       master_title: Emblemas Master
@@ -535,3 +539,35 @@ mini_game:
     text: "%game% poderá enviar seus tempos como %player%. Ele não pode ver nem alterar mais nada na sua conta."
     submit: "Permitir"
     cancel: "Cancelar"
+
+console:
+  title: "Meus consoles"
+  empty: "Você ainda não adicionou nenhum console."
+  drag_hint: "Arraste os consoles para ordená-los, com o seu favorito em primeiro."
+  form:
+    platform:
+      label: "Console"
+      placeholder: "Escolha um console"
+    comment:
+      label: "Comentário"
+    picture:
+      label: "Foto"
+      help: "JPG ou PNG, no máximo 5 MB. A foto é pública. Recomendamos colocar um papel com seu nome de usuário ao lado do console."
+    remove_picture: "Excluir a foto"
+  action:
+    add: "Adicionar"
+    edit: "Editar"
+    save: "Salvar"
+    remove: "Remover"
+    remove_confirm: "Remover este console?"
+  flash:
+    added: "Console adicionado."
+    updated: "Console atualizado."
+    removed: "Console removido."
+  error:
+    already_added: "Este console já está na sua coleção."
+    picture_invalid: "Não foi possível ler esta imagem."
+    picture_type: "Somente imagens JPG e PNG são aceitas."
+    picture_size: "A foto não deve ultrapassar 5 MB."
+    picture_dimensions: "As dimensões desta imagem são grandes demais."
+    reorder: "Não foi possível salvar a ordem. Recarregue a página e tente novamente."

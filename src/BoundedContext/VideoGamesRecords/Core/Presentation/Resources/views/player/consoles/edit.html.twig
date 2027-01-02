@@ -1,0 +1,41 @@
+{% extends '@SharedKernel/base.html.twig' %}
+{% trans_default_domain 'VgrCore' %}
+
+{% block title %}{{ console.platform.name }} - {{ 'console.title'|trans }}{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    {# Breadcrumb #}
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a href="{{ path('home') }}">
+                    <i class="bi bi-house"></i> {{ 'breadcrumb.home'|trans }}
+                </a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="{{ path('vgr_my_consoles') }}">{{ 'console.title'|trans }}</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">{{ console.platform.name }}</li>
+        </ol>
+    </nav>
+
+    <h1 class="h3 mb-4"><i class="bi bi-controller"></i> {{ console.platform.name }}</h1>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            {{ form_start(form) }}
+                {{ form_row(form.comment) }}
+                {% if console.picture %}
+                    <img src="{{ player_console_picture_url(console.player.id, console.picture) }}"
+                         alt="{{ console.platform.name }}" width="200" class="img-thumbnail mb-3">
+                {% endif %}
+                {{ form_rest(form) }}
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save"></i> {{ 'console.action.save'|trans }}
+                </button>
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>
+{% endblock %}
