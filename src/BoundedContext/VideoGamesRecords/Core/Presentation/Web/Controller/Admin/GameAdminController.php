@@ -27,8 +27,8 @@ use App\BoundedContext\VideoGamesRecords\Core\Presentation\Form\ImportCsv;
 use App\BoundedContext\VideoGamesRecords\Core\Presentation\Form\SendGroupMessageType;
 use App\BoundedContext\VideoGamesRecords\Core\Presentation\Form\VideoProofOnly;
 use App\BoundedContext\VideoGamesRecords\Core\Application\Manager\GameManager;
-use App\BoundedContext\VideoGamesRecords\Core\Application\Message\Dispatcher\RankingUpdateDispatcher;
 use App\BoundedContext\VideoGamesRecords\Core\Application\Message\Game\CopyGame;
+use App\BoundedContext\VideoGamesRecords\Core\Application\Message\Game\UpdateGameRanking;
 use App\BoundedContext\VideoGamesRecords\Core\Application\Service\SendGameGroupMessageService;
 use App\BoundedContext\User\Domain\Entity\User;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\PlayerChart;
@@ -41,7 +41,6 @@ class GameAdminController extends AbstractCRUDController
 {
     public function __construct(
         private readonly GameManager $gameManager,
-        private readonly RankingUpdateDispatcher $rankingUpdateDispatcher,
         private readonly MessageBusInterface $bus,
         private readonly PictureUploadManager $pictureUploadManager,
         private readonly SendGameGroupMessageService $sendGameGroupMessageService,
@@ -130,8 +129,8 @@ class GameAdminController extends AbstractCRUDController
         /** @var Game $game */
         $game = $this->admin->getSubject();
 
-        $this->rankingUpdateDispatcher->updatePlayerRankFromGame($game);
-        $this->addFlash('sonata_flash_success', 'Game maj successfully');
+        $this->bus->dispatch(new UpdateGameRanking((int) $game->getId()));
+        $this->addFlash('sonata_flash_success', 'The game ranking update has been queued and will be processed shortly.');
         return new RedirectResponse($this->admin->generateUrl('list'));
     }
 

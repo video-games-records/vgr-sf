@@ -152,6 +152,7 @@ framework:
             App\BoundedContext\VideoGamesRecords\Team\Application\Message\UpdateTeamRank: team_rank
             #Game
             App\BoundedContext\VideoGamesRecords\Core\Application\Message\Game\CopyGame: async
+            App\BoundedContext\VideoGamesRecords\Core\Application\Message\Game\UpdateGameRanking: async
             #Group
             App\BoundedContext\VideoGamesRecords\Core\Application\Message\Group\CopyGroup: async
             #Player
