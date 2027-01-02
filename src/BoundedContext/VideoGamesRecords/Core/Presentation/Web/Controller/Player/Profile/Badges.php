@@ -36,6 +36,7 @@ class Badges extends AbstractProfileController
             'proofBadgesData' => $this->playerBadgeRepository->getProofBadgesDataForPlayer($player),
             'donationBadgesData' => $this->playerBadgeRepository->getDonationBadgesDataForPlayer($player),
             'gameCompletedBadgesData' => $this->playerBadgeRepository->getGameCompletedBadgesDataForPlayer($player),
+            'specialBadgesData' => $this->playerBadgeRepository->getSpecialBadgesDataForPlayer($player),
             'current_tab' => 'badges',
         ]);
     }

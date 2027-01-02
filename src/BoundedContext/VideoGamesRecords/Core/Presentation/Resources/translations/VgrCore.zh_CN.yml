@@ -157,6 +157,7 @@ player:
       proof_title: 证明徽章
       donation_title: 捐赠徽章
       game_completed_title: 游戏完成徽章
+      special_title: 特殊徽章
       value: 价值
       obtained: 获得时间
       no_badges: 暂无徽章

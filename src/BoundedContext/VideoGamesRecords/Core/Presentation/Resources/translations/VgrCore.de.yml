@@ -157,6 +157,7 @@ player:
       proof_title: Beweis-Abzeichen
       donation_title: Spenden-Abzeichen
       game_completed_title: Abzeichen für abgeschlossene Spiele
+      special_title: Spezial-Abzeichen
       value: Wert
       obtained: Erhalten
       no_badges: Noch keine Abzeichen

@@ -312,6 +312,26 @@ class PlayerBadgeRepository extends DefaultRepository
     }
 
     /**
+     * Country badges are excluded: they have their own getCountryBadgesDataForPlayer().
+     *
+     * @return array<array{badgeId: int, badgeValue: int, createdAt: \DateTime, badgeType: BadgeType}>
+     */
+    public function getSpecialBadgesDataForPlayer(Player $player): array
+    {
+        $badges = [];
+        foreach (BadgeType::getSpecialBadges() as $badgeType) {
+            if ($badgeType === BadgeType::VGR_SPECIAL_COUNTRY) {
+                continue;
+            }
+            foreach ($this->getBadgesDataForPlayer($player, $badgeType) as $badge) {
+                $badges[] = [...$badge, 'badgeType' => $badgeType];
+            }
+        }
+
+        return $badges;
+    }
+
+    /**
      * Assigns to a player every badge of the given simple quantity-based type (Connexion, VgrChart,
      * VgrProof, Don, ...) whose threshold is reached by $counterValue and that the player does not
      * already hold. Idempotent: only ever adds, never revokes (these counters only increase).

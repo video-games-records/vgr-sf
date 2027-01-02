@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace App\Tests\BoundedContext\VideoGamesRecords\Core\Functional\Web;
 
+use App\BoundedContext\VideoGamesRecords\Badge\Domain\ValueObject\BadgeType;
+use App\BoundedContext\VideoGamesRecords\Badge\Infrastructure\Doctrine\Repository\PlayerBadgeRepository;
 use App\BoundedContext\VideoGamesRecords\Core\Domain\Entity\Player;
+use App\Tests\BoundedContext\VideoGamesRecords\Badge\Factory\BadgeFactory;
 use App\Tests\BoundedContext\VideoGamesRecords\Core\Factory\PlatformFactory;
 use App\Tests\BoundedContext\VideoGamesRecords\Core\Factory\PlayerConsoleFactory;
 use App\Tests\BoundedContext\VideoGamesRecords\Core\Factory\PlayerFactory;
@@ -43,6 +46,21 @@ class PlayerProfileTest extends AbstractWebFunctionalTestCase
         $this->client->request('GET', $url);
 
         $this->assertResponseIsSuccessful();
+    }
+
+    public function testBadgesTabShowsSpecialBadges(): void
+    {
+        $player = PlayerFactory::createOne();
+        BadgeFactory::new()->withType(BadgeType::VGR_SPECIAL_CUP)->withPicture('cup2014.gif')->withValue(2014)->create();
+        $repository = static::getContainer()->get(PlayerBadgeRepository::class);
+        $this->assertInstanceOf(PlayerBadgeRepository::class, $repository);
+        $repository->assignSimpleBadges($player, BadgeType::VGR_SPECIAL_CUP, 2014);
+
+        $this->client->request('GET', sprintf('/en/player/%d-%s/badges', $player->getId(), $player->getSlug()));
+
+        $this->assertResponseIsSuccessful();
+        $this->assertAnySelectorTextContains('h5.card-title', 'Special Badges');
+        $this->assertSelectorExists('img[src$="/badge/VgrSpecialCup/cup2014.gif"]');
     }
 
     public function testPlayerProfileNotFound(): void

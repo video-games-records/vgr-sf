@@ -246,6 +246,7 @@ player:
       proof_title: Badges Preuves
       donation_title: Badges Donations
       game_completed_title: Badges Jeux terminés
+      special_title: Badges Spéciaux
       value: Valeur
       obtained: Obtenu le
       no_badges: Aucun badge pour le moment

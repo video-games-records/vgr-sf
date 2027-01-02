@@ -296,11 +296,40 @@
 </div>
 {% endif %}
 
+{# Special Badges Section #}
+{% if specialBadgesData|length > 0 %}
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title mb-3">
+            <i class="bi bi-award text-warning"></i>
+            {{ 'player.profile.badges.special_title'|trans }}
+            <span class="badge bg-secondary">{{ specialBadgesData|length }}</span>
+        </h5>
+
+        <div class="d-flex flex-wrap gap-1">
+            {% for badge in specialBadgesData %}
+                {# The value of a special badge is the year it rewards, or 0 when it has none #}
+                <span class="badge-item"
+                      data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      title="{% if badge.badgeValue > 0 %}{{ badge.badgeValue }} | {% endif %}{{ 'player.profile.badges.obtained'|trans }}: {{ badge.createdAt|user_date('d/m/Y') }}">
+                    <img src="{{ badge_picture_url(badge.badgeType.directory, badge.badgePicture) }}"
+                         alt="Special Badge"
+                         width="40"
+                         height="40"
+                         class="border rounded">
+                </span>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endif %}
+
 {# No badges at all #}
 {% if masterBadgesData|length == 0 and serieBadgesData|length == 0 and platformBadgesData|length == 0
    and countryBadgesData|length == 0 and forumBadgesData|length == 0 and connexionBadgesData|length == 0
    and chartBadgesData|length == 0 and proofBadgesData|length == 0 and donationBadgesData|length == 0
-   and gameCompletedBadgesData|length == 0 %}
+   and gameCompletedBadgesData|length == 0 and specialBadgesData|length == 0 %}
 <div class="card">
     <div class="card-body text-center text-muted py-5">
         <i class="bi bi-inbox" style="font-size: 3rem;"></i>

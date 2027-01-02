@@ -157,6 +157,7 @@ player:
       proof_title: 証明バッジ
       donation_title: 寄付バッジ
       game_completed_title: ゲームコンプリートバッジ
+      special_title: スペシャルバッジ
       value: 値
       obtained: 取得日
       no_badges: まだバッジがありません

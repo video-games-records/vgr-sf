@@ -66,6 +66,25 @@ class PlayerBadgeRepositoryTest extends KernelTestCase
         $this->assertSame(0, $assigned);
     }
 
+    public function testSpecialBadgesGatherEverySpecialTypeExceptCountry(): void
+    {
+        $player = PlayerFactory::new()->create();
+        $types = [BadgeType::VGR_SPECIAL_CUP, BadgeType::INSCRIPTION, BadgeType::SPECIAL_WEBMASTER, BadgeType::DON];
+        foreach ($types as $type) {
+            BadgeFactory::new()->withType($type)->withValue(0)->create();
+            $this->repository->assignSimpleBadges($player, $type, 0);
+        }
+        BadgeFactory::new()->withType(BadgeType::VGR_SPECIAL_COUNTRY)->withValue(0)->create();
+        $this->repository->assignSimpleBadges($player, BadgeType::VGR_SPECIAL_COUNTRY, 0);
+
+        $types = array_values(array_unique(array_map(
+            static fn(array $badge): string => $badge['badgeType']->value,
+            $this->repository->getSpecialBadgesDataForPlayer($player)
+        )));
+
+        $this->assertEqualsCanonicalizing(['VgrSpecialCup', 'Inscription', 'SpecialWebmaster'], $types);
+    }
+
     #[TestWith([GameStatus::ACTIVE, 1])]
     #[TestWith([GameStatus::INACTIVE, 0])]
     public function testLosingAMasterBadgeIsOnlyNotifiedForAnActiveGame(GameStatus $status, int $expected): void
